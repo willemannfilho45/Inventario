@@ -15,8 +15,8 @@ export default defineConfig({
       registerType: 'autoUpdate',
       includeAssets: ['icon.svg', 'apple-touch-icon.png'],
       manifest: {
-        name: 'Inventário de Imobilizado',
-        short_name: 'Inventário',
+        name: 'Inventários',
+        short_name: 'Inventários',
         description: 'Inventário de imobilizado da loja pelo celular',
         lang: 'pt-BR',
         theme_color: '#1e3a8a',

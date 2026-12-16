@@ -18,7 +18,7 @@ export function nomeArquivo(rel: Relatorio, setor: string, ext: string, nomeRela
 export async function gerarExcel(rel: Relatorio, inventarios: Inventario[], descricaoFiltros: string): Promise<Blob> {
   const ExcelJS = (await import('exceljs')).default
   const wb = new ExcelJS.Workbook()
-  wb.creator = 'Inventário de Imobilizado'
+  wb.creator = 'Inventários'
   wb.created = new Date()
   const anos = inventarios.map((i) => i.ano).sort()
 
