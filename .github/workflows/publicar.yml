@@ -1,7 +1,6 @@
 # Publica o app no GitHub Pages (branch gh-pages) a cada envio para a branch main.
-# As chaves do Supabase vêm dos "secrets" do repositório (nunca do código):
-#   Settings > Secrets and variables > Actions > New repository secret
-#   VITE_SUPABASE_URL e VITE_SUPABASE_ANON_KEY
+# A configuração pública do Supabase (URL + chave publishable) está em .env.production.
+# Opcional: secrets VITE_SUPABASE_URL e VITE_SUPABASE_ANON_KEY no repositório têm prioridade.
 name: Publicar no GitHub Pages
 
 on:
@@ -28,11 +27,15 @@ jobs:
       - run: npm ci
       - run: npm test
       - name: Gerar o site
-        run: npm run build
+        run: |
+          # usa os secrets se existirem; senão, a configuração pública de .env.production
+          if [ -n "$URL_SECRET" ]; then export VITE_SUPABASE_URL="$URL_SECRET"; fi
+          if [ -n "$CHAVE_SECRET" ]; then export VITE_SUPABASE_ANON_KEY="$CHAVE_SECRET"; fi
+          npm run build
         env:
           BASE_PATH: /${{ github.event.repository.name }}/
-          VITE_SUPABASE_URL: ${{ secrets.VITE_SUPABASE_URL }}
-          VITE_SUPABASE_ANON_KEY: ${{ secrets.VITE_SUPABASE_ANON_KEY }}
+          URL_SECRET: ${{ secrets.VITE_SUPABASE_URL }}
+          CHAVE_SECRET: ${{ secrets.VITE_SUPABASE_ANON_KEY }}
       - name: Abrir qualquer endereço do app (rotas)
         run: cp dist/index.html dist/404.html
       - name: Publicar na branch gh-pages

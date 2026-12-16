@@ -56,19 +56,13 @@ npm run build    # gera a versão final na pasta dist/
 
 ## 4. Publicar na internet
 
-### Opção A: GitHub Pages (gratuito, já configurado)
+### Opção A: GitHub Pages (é o que está em uso)
 
-1. Crie um repositório no GitHub (ex.: `inventario`) e envie este projeto para a branch `main`.
-2. No repositório, vá em **Settings → Pages** e, em **Source**, escolha **GitHub Actions**.
-3. Em **Settings → Secrets and variables → Actions → New repository secret**, crie:
-   - `VITE_SUPABASE_URL` (a Project URL do Supabase);
-   - `VITE_SUPABASE_ANON_KEY` (a chave anon / public).
-4. Vá em **Actions → Publicar no GitHub Pages → Run workflow** (ele também roda sozinho a cada envio).
-5. Em 2 ou 3 minutos o app estará em `https://SEU-USUARIO.github.io/inventario/`. Mande esse link para quem vai contar.
-6. No Supabase, em **Authentication → URL Configuration**, coloque esse endereço em **Site URL** e em **Redirect URLs**.
-7. Abra o link e **crie a sua conta primeiro**: ela será a administradora.
-
-> Sem esses secrets o site publicado mostra "Configuração pendente" e não deixa ninguém usar.
+- Site: **https://willemannfilho45.github.io/Inventario/**
+- Banco: projeto Supabase `qxtvekkxcmszwohyvhbx`, já criado e configurado (tabelas, RLS, bucket privado, endereços de login).
+- Cada envio para a branch `main` roda os testes, gera o site e publica na branch `gh-pages`.
+- A configuração pública do Supabase (URL + chave *publishable*) fica em `.env.production`. Essa chave é feita para ir ao navegador e só funciona dentro das regras de acesso. **A chave secreta nunca entra no projeto.**
+- Para ligar o site (uma vez só): **Settings → Pages → Source: Deploy from a branch → Branch: gh-pages / (root) → Save**.
 
 ### Opção B: Vercel (gratuito)
 
