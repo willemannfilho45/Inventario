@@ -17,6 +17,7 @@ interface Form {
   categoria_id: string
   categoria_outro: string
   setor_id: string
+  setor_outro: string
   valor_contabil: number | null
   valor_mercado: number | null
   observacoes: string
@@ -24,7 +25,7 @@ interface Form {
 }
 
 const formVazio = (setor = ''): Form => ({
-  quantidade: '1', descricao: '', ano_compra: '', categoria_id: '', categoria_outro: '', setor_id: setor,
+  quantidade: '1', descricao: '', ano_compra: '', categoria_id: '', categoria_outro: '', setor_id: setor, setor_outro: '',
   valor_contabil: null, valor_mercado: null, observacoes: '', situacao: 'conferido',
 })
 
@@ -78,7 +79,7 @@ export default function Ficha() {
         if (!it) return vivo && setCarregado(true)
         base = {
           quantidade: String(it.quantidade), descricao: it.descricao, ano_compra: it.ano_compra ? String(it.ano_compra) : '',
-          categoria_id: it.categoria_id ?? '', categoria_outro: it.categoria_outro ?? '', setor_id: it.setor_id ?? '', valor_contabil: it.valor_contabil,
+          categoria_id: it.categoria_id ?? '', categoria_outro: it.categoria_outro ?? '', setor_id: it.setor_id ?? '', setor_outro: it.setor_outro ?? '', valor_contabil: it.valor_contabil,
           valor_mercado: it.valor_mercado, observacoes: it.observacoes ?? '', situacao: 'pendente',
         }
         if (r && r.atualizado_em > it.atualizado_em) {
@@ -137,6 +138,7 @@ export default function Ficha() {
   }
 
   const outrosSelecionado = ehOutros(categorias.find((c) => c.id === form.categoria_id)?.nome)
+  const setorOutrosSelecionado = ehOutros(setores.find((s) => s.id === form.setor_id)?.nome)
   const qtd = Math.trunc(Number(form.quantidade)) || 0
   const total = valorTotal(qtd, form.valor_mercado)
   const anosConferido = useMemo(
@@ -167,6 +169,7 @@ export default function Ficha() {
   function validar() {
     const e: typeof erros = {}
     if (outrosSelecionado && !form.categoria_outro.trim()) e.categoria_outro = 'Escreva qual é a categoria.'
+    if (setorOutrosSelecionado && !form.setor_outro.trim()) e.setor_outro = 'Escreva qual é o setor.'
     if (!Number.isInteger(Number(form.quantidade)) || Number(form.quantidade) < 1) e.quantidade = 'Informe uma quantidade de 1 ou mais.'
     if (!form.descricao.trim()) e.descricao = 'Escreva a descrição do item.'
     if (form.ano_compra && (!/^\d{4}$/.test(form.ano_compra) || +form.ano_compra < 1900 || +form.ano_compra > ANO_MAX))
@@ -188,6 +191,7 @@ export default function Ficha() {
           categoria_id: form.categoria_id || null,
           categoria_outro: outrosSelecionado ? form.categoria_outro.trim() || null : null,
           setor_id: form.setor_id || null,
+          setor_outro: setorOutrosSelecionado ? form.setor_outro.trim() || null : null,
           valor_contabil: form.valor_contabil, valor_mercado: form.valor_mercado, observacoes: form.observacoes,
         },
         fotosNovas, fotosRemovidas: removidas, inventarioId: invAtivo?.id, situacao: form.situacao,
@@ -195,7 +199,7 @@ export default function Ficha() {
       await db.rascunhos.delete(chaveRascunho)
       sujo.current = false
       if (outro) {
-        setForm(formVazio(form.setor_id))
+        setForm({ ...formVazio(form.setor_id), setor_outro: setorOutrosSelecionado ? form.setor_outro : '' })
         setFotosNovas([])
         setRemovidas([])
         setRecuperado(false)
@@ -316,6 +320,14 @@ export default function Ficha() {
             <option value="">Escolha…</option>
             {opcoesSetor.map((o) => <option key={o.id} value={o.id}>{o.nome}</option>)}
           </select>
+          {setorOutrosSelecionado && (
+            <div id="campo-setor_outro" className="mt-3">
+              <label className="rotulo" htmlFor="setor_outro">Qual setor? *</label>
+              <input id="setor_outro" className="campo" placeholder="Ex.: Garagem, Pátio, Cozinha"
+                autoCapitalize="sentences" value={form.setor_outro} onChange={(e) => mudar('setor_outro', e.target.value)} />
+              {erroCampo('setor_outro')}
+            </div>
+          )}
           <Link to="/mais#listas" className="mt-1 inline-block text-sm font-medium text-marca underline">Editar listas de categorias e setores</Link>
         </div>
 

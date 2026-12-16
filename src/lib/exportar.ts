@@ -29,7 +29,7 @@ export async function gerarExcel(rel: Relatorio, inventarios: Inventario[], desc
   for (const l of rel.linhas) {
     const i = l.item
     ws.addRow([
-      i.quantidade, i.descricao, i.ano_compra ?? null, l.setor === '(sem setor)' ? null : l.setor,
+      i.quantidade, i.descricao, i.ano_compra ?? null, l.setor === '(sem setor)' ? null : l.setorDetalhe,
       i.valor_contabil, i.valor_mercado, l.totalMercado,
       ...anos.map((a) => marcaAno(l.porAno.get(a)) || null),
       i.observacoes, i.origem, l.categoria === '(sem categoria)' ? null : l.categoriaDetalhe,
@@ -71,11 +71,11 @@ export async function gerarExcel(rel: Relatorio, inventarios: Inventario[], desc
   const p = wb.addWorksheet('Pendências')
   p.columns = [{ width: 22 }, { width: 45 }, { width: 14 }, { width: 8 }]
   estilizarCabecalho(p.addRow(['Pendência', 'DESCRIÇÃO', 'SETOR', 'QUANT']))
-  const add = (tipo: string, ls: LinhaRelatorio[]) => ls.forEach((l) => p.addRow([tipo, l.item.descricao, l.setor, l.item.quantidade]))
+  const add = (tipo: string, ls: LinhaRelatorio[]) => ls.forEach((l) => p.addRow([tipo, l.item.descricao, l.setorDetalhe, l.item.quantidade]))
   add('Sem foto', rel.pendencias.semFoto)
   add('Sem valor', rel.pendencias.semValor)
   rel.pendencias.naoConferidos.forEach((l) =>
-    p.addRow([l.situacao === 'nao_encontrado' ? 'Não encontrado' : `Não conferido`, l.item.descricao, l.setor, l.item.quantidade]))
+    p.addRow([l.situacao === 'nao_encontrado' ? 'Não encontrado' : `Não conferido`, l.item.descricao, l.setorDetalhe, l.item.quantidade]))
 
   const buf = await wb.xlsx.writeBuffer()
   return new Blob([buf], { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' })
@@ -150,7 +150,7 @@ export async function gerarPdf(
       '', l.item.quantidade,
       [l.item.descricao, l.item.ano_compra ? `Ano: ${l.item.ano_compra}` : '', l.item.observacoes ? `Obs.: ${l.item.observacoes}` : '']
         .filter(Boolean).join('\n'),
-      `${l.setor}\n${l.categoriaDetalhe}`, R(l.item.valor_contabil), R(l.item.valor_mercado), R(l.totalMercado),
+      `${l.setorDetalhe}\n${l.categoriaDetalhe}`, R(l.item.valor_contabil), R(l.item.valor_mercado), R(l.totalMercado),
       l.situacao === 'conferido' ? 'Conferido' : l.situacao === 'nao_encontrado' ? 'Não encontrado' : 'Pendente',
     ]),
     columnStyles: {
@@ -177,7 +177,7 @@ export async function gerarPdf(
     autoTable(doc, {
       ...estilo, startY: y, theme: 'striped',
       head: [[`${titulo} (${ls.length})`, 'Setor', 'Qtd', ...(extra ? ['Situação'] : [])]],
-      body: ls.length ? ls.map((l) => [l.item.descricao, l.setor, l.item.quantidade, ...(extra ? [extra(l)] : [])]) : [['Nenhum', '', '']],
+      body: ls.length ? ls.map((l) => [l.item.descricao, l.setorDetalhe, l.item.quantidade, ...(extra ? [extra(l)] : [])]) : [['Nenhum', '', '']],
     })
     y = proximo()
   }

@@ -112,6 +112,15 @@ describe('relatório', () => {
     expect(r.linhas[0].categoriaDetalhe).toBe('Outros: Ferramentas')
     expect(r.porCategoria.map((g) => g.nome)).toEqual(['Outros']) // agrupa em "Outros"
   })
+  it('setor "Outros" com texto livre', () => {
+    const outros = SETORES_PADRAO.find((c) => c.nome === 'Outros')!
+    const r = montarRelatorio({
+      itens: [{ ...itens[0], setor_id: outros.id, setor_outro: 'Garagem' }], setores: SETORES_PADRAO, categorias: CATEGORIAS_PADRAO,
+      inventarios, conferencias, fotos: new Map(), filtros: { inventarioId: 'i26', setorId: outros.id, situacao: '' },
+    })
+    expect(r.linhas[0].setorDetalhe).toBe('Outros: Garagem')
+    expect(r.porSetor.map((g) => g.nome)).toEqual(['Outros'])
+  })
   it('filtro por setor', () => {
     expect(rel(SETORES_PADRAO[1].id).resumo.itens).toBe(1)
   })

@@ -93,7 +93,7 @@ export default function Itens() {
                 <div className="min-w-0 flex-1">
                   <p className="line-clamp-2 text-lg font-semibold leading-snug">{i.descricao}</p>
                   <p className="text-base text-slate-600">
-                    Qtd {i.quantidade} · {i.setor_id ? nomeSetor.get(i.setor_id) ?? '—' : 'sem setor'}
+                    Qtd {i.quantidade} · {i.setor_id ? nomeSetor.get(i.setor_id) ?? '—' : 'sem setor'}{i.setor_outro ? `: ${i.setor_outro}` : ''}
                   </p>
                   <div className="mt-1 flex flex-wrap items-center gap-1.5">
                     <span className={`text-base font-bold ${total === null ? 'text-slate-500' : 'text-marca'}`}>{formatarReais(total)}</span>

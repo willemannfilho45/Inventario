@@ -18,6 +18,8 @@ export interface Item {
   /** texto livre quando a categoria é "Outros" */
   categoria_outro?: string | null
   setor_id: string | null
+  /** texto livre quando o setor é "Outros" */
+  setor_outro?: string | null
   valor_contabil: number | null
   valor_mercado: number | null
   observacoes: string | null

@@ -40,6 +40,8 @@ create table if not exists public.itens (
 
 -- texto livre quando a categoria escolhida é "Outros"
 alter table public.itens add column if not exists categoria_outro text;
+-- texto livre quando o setor escolhido é "Outros"
+alter table public.itens add column if not exists setor_outro text;
 
 create table if not exists public.fotos (
   id uuid primary key,
@@ -161,7 +163,8 @@ insert into public.setores (id, nome, ordem) values
   ('00000000-0000-4000-8000-100000000001','Loja',1),
   ('00000000-0000-4000-8000-100000000002','Depósito',2),
   ('00000000-0000-4000-8000-100000000003','Caixa',3),
-  ('00000000-0000-4000-8000-100000000004','Escritório',4)
+  ('00000000-0000-4000-8000-100000000004','Escritório',4),
+  ('00000000-0000-4000-8000-100000000005','Outros',5)
 on conflict (id) do nothing;
 
 insert into public.categorias (id, nome, ordem) values

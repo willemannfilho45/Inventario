@@ -30,7 +30,7 @@ export class BancoLocal extends Dexie {
 export const db = new BancoLocal()
 
 const BASE = '1970-01-01T00:00:00.000Z'
-export const SETORES_PADRAO: Opcao[] = ['Loja', 'Depósito', 'Caixa', 'Escritório'].map((nome, i) => ({
+export const SETORES_PADRAO: Opcao[] = ['Loja', 'Depósito', 'Caixa', 'Escritório', 'Outros'].map((nome, i) => ({
   id: `00000000-0000-4000-8000-10000000000${i + 1}`, nome, ordem: i + 1, ativo: true, atualizado_em: BASE, pendente: 0,
 }))
 export const CATEGORIAS_PADRAO: Opcao[] = [
