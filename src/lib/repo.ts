@@ -1,4 +1,4 @@
-import { db } from './db'
+import { db, RELATORIO_PADRAO } from './db'
 import { agora, idInventario, normalizar, novoId } from './format'
 import { agendarSync } from './estado'
 import { supabase } from './supabase'
@@ -21,6 +21,8 @@ export async function salvarItem(opts: {
   fotosRemovidas: string[]
   inventarioId?: string | null
   situacao?: Situacao | null
+  /** relatório onde o item novo entra */
+  relatorioId?: string | null
 }): Promise<string> {
   const t = agora()
   const id = opts.id ?? novoId()
@@ -34,6 +36,7 @@ export async function salvarItem(opts: {
       excluido_em: null,
       ...atual,
       ...opts.dados,
+      relatorio_id: atual?.relatorio_id ?? opts.relatorioId ?? RELATORIO_PADRAO,
       descricao: opts.dados.descricao.trim(),
       observacoes: opts.dados.observacoes?.trim() || null,
       id,
@@ -97,6 +100,7 @@ export async function alterarOpcao(lista: Lista, id: string, mudancas: Partial<P
 export async function gravarImportacao(
   linhas: import('./importar').LinhaImportada[],
   categoriaPadrao: string | null,
+  relatorioId: string,
 ): Promise<number> {
   const t = agora()
   const usuario = await usuarioId()
@@ -120,7 +124,7 @@ export async function gravarImportacao(
       const d = l.dados
       const id = novoId()
       await db.itens.put({
-        id, quantidade: d.quantidade, descricao: d.descricao, ano_compra: d.ano_compra,
+        id, relatorio_id: relatorioId, quantidade: d.quantidade, descricao: d.descricao, ano_compra: d.ano_compra,
         setor_id: await achar('setores', setores, d.setor),
         categoria_id: (await achar('categorias', categorias, d.categoria)) ?? categoriaPadrao, categoria_outro: null, setor_outro: null,
         valor_contabil: d.valor_contabil, valor_mercado: d.valor_mercado, observacoes: d.observacoes, origem: d.origem,
@@ -140,4 +144,27 @@ export async function gravarImportacao(
   })
   agendarSync()
   return criados
+}
+
+// ---------------- relatórios (listas separadas de itens) ----------------
+export async function criarRelatorio(nome: string): Promise<string> {
+  const t = agora()
+  const id = novoId()
+  await db.relatorios.put({ id, nome: nome.trim(), criado_em: t, atualizado_em: t, excluido_em: null, pendente: 1 })
+  agendarSync()
+  return id
+}
+export async function renomearRelatorio(id: string, nome: string) {
+  await db.relatorios.update(id, { nome: nome.trim(), atualizado_em: agora(), pendente: 1 })
+  agendarSync()
+}
+/** Exclui o relatório e os itens dele (ficam guardados no banco com a data da exclusão) */
+export async function excluirRelatorio(id: string) {
+  const t = agora()
+  await db.transaction('rw', db.relatorios, db.itens, async () => {
+    await db.relatorios.update(id, { excluido_em: t, atualizado_em: t, pendente: 1 })
+    const itens = await db.itens.filter((i) => (i.relatorio_id ?? RELATORIO_PADRAO) === id && !i.excluido_em).toArray()
+    for (const i of itens) await db.itens.update(i.id, { excluido_em: t, atualizado_em: t, pendente: 1 })
+  })
+  agendarSync()
 }

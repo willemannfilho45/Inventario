@@ -3,6 +3,7 @@ import { useLiveQuery } from 'dexie-react-hooks'
 import { useEstadoSync, sincronizarAgora } from '../lib/estado'
 import { contarAguardando } from '../lib/sync'
 import { modoLocal } from '../lib/supabase'
+import { useRelatorioAtivo } from '../lib/hooks'
 import { IconeEngrenagem, IconeInicio, IconeLista, IconeMais, IconeNuvem, IconeNuvemOff, IconeRelatorio } from './Icones'
 
 export function StatusEnvio({ grande = false }: { grande?: boolean }) {
@@ -35,14 +36,18 @@ export function StatusEnvio({ grande = false }: { grande?: boolean }) {
 export default function Layout() {
   const local = useLocation()
   const naFicha = local.pathname.startsWith('/item/')
+  const relatorio = useRelatorioAtivo()
+  const naAbaRelatorios = local.pathname === '/relatorio' || local.pathname === '/relatorios'
   const item = ({ isActive }: { isActive: boolean }) =>
     `flex flex-1 flex-col items-center justify-center gap-0.5 text-[13px] font-semibold ${isActive ? 'text-marca' : 'text-slate-500'}`
   return (
     <div className="mx-auto flex min-h-dvh max-w-3xl flex-col">
       <header className="pt-safe sticky top-0 z-20 bg-marca text-white shadow">
         <div className="flex h-14 items-center gap-2 px-4">
-          <Link to="/" className="text-lg font-bold">Inventário</Link>
-          <div className="flex-1" />
+          <Link to="/relatorios" className="min-w-0 flex-1 leading-tight" aria-label="Trocar de relatório">
+            <span className="block text-xs font-medium text-blue-200">Inventário · relatório</span>
+            <span className="block truncate text-lg font-bold">{relatorio?.nome ?? 'Inventário'} ▾</span>
+          </Link>
           <StatusEnvio />
           <Link to="/mais" aria-label="Configurações" className="grid size-11 place-items-center rounded-full active:bg-white/15">
             <IconeEngrenagem />
@@ -65,7 +70,7 @@ export default function Layout() {
                 Novo item
               </Link>
             </div>
-            <NavLink to="/relatorio" className={item}><IconeRelatorio />Relatório</NavLink>
+            <NavLink to="/relatorios" className={() => item({ isActive: naAbaRelatorios })}><IconeRelatorio />Relatórios</NavLink>
           </div>
         </nav>
       )}

@@ -89,8 +89,9 @@ Abra o app instalado **uma vez com internet**, crie a conta (ou entre) e espere 
 2. Na ficha, a **Situação no inventário** (Conferido / Pendente / Não encontrado) vale para o inventário em andamento. Para trocar o ano, use a engrenagem → **Inventários por ano**.
 3. **Sem internet?** Pode continuar. O topo mostra "**N aguardando envio**", e tudo é enviado sozinho quando a conexão volta. Tocar nesse aviso força o envio.
 4. Se o navegador fechar no meio da ficha, ao abrir **Novo item** de novo o rascunho é recuperado, com as fotos.
-5. **Importar a planilha atual:** engrenagem → **Importar planilha (.xlsx)**. Confira a correspondência das colunas e as linhas com aviso, e só então confirme. A importação **adiciona** itens: importe a planilha só uma vez.
-6. **Relatório:** escolha o ano e o setor, depois **Exportar PDF** (com fotos) ou **Exportar Excel** (mesmas colunas da planilha atual + CATEGORIA).
+5. **Importar a planilha atual:** engrenagem → **Importar planilha (.xlsx)**. Os itens entram no relatório em uso. Confira a correspondência das colunas e as linhas com aviso, e só então confirme. A importação **adiciona** itens: importe a planilha só uma vez.
+6. **Relatórios (vários):** na aba **Relatórios** (barra de baixo) toque em **Novo relatório** e dê um nome (ex.: "Loja Centro"). Cada relatório é uma lista de itens separada, com a sua própria contagem, importação, totais, PDF e Excel. Tocar num relatório faz dele o relatório **em uso**: o nome aparece no topo, e os itens novos e importados entram nele. Também dá para **Renomear** e **Excluir** (exclui o relatório e os seus itens, com confirmação).
+7. **Totais e PDF:** escolha o ano e o setor, depois **Exportar PDF** (com fotos) ou **Exportar Excel** (mesmas colunas da planilha atual + CATEGORIA).
 
 ### Regras importantes
 - **Valor total** = quantidade × valor de mercado unitário. É calculado e não pode ser editado.
@@ -109,6 +110,10 @@ src/lib/sync.ts       envio/recebimento com o Supabase
 src/lib/importar.ts   leitura e validação da planilha
 src/lib/relatorio.ts  cálculos do relatório
 src/lib/exportar.ts   geração do PDF e do Excel
-src/pages/            telas (Início, Ficha, Itens, Relatório, Configurações, Importar)
+src/pages/            telas (Início, Ficha, Itens, Relatórios, Relatório, Configurações, Importar)
 tests/                testes automáticos
 ```
+
+## Atualização: vários relatórios (dezembro de 2026)
+
+Quem já tinha o banco criado antes desta versão precisa rodar **uma vez** o arquivo `supabase/migracao-relatorios.sql` no Supabase (**SQL Editor → New query → colar → Run**) **antes** de publicar a nova versão do site. Os itens que já existem vão para o relatório "Inventário principal". Quem instalar do zero só precisa do `supabase/schema.sql`, que já inclui isso.

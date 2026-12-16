@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { formatarNumero, formatarReais } from '../lib/format'
-import { obterImagemFoto, useConferencias, useFotosPorItem, useInventarioAtivo, useInventarios, useItens, useListas } from '../lib/hooks'
+import { obterImagemFoto, useConferencias, useFotosPorItem, useInventarioAtivo, useInventarios, useItens, useListas, useRelatorioAtivo } from '../lib/hooks'
 import { montarRelatorio, type Grupo, type LinhaRelatorio } from '../lib/relatorio'
 import { baixar, gerarExcel, gerarPdf, nomeArquivo } from '../lib/exportar'
 import { blobParaDataUrl, reduzirImagem } from '../lib/image'
@@ -16,6 +16,7 @@ export default function Relatorio() {
   const conferencias = useConferencias()
   const fotos = useFotosPorItem()
   const ativo = useInventarioAtivo()
+  const relatorioAtivo = useRelatorioAtivo()
   const [invId, setInvId] = useState<string | null>(null)
   const [setorId, setSetorId] = useState('')
   const [situacao, setSituacao] = useState<'' | Situacao>('')
@@ -30,6 +31,7 @@ export default function Relatorio() {
   )
   const nomeSetor = setorId === 'nenhum' ? 'sem setor' : setores.find((s) => s.id === setorId)?.nome ?? ''
   const descricao = [
+    relatorioAtivo ? `Relatório: ${relatorioAtivo.nome}` : '',
     rel.inventario ? `Inventário ${rel.inventario.ano}` : 'Todos os inventários',
     nomeSetor ? `Setor: ${nomeSetor}` : 'Todos os setores',
     situacao ? `Situação: ${rotuloSituacao(situacao)}` : '',
@@ -47,7 +49,7 @@ export default function Relatorio() {
             const b = await obterImagemFoto(f)
             return b ? blobParaDataUrl(await reduzirImagem(b, 360, 0.7)) : null
           }, (feito, total) => setGerando(`Preparando fotos ${feito} de ${total}…`))
-      baixar(blob, nomeArquivo(rel, nomeSetor, tipo))
+      baixar(blob, nomeArquivo(rel, nomeSetor, tipo, relatorioAtivo?.nome))
     } catch (e) {
       setErro(`Não foi possível gerar o arquivo: ${e instanceof Error ? e.message : e}`)
     } finally {
@@ -57,7 +59,9 @@ export default function Relatorio() {
 
   return (
     <div className="space-y-5">
-      <Titulo>Relatório</Titulo>
+      <Titulo voltar direita={<Link to="/relatorios" className="text-base font-medium text-marca underline">trocar</Link>}>
+        {relatorioAtivo?.nome ?? 'Relatório'}
+      </Titulo>
 
       <div className="cartao space-y-3">
         <label className="block">

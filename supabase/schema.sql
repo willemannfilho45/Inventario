@@ -20,6 +20,17 @@ create table if not exists public.categorias (
   atualizado_em timestamptz not null default now()
 );
 
+create table if not exists public.relatorios (
+  id uuid primary key,
+  nome text not null check (length(trim(nome)) > 0),
+  criado_em timestamptz not null default now(),
+  atualizado_em timestamptz not null default now(),
+  excluido_em timestamptz
+);
+insert into public.relatorios (id, nome)
+values ('00000000-0000-4000-8000-300000000001', 'Inventário principal')
+on conflict (id) do nothing;
+
 create table if not exists public.itens (
   id uuid primary key,                       -- gerado no celular (permite cadastro sem internet)
   quantidade int not null default 1 check (quantidade >= 1),
@@ -42,6 +53,10 @@ create table if not exists public.itens (
 alter table public.itens add column if not exists categoria_outro text;
 -- texto livre quando o setor escolhido é "Outros"
 alter table public.itens add column if not exists setor_outro text;
+-- relatório (lista) a que o item pertence
+alter table public.itens add column if not exists relatorio_id uuid not null
+  default '00000000-0000-4000-8000-300000000001' references public.relatorios(id);
+create index if not exists itens_relatorio_idx on public.itens(relatorio_id);
 
 create table if not exists public.fotos (
   id uuid primary key,
@@ -147,7 +162,7 @@ create trigger proteger_admin before update on public.perfis
 do $$
 declare t text;
 begin
-  foreach t in array array['setores','categorias','itens','fotos','inventarios','conferencias'] loop
+  foreach t in array array['setores','categorias','relatorios','itens','fotos','inventarios','conferencias'] loop
     execute format('alter table public.%I enable row level security', t);
     execute format('drop policy if exists "logados_tudo" on public.%I', t);
     execute format('drop policy if exists "aprovados_tudo" on public.%I', t);

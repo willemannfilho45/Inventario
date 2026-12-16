@@ -37,10 +37,11 @@ describe('uso sem internet', () => {
     await prepararBanco(celularA)
     await prepararBanco(celularB)
 
-    // sem internet: cadastra item com foto
+    // sem internet: cria um relatório e cadastra item com foto nele
     const t = new Date().toISOString()
+    await celularA.relatorios.put({ id: 'rel-loja', nome: 'Loja Shopping', criado_em: t, atualizado_em: t, excluido_em: null, pendente: 1 })
     await celularA.itens.put({
-      id: 'item-1', quantidade: 2, descricao: 'Bancada', ano_compra: null, categoria_id: null, setor_id: null,
+      id: 'item-1', relatorio_id: 'rel-loja', quantidade: 2, descricao: 'Bancada', ano_compra: null, categoria_id: null, setor_id: null,
       valor_contabil: null, valor_mercado: 500, observacoes: null, origem: null, criado_por: null, criado_em: t,
       atualizado_em: t, excluido_em: null, pendente: 1,
     })
@@ -66,6 +67,8 @@ describe('uso sem internet', () => {
     const noB = await celularB.itens.get('item-1')
     expect(noB?.descricao).toBe('Bancada')
     expect(noB?.valor_mercado).toBe(500)
+    expect(noB?.relatorio_id).toBe('rel-loja')
+    expect((await celularB.relatorios.get('rel-loja'))?.nome).toBe('Loja Shopping')
     expect(await celularB.fotos.where('item_id').equals('item-1').count()).toBe(1)
     expect((await celularB.conferencias.get(['00000000-0000-4000-8000-000000002026', 'item-1']))?.situacao).toBe('conferido')
   })

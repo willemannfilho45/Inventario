@@ -4,7 +4,7 @@ import { useLiveQuery } from 'dexie-react-hooks'
 import { db } from '../lib/db'
 import { agora, ehOutros, formatarReais, novoId, valorTotal } from '../lib/format'
 import { reduzirImagem } from '../lib/image'
-import { useInventarioAtivo, useInventarios, useListas } from '../lib/hooks'
+import { useInventarioAtivo, useInventarios, useListas, useRelatorioAtivo, useRelatorios } from '../lib/hooks'
 import { excluirItem, salvarItem } from '../lib/repo'
 import { SITUACOES, type Foto, type FotoRascunho, type Situacao } from '../lib/types'
 import { Aviso, CampoReais, Confirmar, FotoGrande, FotoMini, Selo, Titulo } from '../components/Comuns'
@@ -39,6 +39,8 @@ export default function Ficha() {
   const { setores, categorias } = useListas()
   const inventarios = useInventarios()
   const invAtivo = useInventarioAtivo()
+  const relAtivo = useRelatorioAtivo()
+  const relatorios = useRelatorios()
 
   const [form, setForm] = useState<Form>(formVazio())
   const [fotosNovas, setFotosNovas] = useState<FotoRascunho[]>([])
@@ -194,7 +196,7 @@ export default function Ficha() {
           setor_outro: setorOutrosSelecionado ? form.setor_outro.trim() || null : null,
           valor_contabil: form.valor_contabil, valor_mercado: form.valor_mercado, observacoes: form.observacoes,
         },
-        fotosNovas, fotosRemovidas: removidas, inventarioId: invAtivo?.id, situacao: form.situacao,
+        fotosNovas, fotosRemovidas: removidas, inventarioId: invAtivo?.id, situacao: form.situacao, relatorioId: relAtivo?.id ?? localStorage.getItem('relatorioAtivo') ?? undefined,
       })
       await db.rascunhos.delete(chaveRascunho)
       sujo.current = false
@@ -251,6 +253,9 @@ export default function Ficha() {
   return (
     <div className="pb-4">
       <Titulo voltar>{editando ? 'Ficha do item' : 'Novo item'}</Titulo>
+      <p className="-mt-3 mb-4 text-base text-slate-600">
+        Relatório: <b>{(editando ? relatorios.find((r) => r.id === item?.relatorio_id)?.nome : null) ?? relAtivo?.nome ?? '—'}</b>
+      </p>
 
       {mensagem && (
         <div role="status" className="sticky top-16 z-10 mb-3 rounded-xl bg-emerald-600 p-3 text-base font-semibold text-white shadow-lg">

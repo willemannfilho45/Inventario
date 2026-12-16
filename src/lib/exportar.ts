@@ -5,8 +5,10 @@ import { formatarNumero, formatarReais } from './format'
 const MOEDA = '"R$" #,##0.00'
 const marcaAno = (s: string | undefined) => (s === 'conferido' ? 'Ok' : s === 'nao_encontrado' ? 'Não encontrado' : '')
 
-export function nomeArquivo(rel: Relatorio, setor: string, ext: string) {
-  const partes = ['inventario', rel.inventario?.ano ?? 'geral']
+const limpar = (s: string) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/\W+/g, '-').replace(/^-|-$/g, '').toLowerCase()
+
+export function nomeArquivo(rel: Relatorio, setor: string, ext: string, nomeRelatorio?: string) {
+  const partes: (string | number)[] = [nomeRelatorio ? limpar(nomeRelatorio) || 'inventario' : 'inventario', rel.inventario?.ano ?? 'geral']
   if (setor) partes.push(setor.normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/\W+/g, '-').toLowerCase())
   partes.push(new Date().toISOString().slice(0, 10))
   return `${partes.join('_')}.${ext}`

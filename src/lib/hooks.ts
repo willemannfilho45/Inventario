@@ -1,14 +1,47 @@
 import { useLiveQuery } from 'dexie-react-hooks'
 import { useEffect, useState, useSyncExternalStore } from 'react'
-import { db } from './db'
+import { db, RELATORIO_PADRAO } from './db'
 import { reduzirImagem } from './image'
 import { supabase } from './supabase'
-import type { Conferencia, Foto, Inventario, Item, Opcao, Situacao } from './types'
+import type { Conferencia, Foto, Inventario, Item, Opcao, Relatorio, Situacao } from './types'
 
 const vazio: never[] = []
 
-export function useItens(): Item[] {
+/** Itens do relatório em uso (ou de outro relatório, se informado) */
+export function useItens(relatorioId?: string): Item[] {
+  const ativo = useRelatorioAtivo()
+  // enquanto o relatório em uso não carregou, não mostra itens (evita piscar a lista de outro)
+  const rid = relatorioId ?? ativo?.id ?? null
+  return useLiveQuery(
+    () => (rid ? db.itens.filter((i) => !i.excluido_em && (i.relatorio_id ?? RELATORIO_PADRAO) === rid).toArray() : []),
+    [rid], vazio as Item[],
+  ) ?? vazio
+}
+
+/** Todos os itens de todos os relatórios (para contagens na aba Relatórios) */
+export function useTodosItens(): Item[] {
   return useLiveQuery(() => db.itens.filter((i) => !i.excluido_em).toArray(), [], vazio as Item[]) ?? vazio
+}
+
+export function useRelatorios(): Relatorio[] {
+  const rs = useLiveQuery(() => db.relatorios.filter((r) => !r.excluido_em).toArray(), [], vazio as Relatorio[])
+  return [...rs].sort((a, b) => a.criado_em.localeCompare(b.criado_em) || a.nome.localeCompare(b.nome, 'pt-BR'))
+}
+
+// ---------------- relatório em uso (preferência do aparelho) ----------------
+const CHAVE_REL = 'relatorioAtivo'
+const ouvintesRel = new Set<() => void>()
+export function definirRelatorioAtivo(id: string) {
+  localStorage.setItem(CHAVE_REL, id)
+  ouvintesRel.forEach((f) => f())
+}
+export function useRelatorioAtivo(): Relatorio | null {
+  const relatorios = useRelatorios()
+  const escolhido = useSyncExternalStore(
+    (f) => (ouvintesRel.add(f), () => ouvintesRel.delete(f)),
+    () => localStorage.getItem(CHAVE_REL),
+  )
+  return relatorios.find((r) => r.id === escolhido) ?? relatorios.find((r) => r.id === RELATORIO_PADRAO) ?? relatorios[0] ?? null
 }
 
 export function useListas() {

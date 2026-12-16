@@ -2,13 +2,14 @@ import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { listarPerfis, usePerfil } from '../lib/perfil'
 import { formatarNumero } from '../lib/format'
-import { mapaSituacao, useConferencias, useFotosPorItem, useInventarioAtivo, useItens } from '../lib/hooks'
+import { mapaSituacao, useConferencias, useFotosPorItem, useInventarioAtivo, useItens, useRelatorioAtivo } from '../lib/hooks'
 import { StatusEnvio } from '../components/Layout'
 import { IconeMais } from '../components/Icones'
 
 export default function Inicio() {
   const itens = useItens()
   const inv = useInventarioAtivo()
+  const relatorio = useRelatorioAtivo()
   const sit = mapaSituacao(useConferencias(), inv?.id)
   const fotos = useFotosPorItem()
 
@@ -33,6 +34,7 @@ export default function Inicio() {
         </Link>
       )}
       <div className="cartao">
+        <Link to="/relatorios" className="mb-1 block truncate text-base font-semibold text-slate-600">{relatorio?.nome} ▾</Link>
         <div className="flex items-baseline justify-between">
           <h1 className="text-xl font-bold">Inventário {inv?.ano ?? '—'}</h1>
           <Link to="/mais" className="text-base font-medium text-marca underline">trocar</Link>
@@ -59,7 +61,7 @@ export default function Inicio() {
       </Link>
       <div className="grid grid-cols-2 gap-3">
         <Link to="/itens" className="btn-secundario">Ver itens</Link>
-        <Link to="/relatorio" className="btn-secundario">Relatório</Link>
+        <Link to="/relatorio" className="btn-secundario">Totais e PDF</Link>
       </div>
     </div>
   )

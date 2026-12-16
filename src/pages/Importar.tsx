@@ -1,7 +1,7 @@
 import { useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { formatarReais } from '../lib/format'
-import { useItens, useListas } from '../lib/hooks'
+import { useItens, useListas, useRelatorioAtivo } from '../lib/hooks'
 import { analisarLinhas, CAMPOS, detectarCabecalho, lerXlsx, mapaAutomatico, type Campo, type Celula, type Mapa } from '../lib/importar'
 import { criarInventario, gravarImportacao } from '../lib/repo'
 import { Aviso, Confirmar, Selo, Titulo } from '../components/Comuns'
@@ -14,6 +14,7 @@ const letra = (i: number) => {
 
 export default function Importar() {
   const itensExistentes = useItens().length
+  const relatorio = useRelatorioAtivo()
   const { setores, categorias } = useListas()
   const [abas, setAbas] = useState<{ nome: string; linhas: Celula[][] }[] | null>(null)
   const [nomeArq, setNomeArq] = useState('')
@@ -80,7 +81,7 @@ export default function Importar() {
     setLendo(true)
     try {
       for (const a of new Set(Object.values(anos))) await criarInventario(a)
-      const criados = await gravarImportacao(aImportar, catPadrao || null)
+      const criados = await gravarImportacao(aImportar, catPadrao || null, relatorio!.id)
       setResultado({ criados, linhasArquivo: linhasDados })
       setAbas(null)
     } catch (e) {
@@ -107,6 +108,9 @@ export default function Importar() {
     <div className="space-y-5">
       <Titulo voltar>Importar planilha</Titulo>
 
+      {relatorio && (
+        <Aviso>Os itens serão importados para o relatório <b>{relatorio.nome}</b>. Para importar em outro, troque de relatório na aba Relatórios.</Aviso>
+      )}
       {!abas && (
         <>
           <p className="text-base text-slate-700">
@@ -207,7 +211,7 @@ export default function Importar() {
               {vaziasNoFim > 0 && <li className="text-base text-slate-600">{vaziasNoFim} linha(s) vazia(s) no fim do arquivo foram desconsideradas.</li>}
             </ul>
             {itensExistentes > 0 && (
-              <div className="mt-3"><Aviso tipo="alerta">Já existem {itensExistentes} itens no sistema. A importação vai <b>adicionar</b> novos itens, sem apagar nem substituir os atuais.</Aviso></div>
+              <div className="mt-3"><Aviso tipo="alerta">Já existem {itensExistentes} itens no relatório {relatorio?.nome}. A importação vai <b>adicionar</b> novos itens, sem apagar nem substituir os atuais.</Aviso></div>
             )}
             <div className="mt-4 grid grid-cols-2 gap-2">
               <button className={`chip justify-center ${!verTodas ? 'border-marca bg-marca text-white' : 'border-slate-300'}`} onClick={() => setVerTodas(false)}>

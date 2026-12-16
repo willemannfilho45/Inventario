@@ -10,6 +10,7 @@ import Inicio from './pages/Inicio'
 import Ficha from './pages/Ficha'
 import Itens from './pages/Itens'
 import Relatorio from './pages/Relatorio'
+import Relatorios from './pages/Relatorios'
 import Mais from './pages/Mais'
 import Importar from './pages/Importar'
 
@@ -83,6 +84,7 @@ export default function App() {
         <Route path="item/novo" element={<Ficha />} />
         <Route path="item/:id" element={<Ficha />} />
         <Route path="relatorio" element={<Relatorio />} />
+        <Route path="relatorios" element={<Relatorios />} />
         <Route path="mais" element={<Mais />} />
         <Route path="mais/importar" element={<Importar />} />
         <Route path="*" element={<Navigate to="/" replace />} />

@@ -46,10 +46,11 @@ function paraServidor<T extends object>(r: T): Record<string, unknown> {
   return o
 }
 
-type NomeTabela = 'setores' | 'categorias' | 'inventarios' | 'itens' | 'fotos' | 'conferencias'
+type NomeTabela = 'setores' | 'categorias' | 'relatorios' | 'inventarios' | 'itens' | 'fotos' | 'conferencias'
 const ORDEM: { tabela: NomeTabela; conflito: string }[] = [
   { tabela: 'setores', conflito: 'id' },
   { tabela: 'categorias', conflito: 'id' },
+  { tabela: 'relatorios', conflito: 'id' },
   { tabela: 'inventarios', conflito: 'id' },
   { tabela: 'itens', conflito: 'id' },
   { tabela: 'fotos', conflito: 'id' },

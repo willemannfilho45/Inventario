@@ -11,6 +11,8 @@ export interface Opcao {
 
 export interface Item {
   id: string
+  /** relatório (lista) a que o item pertence */
+  relatorio_id?: string
   quantidade: number
   descricao: string
   ano_compra: number | null
@@ -25,6 +27,15 @@ export interface Item {
   observacoes: string | null
   origem: string | null
   criado_por: string | null
+  criado_em: string
+  atualizado_em: string
+  excluido_em: string | null
+  pendente?: 0 | 1
+}
+
+export interface Relatorio {
+  id: string
+  nome: string
   criado_em: string
   atualizado_em: string
   excluido_em: string | null
