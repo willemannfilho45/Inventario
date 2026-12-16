@@ -1,4 +1,6 @@
+import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
+import { listarPerfis, usePerfil } from '../lib/perfil'
 import { formatarNumero } from '../lib/format'
 import { mapaSituacao, useConferencias, useFotosPorItem, useInventarioAtivo, useItens } from '../lib/hooks'
 import { StatusEnvio } from '../components/Layout'
@@ -15,10 +17,21 @@ export default function Inicio() {
   const pendentes = itens.length - conferidos - naoEncontrados
   const semFoto = itens.filter((i) => !fotos.get(i.id)?.length).length
   const semValor = itens.filter((i) => i.valor_mercado === null).length
+  const perfil = usePerfil()
+  const [aguardando, setAguardando] = useState(0)
+  useEffect(() => {
+    if (perfil?.admin && navigator.onLine)
+      listarPerfis().then((l) => setAguardando(l.filter((p) => !p.aprovado).length)).catch(() => undefined)
+  }, [perfil?.admin])
   const pct = itens.length ? Math.round((conferidos / itens.length) * 100) : 0
 
   return (
     <div className="space-y-4">
+      {aguardando > 0 && (
+        <Link to="/mais#usuarios" className="block rounded-xl bg-amber-100 p-3 text-base font-semibold text-amber-900 ring-1 ring-amber-300">
+          {aguardando} conta(s) aguardando liberação. Toque para liberar.
+        </Link>
+      )}
       <div className="cartao">
         <div className="flex items-baseline justify-between">
           <h1 className="text-xl font-bold">Inventário {inv?.ano ?? '—'}</h1>

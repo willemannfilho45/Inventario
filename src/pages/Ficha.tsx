@@ -61,43 +61,65 @@ export default function Ficha() {
   const conferencias = useLiveQuery(() => (id ? db.conferencias.where('item_id').equals(id).toArray() : []), [id], [])
 
   // ---- carregar item / rascunho ----
+  const sujo = useRef(false)
   useEffect(() => {
     let vivo = true
+    sujo.current = false
     setCarregado(false)
     ;(async () => {
       const r = await db.rascunhos.get(chaveRascunho)
       let base = formVazio()
+      let fotos: FotoRascunho[] = []
+      let rem: string[] = []
+      let rec = false
       if (id) {
         const it = await db.itens.get(id)
         if (!it) return vivo && setCarregado(true)
-        const conf = invAtivo ? await db.conferencias.get([invAtivo.id, id]) : undefined
         base = {
           quantidade: String(it.quantidade), descricao: it.descricao, ano_compra: it.ano_compra ? String(it.ano_compra) : '',
           categoria_id: it.categoria_id ?? '', setor_id: it.setor_id ?? '', valor_contabil: it.valor_contabil,
-          valor_mercado: it.valor_mercado, observacoes: it.observacoes ?? '', situacao: conf?.situacao ?? 'pendente',
+          valor_mercado: it.valor_mercado, observacoes: it.observacoes ?? '', situacao: 'pendente',
         }
         if (r && r.atualizado_em > it.atualizado_em) {
           base = { ...base, ...(r.dados.form as Form) }
-          setFotosNovas(r.fotos)
-          setRemovidas((r.dados.removidas as string[]) ?? [])
-          setRecuperado(true)
+          fotos = r.fotos
+          rem = (r.dados.removidas as string[]) ?? []
+          rec = true
         } else if (r) await db.rascunhos.delete(chaveRascunho)
       } else if (r) {
         base = { ...base, ...(r.dados.form as Form) }
-        setFotosNovas(r.fotos)
-        setRecuperado(true)
+        fotos = r.fotos
+        rec = true
       }
-      if (vivo) {
+      // nunca apaga o que a pessoa já começou a digitar enquanto carregava
+      if (vivo && !sujo.current) {
         setForm(base)
-        setCarregado(true)
+        setFotosNovas(fotos)
+        setRemovidas(rem)
+        setRecuperado(rec)
+        situacaoCarregada.current = rec
       }
+      if (vivo) setCarregado(true)
     })()
     return () => { vivo = false }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [chaveRascunho, invAtivo?.id])
+  }, [chaveRascunho, id])
+
+  // situação do item no inventário em andamento (só ao abrir uma ficha existente)
+  const situacaoCarregada = useRef(false)
+  const situacaoTocada = useRef(false)
+  useEffect(() => {
+    situacaoCarregada.current = false
+    situacaoTocada.current = false
+  }, [id, invAtivo?.id])
+  useEffect(() => {
+    if (!id || !invAtivo || !carregado || situacaoCarregada.current) return
+    situacaoCarregada.current = true
+    void db.conferencias.get([invAtivo.id, id]).then((c) => {
+      if (!situacaoTocada.current) setForm((f) => ({ ...f, situacao: c?.situacao ?? 'pendente' }))
+    })
+  }, [id, invAtivo, carregado])
 
   // ---- rascunho automático ----
-  const sujo = useRef(false)
   useEffect(() => {
     if (!carregado || !sujo.current) return
     const t = setTimeout(() => {
@@ -108,6 +130,7 @@ export default function Ficha() {
 
   function mudar<K extends keyof Form>(k: K, v: Form[K]) {
     sujo.current = true
+    if (k === 'situacao') situacaoTocada.current = true
     setForm((f) => ({ ...f, [k]: v }))
     if (erros[k]) setErros((e) => ({ ...e, [k]: undefined }))
   }

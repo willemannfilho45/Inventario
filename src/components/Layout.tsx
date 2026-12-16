@@ -11,7 +11,7 @@ export function StatusEnvio({ grande = false }: { grande?: boolean }) {
   if (modoLocal)
     return grande ? (
       <div className="rounded-xl bg-amber-50 p-3 text-amber-900 ring-1 ring-amber-200">
-        <b>Modo local:</b> o Supabase ainda não foi configurado. Os dados ficam só neste aparelho.
+        <b>Modo de teste:</b> o Supabase ainda não foi configurado, então não há login e os dados ficam só neste aparelho.
       </div>
     ) : null
   const texto = !online

@@ -22,12 +22,19 @@ export function useEstadoSync() {
   )
 }
 
+let acessoLiberado = false
+/** Só sincroniza depois que a conta foi aprovada */
+export function definirAcesso(v: boolean) {
+  acessoLiberado = v
+  if (v) agendarSync(200)
+}
+
 let rodando: Promise<void> | null = null
 let deNovo = false
 let timer: ReturnType<typeof setTimeout> | undefined
 
 export async function sincronizarAgora(): Promise<void> {
-  if (!supabase) return
+  if (!supabase || !acessoLiberado) return
   if (rodando) {
     deNovo = true
     return rodando

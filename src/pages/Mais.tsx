@@ -1,5 +1,5 @@
-import { useState } from 'react'
-import { Link } from 'react-router-dom'
+import { useEffect, useState } from 'react'
+import { Link, useLocation } from 'react-router-dom'
 import { useLiveQuery } from 'dexie-react-hooks'
 import { db } from '../lib/db'
 import { formatarNumero } from '../lib/format'
@@ -9,6 +9,8 @@ import { supabase } from '../lib/supabase'
 import { StatusEnvio } from '../components/Layout'
 import { Aviso, Confirmar, Titulo } from '../components/Comuns'
 import type { Opcao } from '../lib/types'
+import { usePerfil } from '../lib/perfil'
+import Usuarios from './Usuarios'
 
 export default function Mais() {
   const inventarios = useInventarios()
@@ -18,7 +20,14 @@ export default function Mais() {
   const [ano, setAno] = useState('')
   const [erroAno, setErroAno] = useState<string | null>(null)
   const [sair, setSair] = useState(false)
-  const email = useLiveQuery(async () => (supabase ? (await supabase.auth.getSession()).data.session?.user.email : null), [])
+  const perfil = usePerfil()
+  const { hash } = useLocation()
+  useEffect(() => {
+    if (!hash) return
+    const t = setTimeout(() => document.getElementById(hash.slice(1))?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 150)
+    return () => clearTimeout(t)
+  }, [hash])
+  const email = perfil?.email
   const idsItens = new Set(itens.map((i) => i.id))
 
   async function novoInventario() {
@@ -34,6 +43,8 @@ export default function Mais() {
   return (
     <div className="space-y-8">
       <Titulo voltar>Configurações</Titulo>
+
+      {perfil?.admin && <Usuarios />}
 
       <section>
         <h2 className="mb-2 text-xl font-bold">Inventários por ano</h2>
@@ -81,7 +92,7 @@ export default function Mais() {
         <StatusEnvio grande />
         {supabase ? (
           <>
-            {email && <p className="text-base text-slate-600">Conectado como <b>{email}</b></p>}
+            {email && <p className="text-base text-slate-600">Conectado como <b>{perfil?.nome ? `${perfil.nome} · ` : ''}{email}</b></p>}
             <button className="btn-perigo w-full" onClick={() => setSair(true)}>Sair</button>
           </>
         ) : (

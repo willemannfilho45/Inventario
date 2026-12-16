@@ -10,12 +10,22 @@ Sistema para fazer o inventário da loja pelo celular: uma ficha por item, com f
 2. Clique em **New project**. Dê um nome (ex.: `inventario-loja`), crie uma senha forte para o banco (guarde-a) e escolha a região **South America (São Paulo)**. Clique em **Create new project** e espere uns 2 minutos.
 3. No menu da esquerda, abra **SQL Editor** → **New query**.
 4. Abra o arquivo `supabase/schema.sql` deste projeto, copie **todo** o conteúdo, cole no editor e clique em **Run**. Isso:
-   - cria as tabelas (itens, fotos, setores, categorias, inventários e conferências);
-   - liga as **regras de acesso (RLS)**, para que só quem está logado veja os dados;
-   - cria o bucket de fotos **privado**;
+   - cria as tabelas (itens, fotos, setores, categorias, inventários, conferências e perfis de usuário);
+   - liga as **regras de acesso (RLS)**: só contas **aprovadas** veem e alteram dados;
+   - cria o bucket de fotos **privado**, também só para contas aprovadas;
    - cadastra as listas iniciais e os inventários 2023 e 2026.
-5. **Desligue o cadastro aberto:** vá em **Authentication → Sign In / Providers → Email** e desmarque **Allow new users to sign up**. Assim, só entra quem você cadastrar.
-6. **Cadastre as pessoas que vão contar:** em **Authentication → Users → Add user → Create new user**, informe o e-mail e a senha de cada uma (marque **Auto Confirm User**).
+   (Se você já tinha rodado uma versão anterior, rode de novo: o script pode ser executado várias vezes.)
+5. Em **Authentication → Sign In / Providers → Email**, deixe **Allow new users to sign up** **ligado**, para as pessoas poderem criar conta pelo app. Deixe **Confirm email** ligado: a pessoa recebe um e-mail e confirma antes de entrar.
+6. Em **Authentication → URL Configuration**, coloque o endereço do site publicado em **Site URL** e também em **Redirect URLs**. É para lá que os links de confirmação e de "esqueci minha senha" levam.
+
+### Como funcionam as contas
+- Qualquer pessoa com o link pode **criar conta** (nome, e-mail e senha), mas **não vê nada** até ser liberada.
+- **A primeira conta criada vira administradora** e já entra direto. Crie a sua primeiro.
+- Quando alguém cria conta, a administradora vê no Início "N conta(s) aguardando liberação". Em **Configurações → Usuários** ela pode **Liberar acesso**, **Recusar**, **Bloquear acesso** ou **Tornar administrador**.
+- Essa regra fica no próprio banco: mesmo quem tentar acessar o Supabase por fora não consegue ler nada sem estar aprovado.
+- Esqueceu a senha? Na tela de entrada, toque em **Esqueci minha senha**.
+
+> O Supabase gratuito envia poucos e-mails por hora. Se muita gente for criar conta no mesmo dia, configure um SMTP próprio em **Authentication → Emails → SMTP Settings**, ou desligue **Confirm email**.
 
 ## 2. Onde colocar as chaves
 
@@ -31,7 +41,7 @@ Sistema para fazer o inventário da loja pelo celular: uma ficha por item, com f
 
 ⚠️ **Nunca use a chave `service_role` (secret) neste sistema**, nem coloque chaves dentro do código. A chave *anon* pode ficar no navegador porque o banco está protegido pelas regras de acesso (RLS). O arquivo `.env.local` já está no `.gitignore` e não vai para o GitHub.
 
-> Sem as chaves, o sistema abre em **modo local**: funciona, mas os dados ficam só naquele aparelho. Serve para testar.
+> Sem as chaves, ao rodar no computador (`npm run dev`), o sistema abre em **modo de teste**, sem login e com os dados só naquele aparelho. O **site publicado sem as chaves não abre**: mostra um aviso de "Configuração pendente", porque o uso exige conta.
 
 ## 3. Rodar no computador (para testar)
 
@@ -55,9 +65,10 @@ npm run build    # gera a versão final na pasta dist/
    - `VITE_SUPABASE_ANON_KEY` (a chave anon / public).
 4. Vá em **Actions → Publicar no GitHub Pages → Run workflow** (ele também roda sozinho a cada envio).
 5. Em 2 ou 3 minutos o app estará em `https://SEU-USUARIO.github.io/inventario/`. Mande esse link para quem vai contar.
-6. No Supabase, em **Authentication → URL Configuration**, coloque esse endereço em **Site URL**.
+6. No Supabase, em **Authentication → URL Configuration**, coloque esse endereço em **Site URL** e em **Redirect URLs**.
+7. Abra o link e **crie a sua conta primeiro**: ela será a administradora.
 
-> Se os secrets não forem criados, o app publicado abre em **modo local**: cada celular guarda os próprios dados e nada é compartilhado.
+> Sem esses secrets o site publicado mostra "Configuração pendente" e não deixa ninguém usar.
 
 ### Opção B: Vercel (gratuito)
 
@@ -74,7 +85,7 @@ npm run build    # gera a versão final na pasta dist/
 - **Android (Chrome):** abra o endereço → menu ⋮ → **Instalar app** (ou **Adicionar à tela inicial**).
 - **iPhone (Safari):** abra o endereço → botão **Compartilhar** → **Adicionar à Tela de Início**.
 
-Abra o app instalado **uma vez com internet** e faça o login. Depois disso, ele funciona mesmo sem sinal.
+Abra o app instalado **uma vez com internet**, crie a conta (ou entre) e espere a liberação. Depois disso, ele funciona mesmo sem sinal.
 
 ---
 
