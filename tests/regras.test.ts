@@ -103,6 +103,15 @@ describe('relatório', () => {
     expect(r.pendencias.naoConferidos.map((l) => l.item.id)).toEqual(['b'])
     expect(r.pendencias.semFoto.length).toBe(2)
   })
+  it('categoria "Outros" com texto livre', () => {
+    const outros = CATEGORIAS_PADRAO.find((c) => c.nome === 'Outros')!
+    const r = montarRelatorio({
+      itens: [{ ...itens[0], categoria_id: outros.id, categoria_outro: 'Ferramentas' }], setores: SETORES_PADRAO, categorias: CATEGORIAS_PADRAO,
+      inventarios, conferencias, fotos: new Map(), filtros: { inventarioId: 'i26', setorId: '', situacao: '' },
+    })
+    expect(r.linhas[0].categoriaDetalhe).toBe('Outros: Ferramentas')
+    expect(r.porCategoria.map((g) => g.nome)).toEqual(['Outros']) // agrupa em "Outros"
+  })
   it('filtro por setor', () => {
     expect(rel(SETORES_PADRAO[1].id).resumo.itens).toBe(1)
   })

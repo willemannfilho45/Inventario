@@ -11,6 +11,8 @@ export interface LinhaRelatorio {
   item: Item
   setor: string
   categoria: string
+  /** categoria para exibir: "Outros: Ferramentas" quando houver texto livre */
+  categoriaDetalhe: string
   situacao: Situacao
   /** situação em cada ano de inventário */
   porAno: Map<number, Situacao>
@@ -72,6 +74,10 @@ export function montarRelatorio(d: {
         totalContabil: valorTotal(item.quantidade, item.valor_contabil),
         fotos: d.fotos.get(item.id) ?? [],
       }
+    })
+    .map((l) => {
+      const extra = l.item.categoria_outro?.trim()
+      return { ...l, categoriaDetalhe: extra ? `${l.categoria}: ${extra}` : l.categoria }
     })
     .filter((l) => !filtros.situacao || l.situacao === filtros.situacao)
     .sort((a, b) => a.setor.localeCompare(b.setor, 'pt-BR') || a.item.descricao.localeCompare(b.item.descricao, 'pt-BR'))

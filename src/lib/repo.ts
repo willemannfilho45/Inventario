@@ -11,7 +11,7 @@ async function usuarioId(): Promise<string | null> {
 }
 
 export type DadosItem = Pick<Item,
-  'quantidade' | 'descricao' | 'ano_compra' | 'categoria_id' | 'setor_id' | 'valor_contabil' | 'valor_mercado' | 'observacoes'>
+  'quantidade' | 'descricao' | 'ano_compra' | 'categoria_id' | 'categoria_outro' | 'setor_id' | 'valor_contabil' | 'valor_mercado' | 'observacoes'>
 
 /** Salva a ficha (nova ou existente), as fotos novas e a situação no inventário */
 export async function salvarItem(opts: {
@@ -122,7 +122,7 @@ export async function gravarImportacao(
       await db.itens.put({
         id, quantidade: d.quantidade, descricao: d.descricao, ano_compra: d.ano_compra,
         setor_id: await achar('setores', setores, d.setor),
-        categoria_id: (await achar('categorias', categorias, d.categoria)) ?? categoriaPadrao,
+        categoria_id: (await achar('categorias', categorias, d.categoria)) ?? categoriaPadrao, categoria_outro: null,
         valor_contabil: d.valor_contabil, valor_mercado: d.valor_mercado, observacoes: d.observacoes, origem: d.origem,
         criado_por: usuario, criado_em: t, atualizado_em: t, excluido_em: null, pendente: 1,
       })

@@ -174,7 +174,7 @@ function LinhaItem({ l, mostrarSituacao }: { l: LinhaRelatorio; mostrarSituacao?
         <FotoMini foto={l.fotos[0]} classe="size-14" />
         <div className="min-w-0 flex-1">
           <p className="truncate font-semibold">{l.item.descricao}</p>
-          <p className="text-sm text-slate-600">Qtd {l.item.quantidade} · {l.setor} · {formatarReais(l.totalMercado)}</p>
+          <p className="text-sm text-slate-600">Qtd {l.item.quantidade} · {l.setor} · {l.categoriaDetalhe} · {formatarReais(l.totalMercado)}</p>
         </div>
         {mostrarSituacao && <Selo cor={corSituacao(l.situacao)}>{rotuloSituacao(l.situacao)}</Selo>}
       </Link>

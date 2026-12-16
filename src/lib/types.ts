@@ -15,6 +15,8 @@ export interface Item {
   descricao: string
   ano_compra: number | null
   categoria_id: string | null
+  /** texto livre quando a categoria é "Outros" */
+  categoria_outro?: string | null
   setor_id: string | null
   valor_contabil: number | null
   valor_mercado: number | null

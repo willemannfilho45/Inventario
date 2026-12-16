@@ -38,6 +38,9 @@ create table if not exists public.itens (
   excluido_em timestamptz
 );
 
+-- texto livre quando a categoria escolhida é "Outros"
+alter table public.itens add column if not exists categoria_outro text;
+
 create table if not exists public.fotos (
   id uuid primary key,
   item_id uuid not null references public.itens(id) on delete cascade,

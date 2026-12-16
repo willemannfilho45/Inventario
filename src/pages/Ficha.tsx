@@ -2,7 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import { Link, useNavigate, useParams } from 'react-router-dom'
 import { useLiveQuery } from 'dexie-react-hooks'
 import { db } from '../lib/db'
-import { agora, formatarReais, novoId, valorTotal } from '../lib/format'
+import { agora, ehOutros, formatarReais, novoId, valorTotal } from '../lib/format'
 import { reduzirImagem } from '../lib/image'
 import { useInventarioAtivo, useInventarios, useListas } from '../lib/hooks'
 import { excluirItem, salvarItem } from '../lib/repo'
@@ -15,6 +15,7 @@ interface Form {
   descricao: string
   ano_compra: string
   categoria_id: string
+  categoria_outro: string
   setor_id: string
   valor_contabil: number | null
   valor_mercado: number | null
@@ -23,7 +24,7 @@ interface Form {
 }
 
 const formVazio = (setor = ''): Form => ({
-  quantidade: '1', descricao: '', ano_compra: '', categoria_id: '', setor_id: setor,
+  quantidade: '1', descricao: '', ano_compra: '', categoria_id: '', categoria_outro: '', setor_id: setor,
   valor_contabil: null, valor_mercado: null, observacoes: '', situacao: 'conferido',
 })
 
@@ -77,7 +78,7 @@ export default function Ficha() {
         if (!it) return vivo && setCarregado(true)
         base = {
           quantidade: String(it.quantidade), descricao: it.descricao, ano_compra: it.ano_compra ? String(it.ano_compra) : '',
-          categoria_id: it.categoria_id ?? '', setor_id: it.setor_id ?? '', valor_contabil: it.valor_contabil,
+          categoria_id: it.categoria_id ?? '', categoria_outro: it.categoria_outro ?? '', setor_id: it.setor_id ?? '', valor_contabil: it.valor_contabil,
           valor_mercado: it.valor_mercado, observacoes: it.observacoes ?? '', situacao: 'pendente',
         }
         if (r && r.atualizado_em > it.atualizado_em) {
@@ -135,6 +136,7 @@ export default function Ficha() {
     if (erros[k]) setErros((e) => ({ ...e, [k]: undefined }))
   }
 
+  const outrosSelecionado = ehOutros(categorias.find((c) => c.id === form.categoria_id)?.nome)
   const qtd = Math.trunc(Number(form.quantidade)) || 0
   const total = valorTotal(qtd, form.valor_mercado)
   const anosConferido = useMemo(
@@ -164,6 +166,7 @@ export default function Ficha() {
 
   function validar() {
     const e: typeof erros = {}
+    if (outrosSelecionado && !form.categoria_outro.trim()) e.categoria_outro = 'Escreva qual é a categoria.'
     if (!Number.isInteger(Number(form.quantidade)) || Number(form.quantidade) < 1) e.quantidade = 'Informe uma quantidade de 1 ou mais.'
     if (!form.descricao.trim()) e.descricao = 'Escreva a descrição do item.'
     if (form.ano_compra && (!/^\d{4}$/.test(form.ano_compra) || +form.ano_compra < 1900 || +form.ano_compra > ANO_MAX))
@@ -182,7 +185,9 @@ export default function Ficha() {
         id,
         dados: {
           quantidade: qtd, descricao: form.descricao, ano_compra: form.ano_compra ? Number(form.ano_compra) : null,
-          categoria_id: form.categoria_id || null, setor_id: form.setor_id || null,
+          categoria_id: form.categoria_id || null,
+          categoria_outro: outrosSelecionado ? form.categoria_outro.trim() || null : null,
+          setor_id: form.setor_id || null,
           valor_contabil: form.valor_contabil, valor_mercado: form.valor_mercado, observacoes: form.observacoes,
         },
         fotosNovas, fotosRemovidas: removidas, inventarioId: invAtivo?.id, situacao: form.situacao,
@@ -297,6 +302,14 @@ export default function Ficha() {
             {opcoesCat.map((o) => <option key={o.id} value={o.id}>{o.nome}</option>)}
           </select>
         </div>
+        {outrosSelecionado && (
+          <div id="campo-categoria_outro">
+            <label className="rotulo" htmlFor="categoria_outro">Qual categoria? *</label>
+            <input id="categoria_outro" className="campo" placeholder="Ex.: Ferramentas, Decoração, Iluminação"
+              autoCapitalize="sentences" value={form.categoria_outro} onChange={(e) => mudar('categoria_outro', e.target.value)} />
+            {erroCampo('categoria_outro')}
+          </div>
+        )}
         <div>
           <label className="rotulo" htmlFor="setor">Setor</label>
           <select id="setor" className="campo" value={form.setor_id} onChange={(e) => mudar('setor_id', e.target.value)}>

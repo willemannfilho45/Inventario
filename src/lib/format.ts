@@ -76,6 +76,9 @@ export function normalizar(s: string): string {
   return s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().trim()
 }
 
+/** A categoria escolhida é "Outros"? (aceita "Outro", "outros"…) */
+export const ehOutros = (nome: string | null | undefined) => !!nome && /^outros?$/.test(normalizar(nome))
+
 export function formatarNumero(n: number): string {
   return new Intl.NumberFormat('pt-BR').format(n)
 }

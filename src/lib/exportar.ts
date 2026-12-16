@@ -32,7 +32,7 @@ export async function gerarExcel(rel: Relatorio, inventarios: Inventario[], desc
       i.quantidade, i.descricao, i.ano_compra ?? null, l.setor === '(sem setor)' ? null : l.setor,
       i.valor_contabil, i.valor_mercado, l.totalMercado,
       ...anos.map((a) => marcaAno(l.porAno.get(a)) || null),
-      i.observacoes, i.origem, l.categoria === '(sem categoria)' ? null : l.categoria,
+      i.observacoes, i.origem, l.categoria === '(sem categoria)' ? null : l.categoriaDetalhe,
     ])
   }
   const ultima = rel.linhas.length + 1
@@ -150,7 +150,7 @@ export async function gerarPdf(
       '', l.item.quantidade,
       [l.item.descricao, l.item.ano_compra ? `Ano: ${l.item.ano_compra}` : '', l.item.observacoes ? `Obs.: ${l.item.observacoes}` : '']
         .filter(Boolean).join('\n'),
-      `${l.setor}\n${l.categoria}`, R(l.item.valor_contabil), R(l.item.valor_mercado), R(l.totalMercado),
+      `${l.setor}\n${l.categoriaDetalhe}`, R(l.item.valor_contabil), R(l.item.valor_mercado), R(l.totalMercado),
       l.situacao === 'conferido' ? 'Conferido' : l.situacao === 'nao_encontrado' ? 'Não encontrado' : 'Pendente',
     ]),
     columnStyles: {
