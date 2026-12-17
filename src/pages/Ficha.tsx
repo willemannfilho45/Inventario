@@ -9,6 +9,7 @@ import { excluirItem, salvarItem } from '../lib/repo'
 import { SITUACOES, type Foto, type FotoRascunho, type Situacao } from '../lib/types'
 import { Aviso, CampoReais, Confirmar, FotoGrande, FotoMini, Selo, Titulo } from '../components/Comuns'
 import { IconeCamera, IconeGaleria, IconeX } from '../components/Icones'
+import { usePermissoes } from '../lib/perfil'
 
 interface Form {
   quantidade: string
@@ -41,6 +42,11 @@ export default function Ficha() {
   const invAtivo = useInventarioAtivo()
   const relAtivo = useRelatorioAtivo()
   const relatorios = useRelatorios()
+  const { podeConferir, podeEditarTudo } = usePermissoes()
+  /** auditor: só olha */
+  const leitura = !podeConferir
+  /** conferente: descrição e valores de item já salvo ficam travados */
+  const travado = editando && !podeEditarTudo
 
   const [form, setForm] = useState<Form>(formVazio())
   const [fotosNovas, setFotosNovas] = useState<FotoRascunho[]>([])
@@ -183,18 +189,21 @@ export default function Ficha() {
   }
 
   async function salvar(outro: boolean) {
-    if (!validar() || salvando) return
+    if (leitura || !validar() || salvando) return
     setSalvando(true)
     try {
+      // conferente: descrição e valores continuam como estão salvos
+      const fixos = travado && item ? { descricao: item.descricao, valor_contabil: item.valor_contabil, valor_mercado: item.valor_mercado } : null
       await salvarItem({
         id,
         dados: {
-          quantidade: qtd, descricao: form.descricao, ano_compra: form.ano_compra ? Number(form.ano_compra) : null,
+          quantidade: qtd, descricao: fixos?.descricao ?? form.descricao, ano_compra: form.ano_compra ? Number(form.ano_compra) : null,
           categoria_id: form.categoria_id || null,
           categoria_outro: outrosSelecionado ? form.categoria_outro.trim() || null : null,
           setor_id: form.setor_id || null,
           setor_outro: setorOutrosSelecionado ? form.setor_outro.trim() || null : null,
-          valor_contabil: form.valor_contabil, valor_mercado: form.valor_mercado, observacoes: form.observacoes,
+          valor_contabil: fixos ? fixos.valor_contabil : form.valor_contabil, valor_mercado: fixos ? fixos.valor_mercado : form.valor_mercado,
+          observacoes: form.observacoes,
         },
         fotosNovas, fotosRemovidas: removidas, inventarioId: invAtivo?.id, situacao: form.situacao, relatorioId: relAtivo?.id ?? localStorage.getItem('relatorioAtivo') ?? undefined,
       })
@@ -262,7 +271,10 @@ export default function Ficha() {
           ✓ {mensagem}
         </div>
       )}
-      {recuperado && (
+      {leitura && (
+        <div className="mb-4"><Aviso tipo="info">Você tem acesso de <b>auditor</b>: pode ver a ficha, mas não alterar.</Aviso></div>
+      )}
+      {recuperado && !leitura && (
         <div className="mb-4">
           <Aviso tipo="info">
             Recuperamos o rascunho que não foi salvo.{' '}
@@ -272,6 +284,7 @@ export default function Ficha() {
       )}
 
       <form className="space-y-5" onSubmit={(e) => { e.preventDefault(); void salvar(false) }} noValidate>
+        <fieldset disabled={leitura} className="contents">
         {/* Quantidade */}
         <div id="campo-quantidade">
           <label className="rotulo" htmlFor="quantidade">Quantidade *</label>
@@ -291,7 +304,9 @@ export default function Ficha() {
         <div id="campo-descricao">
           <label className="rotulo" htmlFor="descricao">Descrição *</label>
           <input id="descricao" ref={descricaoRef} className="campo" placeholder="Ex.: Bancada de ferramentas elétricas"
-            value={form.descricao} onChange={(e) => mudar('descricao', e.target.value)} autoCapitalize="sentences" enterKeyHint="next" />
+            value={form.descricao} onChange={(e) => mudar('descricao', e.target.value)} autoCapitalize="sentences" enterKeyHint="next"
+            disabled={travado} />
+          {travado && !leitura && <p className="mt-1 text-sm text-slate-600">🔒 Só o administrador altera a descrição e os valores de um item já salvo.</p>}
           {erroCampo('descricao')}
         </div>
 
@@ -333,17 +348,17 @@ export default function Ficha() {
               {erroCampo('setor_outro')}
             </div>
           )}
-          <Link to="/mais#listas" className="mt-1 inline-block text-sm font-medium text-marca underline">Editar listas de categorias e setores</Link>
+          {podeEditarTudo && <Link to="/mais#listas" className="mt-1 inline-block text-sm font-medium text-marca underline">Editar listas de categorias e setores</Link>}
         </div>
 
         {/* Valores */}
         <div>
           <label className="rotulo" htmlFor="vc">Valor contábil (unitário) <span className="font-normal text-slate-500">(opcional)</span></label>
-          <CampoReais id="vc" valor={form.valor_contabil} aoMudar={(v) => mudar('valor_contabil', v)} />
+          <CampoReais id="vc" valor={form.valor_contabil} aoMudar={(v) => mudar('valor_contabil', v)} desativado={travado} />
         </div>
         <div>
           <label className="rotulo" htmlFor="vm">Valor de mercado / estimado (unitário) <span className="font-normal text-slate-500">(opcional)</span></label>
-          <CampoReais id="vm" valor={form.valor_mercado} aoMudar={(v) => mudar('valor_mercado', v)} />
+          <CampoReais id="vm" valor={form.valor_mercado} aoMudar={(v) => mudar('valor_mercado', v)} desativado={travado} />
         </div>
         <div>
           <span className="rotulo">Valor total</span>
@@ -359,14 +374,15 @@ export default function Ficha() {
           <textarea id="obs" rows={3} className="campo h-auto py-3" placeholder="Ex.: Equipamento sem funcionar"
             value={form.observacoes} onChange={(e) => mudar('observacoes', e.target.value)} />
         </div>
+        </fieldset>
 
         {/* Fotos */}
         <div>
           <span className="rotulo">Fotos {qtdFotos === 0 && <Selo cor="amarelo">sem foto</Selo>}</span>
-          <div className="grid grid-cols-2 gap-3">
+          {!leitura && <div className="grid grid-cols-2 gap-3">
             <button type="button" className="btn-primario" onClick={() => cameraRef.current?.click()}><IconeCamera />Tirar foto</button>
             <button type="button" className="btn-secundario" onClick={() => galeriaRef.current?.click()}><IconeGaleria />Galeria</button>
-          </div>
+          </div>}
           <input ref={cameraRef} type="file" accept="image/*" capture="environment" className="hidden" data-testid="input-camera"
             onChange={(e) => { void adicionarFotos(e.target.files); e.target.value = '' }} />
           <input ref={galeriaRef} type="file" accept="image/*" multiple className="hidden" data-testid="input-galeria"
@@ -379,7 +395,7 @@ export default function Ficha() {
                   <button type="button" className="block w-full" onClick={() => setFotoAberta(f)} aria-label="Ver foto">
                     <FotoMini foto={f} classe="aspect-square w-full" />
                   </button>
-                  <BotaoRemover aoClicar={() => { sujo.current = true; setRemovidas((r) => [...r, f.id]) }} />
+                  {!leitura && <BotaoRemover aoClicar={() => { sujo.current = true; setRemovidas((r) => [...r, f.id]) }} />}
                 </div>
               ))}
               {fotosNovas.map((f) => (
@@ -394,7 +410,7 @@ export default function Ficha() {
 
         {/* Situação no inventário */}
         {invAtivo && (
-          <div>
+          <fieldset disabled={leitura}>
             <span className="rotulo">Situação no inventário {invAtivo.ano}</span>
             <div className="grid grid-cols-3 gap-2" role="radiogroup">
               {SITUACOES.map((s) => {
@@ -414,13 +430,15 @@ export default function Ficha() {
                 {anosConferido.length ? anosConferido.map((a) => <Selo key={a} cor="verde">✓ {a}</Selo>) : <span className="text-slate-500">nenhum ano ainda</span>}
               </p>
             )}
-          </div>
+          </fieldset>
         )}
 
         {item?.origem && <p className="text-base text-slate-600">Origem: <b>{item.origem}</b></p>}
 
         {/* Ações */}
-        <div className="space-y-3 pt-2">
+        {leitura ? (
+          <button type="button" className="btn-secundario w-full" onClick={() => nav(-1)}>Voltar</button>
+        ) : <div className="space-y-3 pt-2">
           <button type="submit" className="btn-primario w-full" disabled={salvando || processando > 0}>
             {editando ? 'Salvar alterações' : 'Salvar'}
           </button>
@@ -429,10 +447,10 @@ export default function Ficha() {
               Salvar e cadastrar outro
             </button>
           )}
-          {editando && (
+          {editando && podeEditarTudo && (
             <button type="button" className="btn-perigo w-full" onClick={() => setConfirmaExcluir(true)}>Excluir item</button>
           )}
-        </div>
+        </div>}
       </form>
 
       <Confirmar aberto={confirmaExcluir} titulo="Excluir este item?" perigo confirmar="Excluir"

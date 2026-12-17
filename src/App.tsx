@@ -1,9 +1,9 @@
-import { useCallback, useEffect, useState } from 'react'
+import { useCallback, useEffect, useState, type ReactNode } from 'react'
 import { Navigate, Route, Routes } from 'react-router-dom'
 import type { Session } from '@supabase/supabase-js'
 import { supabase } from './lib/supabase'
 import { iniciarSincronizacaoAutomatica, definirAcesso } from './lib/estado'
-import { carregarPerfil, definirPerfil, usePerfil } from './lib/perfil'
+import { carregarPerfil, definirPerfil, usePerfil, usePermissoes } from './lib/perfil'
 import Layout from './components/Layout'
 import Login, { AguardandoAprovacao, Moldura, NovaSenha } from './pages/Login'
 import Inicio from './pages/Inicio'
@@ -56,6 +56,15 @@ export default function App() {
     void atualizarPerfil()
   }, [userId, atualizarPerfil])
 
+  // o administrador pode trocar o nível de acesso: relê ao voltar para o app e a cada 2 minutos
+  useEffect(() => {
+    if (!supabase || !userId) return
+    const reler = () => { if (document.visibilityState === 'visible' && navigator.onLine) void atualizarPerfil() }
+    document.addEventListener('visibilitychange', reler)
+    const t = setInterval(reler, 120_000)
+    return () => { document.removeEventListener('visibilitychange', reler); clearInterval(t) }
+  }, [userId, atualizarPerfil])
+
   // Site publicado sem as chaves do Supabase: não abre sem conta
   if (!supabase && import.meta.env.PROD)
     return (
@@ -81,14 +90,21 @@ export default function App() {
       <Route element={<Layout />}>
         <Route index element={<Inicio />} />
         <Route path="itens" element={<Itens />} />
-        <Route path="item/novo" element={<Ficha />} />
+        <Route path="item/novo" element={<Exige conferir><Ficha /></Exige>} />
         <Route path="item/:id" element={<Ficha />} />
         <Route path="relatorio" element={<Relatorio />} />
         <Route path="relatorios" element={<Relatorios />} />
         <Route path="mais" element={<Mais />} />
-        <Route path="mais/importar" element={<Importar />} />
+        <Route path="mais/importar" element={<Exige admin><Importar /></Exige>} />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Route>
     </Routes>
   )
+}
+
+/** Abre a tela só para quem tem o nível de acesso; os outros voltam ao início */
+function Exige({ admin, conferir, children }: { admin?: boolean; conferir?: boolean; children: ReactNode }) {
+  const { ehAdmin, podeConferir } = usePermissoes()
+  if ((admin && !ehAdmin) || (conferir && !podeConferir)) return <Navigate to="/" replace />
+  return <>{children}</>
 }

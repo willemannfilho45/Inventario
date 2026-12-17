@@ -9,7 +9,7 @@ import { supabase } from '../lib/supabase'
 import { StatusEnvio } from '../components/Layout'
 import { Aviso, Confirmar, Titulo } from '../components/Comuns'
 import type { Opcao } from '../lib/types'
-import { usePerfil } from '../lib/perfil'
+import { rotuloPapel, usePerfil, usePermissoes } from '../lib/perfil'
 import Usuarios from './Usuarios'
 
 export default function Mais() {
@@ -21,6 +21,7 @@ export default function Mais() {
   const [erroAno, setErroAno] = useState<string | null>(null)
   const [sair, setSair] = useState(false)
   const perfil = usePerfil()
+  const { ehAdmin, papel } = usePermissoes()
   const { hash } = useLocation()
   useEffect(() => {
     if (!hash) return
@@ -44,7 +45,7 @@ export default function Mais() {
     <div className="space-y-8">
       <Titulo voltar>Configurações</Titulo>
 
-      {perfil?.admin && <Usuarios />}
+      {supabase && ehAdmin && <Usuarios />}
 
       <section>
         <h2 className="mb-2 text-xl font-bold">Inventários por ano</h2>
@@ -67,14 +68,15 @@ export default function Mais() {
             )
           })}
         </ul>
-        <div className="mt-3 flex gap-2">
+        {ehAdmin && <div className="mt-3 flex gap-2">
           <input className="campo" inputMode="numeric" maxLength={4} placeholder="Novo ano, ex.: 2027" aria-label="Ano do novo inventário"
             value={ano} onChange={(e) => setAno(e.target.value.replace(/\D/g, ''))} />
           <button className="btn-primario shrink-0" onClick={novoInventario}>Criar</button>
-        </div>
+        </div>}
         {erroAno && <p className="mt-1 text-base font-medium text-red-700">{erroAno}</p>}
       </section>
 
+      {ehAdmin && <>
       <section id="listas" className="scroll-mt-20">
         <h2 className="mb-3 text-xl font-bold">Listas</h2>
         <EditorLista lista="categorias" titulo="Categorias" />
@@ -86,6 +88,7 @@ export default function Mais() {
         <h2 className="mb-3 text-xl font-bold">Planilha</h2>
         <Link to="/mais/importar" className="btn-secundario w-full">Importar planilha (.xlsx)</Link>
       </section>
+      </>}
 
       <section className="space-y-3">
         <h2 className="text-xl font-bold">Envio e conta</h2>
@@ -93,6 +96,7 @@ export default function Mais() {
         {supabase ? (
           <>
             {email && <p className="text-base text-slate-600">Conectado como <b>{perfil?.nome ? `${perfil.nome} · ` : ''}{email}</b></p>}
+            <p className="text-base text-slate-600">Nível de acesso: <b>{rotuloPapel(papel)}</b></p>
             <button className="btn-perigo w-full" onClick={() => setSair(true)}>Sair</button>
           </>
         ) : (

@@ -117,3 +117,17 @@ tests/                testes automáticos
 ## Atualização: vários relatórios (dezembro de 2026)
 
 Quem já tinha o banco criado antes desta versão precisa rodar **uma vez** o arquivo `supabase/migracao-relatorios.sql` no Supabase (**SQL Editor → New query → colar → Run**) **antes** de publicar a nova versão do site. Os itens que já existem vão para o relatório "Inventário principal". Quem instalar do zero só precisa do `supabase/schema.sql`, que já inclui isso.
+
+## Níveis de acesso (dezembro de 2026)
+
+Cada conta liberada tem um nível, escolhido pelo administrador em **engrenagem → Usuários**:
+
+| Nível | O que pode fazer |
+|---|---|
+| **Administrador** | Tudo: liberar contas e escolher níveis, criar/renomear/excluir relatórios, editar listas, criar anos de inventário, importar planilha, alterar descrição e valores, excluir itens. |
+| **Conferente** | Fazer o inventário: cadastrar itens novos, marcar a situação, mudar quantidade, setor, categoria, ano, observações e fotos. **Não** altera descrição nem valores de item já salvo e não exclui itens. |
+| **Auditor** | Só visualizar e emitir relatórios (PDF e Excel). Não altera nada. |
+
+As regras valem no banco de dados (Supabase), não só nas telas. Contas novas ficam como **Auditor** até o administrador escolher outro nível. Se alguém tiver o nível reduzido com alterações ainda não enviadas, o servidor recusa essas alterações, o aparelho as desfaz e mostra um aviso.
+
+Quem já tinha o banco criado precisa rodar **uma vez** o arquivo `supabase/migracao-niveis.sql` no Supabase (**SQL Editor → New query → colar → Run**) **antes** de publicar esta versão. Quem já tinha conta liberada e não era administrador vira **Conferente**.

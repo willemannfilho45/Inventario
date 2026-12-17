@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { listarPerfis, usePerfil } from '../lib/perfil'
+import { listarPerfis, usePermissoes } from '../lib/perfil'
+import { supabase } from '../lib/supabase'
 import { formatarNumero } from '../lib/format'
 import { mapaSituacao, useConferencias, useFotosPorItem, useInventarioAtivo, useItens, useRelatorioAtivo } from '../lib/hooks'
 import { StatusEnvio } from '../components/Layout'
@@ -18,12 +19,12 @@ export default function Inicio() {
   const pendentes = itens.length - conferidos - naoEncontrados
   const semFoto = itens.filter((i) => !fotos.get(i.id)?.length).length
   const semValor = itens.filter((i) => i.valor_mercado === null).length
-  const perfil = usePerfil()
+  const { ehAdmin, podeConferir } = usePermissoes()
   const [aguardando, setAguardando] = useState(0)
   useEffect(() => {
-    if (perfil?.admin && navigator.onLine)
+    if (supabase && ehAdmin && navigator.onLine)
       listarPerfis().then((l) => setAguardando(l.filter((p) => !p.aprovado).length)).catch(() => undefined)
-  }, [perfil?.admin])
+  }, [ehAdmin])
   const pct = itens.length ? Math.round((conferidos / itens.length) * 100) : 0
 
   return (
@@ -56,9 +57,11 @@ export default function Inicio() {
 
       <StatusEnvio grande />
 
-      <Link to="/item/novo" className="btn-primario h-20 w-full text-xl">
-        <IconeMais width={30} height={30} strokeWidth={2.6} /> Novo item
-      </Link>
+      {podeConferir && (
+        <Link to="/item/novo" className="btn-primario h-20 w-full text-xl">
+          <IconeMais width={30} height={30} strokeWidth={2.6} /> Novo item
+        </Link>
+      )}
       <div className="grid grid-cols-2 gap-3">
         <Link to="/itens" className="btn-secundario">Ver itens</Link>
         <Link to="/relatorio" className="btn-secundario">Totais e PDF</Link>

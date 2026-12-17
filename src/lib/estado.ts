@@ -6,9 +6,11 @@ interface EstadoSync {
   online: boolean
   sincronizando: boolean
   erro: string | null
+  /** alterações desfeitas porque o nível de acesso não permite */
+  recusadas: number
 }
 
-let estado: EstadoSync = { online: typeof navigator === 'undefined' ? true : navigator.onLine, sincronizando: false, erro: null }
+let estado: EstadoSync = { online: typeof navigator === 'undefined' ? true : navigator.onLine, sincronizando: false, erro: null, recusadas: 0 }
 const ouvintes = new Set<() => void>()
 function definir(p: Partial<EstadoSync>) {
   estado = { ...estado, ...p }
@@ -44,8 +46,8 @@ export async function sincronizarAgora(): Promise<void> {
   definir({ sincronizando: true })
   rodando = (async () => {
     try {
-      await sincronizar(remotoSupabase(supabase))
-      definir({ erro: null })
+      const { recusadas } = await sincronizar(remotoSupabase(supabase))
+      definir({ erro: null, recusadas: estado.recusadas + recusadas })
     } catch (e) {
       const msg = e instanceof Error ? e.message : String(e)
       definir({ erro: /fetch|network|Failed/i.test(msg) ? 'Sem conexão com o servidor' : msg })
@@ -78,4 +80,8 @@ export function iniciarSincronizacaoAutomatica() {
   })
   setInterval(() => void sincronizarAgora(), 60_000)
   agendarSync(300)
+}
+
+export function limparRecusadas() {
+  definir({ recusadas: 0 })
 }

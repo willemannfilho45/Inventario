@@ -8,6 +8,8 @@ function servidorFalso() {
   const tabelas: Record<string, Map<string, Record<string, unknown>>> = {}
   const arquivos = new Map<string, Blob>()
   let online = false
+  /** simula o nível de acesso: devolve true para recusar a linha */
+  let recusar: (t: string, l: Record<string, unknown>) => boolean = () => false
   const chk = () => { if (!online) throw new TypeError('Failed to fetch') }
   const chave = (t: string, l: Record<string, unknown>) => (t === 'conferencias' ? `${l.inventario_id}|${l.item_id}` : String(l.id))
   const remoto: Remoto = {
@@ -15,6 +17,7 @@ function servidorFalso() {
     async gravar(t, ls) {
       chk()
       tabelas[t] ??= new Map()
+      if (ls.some((l) => recusar(t, l))) throw Object.assign(new Error('Sem permissão'), { code: '42501' })
       for (const l of ls) {
         if ('pendente' in l || 'blob' in l) throw new Error('campo local enviado ao servidor')
         const v = { ...l } as Record<string, unknown>
@@ -23,10 +26,14 @@ function servidorFalso() {
         tabelas[t].set(chave(t, l), v)
       }
     },
-    async enviarFoto(c, b) { chk(); arquivos.set(c, b) },
+    async enviarFoto(c, b) {
+      chk()
+      if (recusar('arquivos', { caminho: c })) throw Object.assign(new Error('new row violates row-level security policy'), { statusCode: '403' })
+      arquivos.set(c, b)
+    },
     async apagarFoto(c) { chk(); arquivos.delete(c) },
   }
-  return { remoto, tabelas, arquivos, ligar: (v: boolean) => (online = v) }
+  return { remoto, tabelas, arquivos, ligar: (v: boolean) => (online = v), definirRecusa: (f: typeof recusar) => (recusar = f) }
 }
 
 describe('uso sem internet', () => {
@@ -85,5 +92,34 @@ describe('uso sem internet', () => {
     await sincronizar(srv.remoto, b)
     expect((await b.itens.get('x'))?.descricao).toBe('Novo')
     expect(srv.tabelas.itens.get('x')?.descricao).toBe('Novo')
+  })
+
+  it('alteração recusada pelo nível de acesso é desfeita sem travar o envio do resto', async () => {
+    const srv = servidorFalso()
+    srv.ligar(true)
+    const b = new BancoLocal('celular-d')
+    await prepararBanco(b)
+    const t = '2026-01-01T00:00:00.000Z'
+    const t2 = '2026-02-01T00:00:00.000Z'
+    srv.tabelas.itens = new Map([['x', { id: 'x', quantidade: 1, descricao: 'Bancada', valor_mercado: '500', atualizado_em: t }]])
+    // conferente: o servidor recusa mudança de descrição
+    srv.definirRecusa((tab, l) => (tab === 'itens' && l.id === 'x' && l.descricao !== 'Bancada') || tab === 'arquivos')
+    const base = { ano_compra: null, categoria_id: null, setor_id: null, valor_contabil: null, observacoes: null, origem: null,
+      criado_por: null, criado_em: t, excluido_em: null, pendente: 1 as const }
+    await b.itens.bulkPut([
+      { ...base, id: 'x', quantidade: 3, descricao: 'Mudou', valor_mercado: 500, atualizado_em: t2 },
+      { ...base, id: 'y', quantidade: 1, descricao: 'Mesa nova', valor_mercado: 100, atualizado_em: t2 },
+    ])
+    await b.fotos.put({ id: 'f9', item_id: 'y', caminho: 'y/f9.jpg', ordem: 0, criado_em: t, atualizado_em: t,
+      excluido_em: null, blob: new Blob(['x']), miniatura: new Blob(['m']), pendente: 1 })
+
+    const r = await sincronizar(srv.remoto, b)
+    expect(r.recusadas).toBe(2)
+    expect(srv.tabelas.itens.get('y')?.descricao).toBe('Mesa nova') // o resto foi enviado
+    expect(srv.tabelas.itens.get('x')?.descricao).toBe('Bancada') // servidor não mudou
+    expect((await b.itens.get('x'))?.descricao).toBe('Bancada') // aparelho voltou ao que está no servidor
+    expect((await b.itens.get('x'))?.pendente).toBe(0)
+    expect(await b.fotos.get('f9')).toBeUndefined()
+    expect(await contarAguardando(b)).toBe(0)
   })
 })

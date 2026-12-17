@@ -17,7 +17,7 @@ input, select, textarea, button { font-size: 16px; } /* evita zoom no iPhone */
 .pt-safe { padding-top: env(safe-area-inset-top); }
 
 @utility campo {
-  @apply w-full h-14 rounded-xl border-2 border-slate-300 bg-white px-4 text-lg text-slate-900 outline-none focus:border-marca focus:ring-4 focus:ring-marca/15;
+  @apply w-full h-14 rounded-xl border-2 border-slate-300 bg-white px-4 text-lg text-slate-900 outline-none focus:border-marca focus:ring-4 focus:ring-marca/15 disabled:border-slate-200 disabled:bg-slate-100 disabled:text-slate-700 disabled:opacity-100;
 }
 @utility rotulo {
   @apply mb-1.5 block text-base font-semibold text-slate-800;

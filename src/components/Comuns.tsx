@@ -6,7 +6,7 @@ import type { Foto } from '../lib/types'
 import { IconeSemFoto, IconeVoltar } from './Icones'
 
 /** Campo de dinheiro: formata R$ 1.234,56 enquanto digita e abre o teclado numérico */
-export function CampoReais({ id, valor, aoMudar }: { id: string; valor: number | null; aoMudar: (v: number | null) => void }) {
+export function CampoReais({ id, valor, aoMudar, desativado }: { id: string; valor: number | null; aoMudar: (v: number | null) => void; desativado?: boolean }) {
   const [texto, setTexto] = useState(valor === null ? '' : formatarReais(valor))
   const ultimo = useRef(valor)
   useEffect(() => {
@@ -21,6 +21,7 @@ export function CampoReais({ id, valor, aoMudar }: { id: string; valor: number |
       className="campo"
       inputMode="numeric"
       autoComplete="off"
+      disabled={desativado}
       placeholder="sem valor"
       value={texto}
       onChange={(e) => {

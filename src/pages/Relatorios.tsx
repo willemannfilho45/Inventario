@@ -6,6 +6,7 @@ import { definirRelatorioAtivo, useConferencias, useInventarioAtivo, useRelatori
 import { criarRelatorio, excluirRelatorio, renomearRelatorio } from '../lib/repo'
 import type { Relatorio } from '../lib/types'
 import { Confirmar, Selo, Titulo } from '../components/Comuns'
+import { usePermissoes } from '../lib/perfil'
 import { IconeMais } from '../components/Icones'
 
 /** Aba Relatórios: listas separadas de itens, cada uma com seu nome */
@@ -16,6 +17,7 @@ export default function Relatorios() {
   const inv = useInventarioAtivo()
   const conferencias = useConferencias()
   const nav = useNavigate()
+  const { ehAdmin } = usePermissoes()
   const [novo, setNovo] = useState<string | null>(null)
   const [renomear, setRenomear] = useState<{ r: Relatorio; nome: string } | null>(null)
   const [excluir, setExcluir] = useState<Relatorio | null>(null)
@@ -60,7 +62,7 @@ export default function Relatorios() {
         Cada relatório tem os seus próprios itens. Toque em um para trabalhar nele e ver os totais.
       </p>
 
-      {novo === null ? (
+      {!ehAdmin ? null : novo === null ? (
         <button className="btn-primario mb-4 w-full" onClick={() => { setNovo(''); setErro(null) }}>
           <IconeMais /> Novo relatório
         </button>
@@ -96,12 +98,12 @@ export default function Relatorios() {
                 </span>
                 <span className="mt-0.5 block text-lg font-semibold text-marca">{formatarReais(somar(g.valores))}</span>
               </button>
-              <div className="flex border-t border-slate-100">
+              {ehAdmin && <div className="flex border-t border-slate-100">
                 <button className="h-12 flex-1 text-base font-medium text-marca" onClick={() => setRenomear({ r, nome: r.nome })}>Renomear</button>
                 {relatorios.length > 1 && (
                   <button className="h-12 flex-1 border-l border-slate-100 text-base font-medium text-red-700" onClick={() => setExcluir(r)}>Excluir</button>
                 )}
-              </div>
+              </div>}
             </li>
           )
         })}

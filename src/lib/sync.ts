@@ -38,6 +38,13 @@ export function remotoSupabase(sb: SupabaseClient): Remoto {
   }
 }
 
+/** O servidor recusou por falta de permissão (nível de acesso) ou porque o item não existe mais lá */
+export function ehRecusa(e: unknown): boolean {
+  const o = (e ?? {}) as { code?: string; message?: string; statusCode?: string | number; status?: number }
+  return o.code === '42501' || o.code === '23503' || String(o.statusCode ?? o.status) === '403'
+    || /row-level security|sem permiss/i.test(o.message ?? '')
+}
+
 const LOCAIS = ['pendente', 'blob', 'miniatura', 'valor_total']
 function paraServidor<T extends object>(r: T): Record<string, unknown> {
   const o: Record<string, unknown> = {}
@@ -57,8 +64,15 @@ const ORDEM: { tabela: NomeTabela; conflito: string }[] = [
   { tabela: 'conferencias', conflito: 'inventario_id,item_id' },
 ]
 
-/** Envia tudo que está marcado como pendente e depois baixa a versão do servidor */
-export async function sincronizar(remoto: Remoto, banco: BancoLocal = bancoPadrao) {
+/**
+ * Envia tudo que está marcado como pendente e depois baixa a versão do servidor.
+ * Alterações que o servidor recusa por falta de permissão são desfeitas neste aparelho
+ * (voltam a ser iguais ao servidor), para não travar o envio do resto.
+ * Devolve quantas foram desfeitas.
+ */
+export async function sincronizar(remoto: Remoto, banco: BancoLocal = bancoPadrao): Promise<{ recusadas: number }> {
+  let recusadas = 0
+  const chaveDe = (tabela: string, p: Record<string, unknown>) => (tabela === 'conferencias' ? [p.inventario_id, p.item_id] : p.id)
   // 1) ENVIAR
   for (const { tabela, conflito } of ORDEM) {
     const t = banco.table(tabela)
@@ -66,23 +80,50 @@ export async function sincronizar(remoto: Remoto, banco: BancoLocal = bancoPadra
     if (!pendentes.length) continue
     if (tabela === 'fotos') {
       for (const f of pendentes as unknown as Foto[]) {
-        if (f.excluido_em) await remoto.apagarFoto(f.caminho).catch(() => undefined)
-        else if (f.blob) await remoto.enviarFoto(f.caminho, f.blob)
-        await remoto.gravar('fotos', [paraServidor(f)], 'id')
+        try {
+          if (f.excluido_em) await remoto.apagarFoto(f.caminho).catch(() => undefined)
+          else if (f.blob) await remoto.enviarFoto(f.caminho, f.blob)
+          await remoto.gravar('fotos', [paraServidor(f)], 'id')
+        } catch (e) {
+          if (!ehRecusa(e)) throw e
+          recusadas++
+          await banco.fotos.delete(f.id)
+          continue
+        }
         // a foto já está no servidor: guarda só a miniatura para economizar espaço
         await banco.fotos.update(f.id, { pendente: 0, blob: undefined })
       }
       continue
     }
-    await remoto.gravar(tabela, pendentes.map(paraServidor), conflito)
-    await banco.transaction('rw', t, async () => {
+    let aceitas = pendentes
+    const recusadasAqui: Record<string, unknown>[] = []
+    try {
+      await remoto.gravar(tabela, pendentes.map(paraServidor), conflito)
+    } catch (e) {
+      if (!ehRecusa(e)) throw e
+      // descobre quais linhas foram recusadas enviando uma a uma
+      aceitas = []
       for (const p of pendentes) {
-        const chave = tabela === 'conferencias' ? [p.inventario_id, p.item_id] : p.id
+        try {
+          await remoto.gravar(tabela, [paraServidor(p)], conflito)
+          aceitas.push(p)
+        } catch (e2) {
+          if (!ehRecusa(e2)) throw e2
+          recusadasAqui.push(p)
+        }
+      }
+    }
+    await banco.transaction('rw', t, async () => {
+      for (const p of aceitas) {
+        const chave = chaveDe(tabela, p)
         const atual = (await t.get(chave as never)) as Record<string, unknown> | undefined
         // só limpa se não foi alterado de novo durante o envio
         if (atual && atual.atualizado_em === p.atualizado_em) await t.update(chave as never, { pendente: 0 } as never)
       }
+      // recusadas: apaga a cópia local; a versão do servidor volta na etapa "BAIXAR"
+      for (const p of recusadasAqui) await t.delete(chaveDe(tabela, p) as never)
     })
+    recusadas += recusadasAqui.length
   }
 
   // 2) BAIXAR
@@ -91,7 +132,7 @@ export async function sincronizar(remoto: Remoto, banco: BancoLocal = bancoPadra
     const t = banco.table(tabela)
     await banco.transaction('rw', t, async () => {
       for (const l of linhas) {
-        const chave = tabela === 'conferencias' ? [l.inventario_id, l.item_id] : l.id
+        const chave = chaveDe(tabela, l)
         const local = (await t.get(chave as never)) as Record<string, unknown> | undefined
         if (local?.pendente === 1) continue // alteração local ainda não enviada vence
         const novo: Record<string, unknown> = { ...l, pendente: 0 }
@@ -104,6 +145,7 @@ export async function sincronizar(remoto: Remoto, banco: BancoLocal = bancoPadra
     })
   }
   await gravarMeta('ultimaSincronizacao', new Date().toISOString(), banco)
+  return { recusadas }
 }
 
 /** Quantos itens têm alguma alteração aguardando envio */

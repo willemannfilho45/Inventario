@@ -7,7 +7,23 @@ export interface Perfil {
   nome: string | null
   aprovado: boolean
   admin: boolean
+  papel?: Papel
   criado_em?: string
+}
+
+export type Papel = 'admin' | 'conferente' | 'auditor'
+export const PAPEIS: { valor: Papel; rotulo: string; descricao: string }[] = [
+  { valor: 'admin', rotulo: 'Administrador', descricao: 'Acesso geral' },
+  { valor: 'conferente', rotulo: 'Conferente', descricao: 'Faz o inventário, sem alterar descrição e valores já salvos' },
+  { valor: 'auditor', rotulo: 'Auditor', descricao: 'Só visualiza e emite relatórios' },
+]
+export const rotuloPapel = (p: Papel) => PAPEIS.find((x) => x.valor === p)!.rotulo
+
+/** Nível de acesso da conta (sem Supabase, no modo de teste, é administrador) */
+export function papelDe(p: Perfil | null): Papel {
+  if (!supabase) return 'admin'
+  if (!p?.aprovado) return 'auditor'
+  return p.papel ?? (p.admin ? 'admin' : 'conferente')
 }
 
 let atual: Perfil | null = null
@@ -17,6 +33,19 @@ export function definirPerfil(p: Perfil | null) {
   ouvintes.forEach((f) => f())
 }
 export const usePerfil = () => useSyncExternalStore((f) => (ouvintes.add(f), () => ouvintes.delete(f)), () => atual)
+
+/** O que a pessoa logada pode fazer */
+export function usePermissoes() {
+  const papel = papelDe(usePerfil())
+  return {
+    papel,
+    ehAdmin: papel === 'admin',
+    /** cadastrar itens, fotos, situação, quantidade, setor... */
+    podeConferir: papel !== 'auditor',
+    /** alterar descrição e valores de item já salvo, excluir, mexer em listas e relatórios */
+    podeEditarTudo: papel === 'admin',
+  }
+}
 
 const chave = (id: string) => `perfil:${id}`
 
@@ -40,7 +69,7 @@ export async function listarPerfis(): Promise<Perfil[]> {
   return data as Perfil[]
 }
 
-export async function alterarPerfil(id: string, mudancas: Partial<Pick<Perfil, 'aprovado' | 'admin'>>) {
+export async function alterarPerfil(id: string, mudancas: Partial<Pick<Perfil, 'aprovado' | 'papel'>>) {
   const { error } = await supabase!.from('perfis').update(mudancas).eq('id', id)
   if (error) throw error
 }
