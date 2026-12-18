@@ -41,3 +41,4 @@ piloto grande no alto, nome gigante em itálico com rastro de velocidade e o car
 - Sombreado azul-escuro desfocado atrás de SEASON COMPLETED (`.sombra-titulo`) e sombras mais fortes nas letras.
 - Título duplicado só no contorno (SEASON em amarelo, COMPLETED em branco), deslocado para cima e para a direita, atrás das letras.
 - "48" vazado com as 3 linhas (contorno duplo 32/14 + cópia deslocada de 5 px), todas mais grossas que antes.
+- "48" vazado: o 4 em verde (#2fd16b) e o 8 em amarelo (#ffd21f).
