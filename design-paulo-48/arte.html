@@ -46,25 +46,30 @@
   .titulo .pre { position: absolute; left: 92px; top: -66px; font: 900 62px/1 "Unbounded"; color: var(--amarelo);
     letter-spacing: 2px; text-shadow: 0 6px 16px rgba(0,0,0,0.5); }
 
-  .tag { right: 78px; top: 1150px; display: flex; gap: 0; transform: skewX(-12deg) rotate(-4deg);
+  .tag { right: 78px; top: 1138px; display: flex; gap: 0; transform: skewX(-12deg) rotate(-4deg);
     box-shadow: 0 14px 30px rgba(0,0,0,0.45); }
   .tag span { font: 400 26px/1 "Michroma"; letter-spacing: 2px; padding: 12px 18px 11px; }
   .tag .a { background: var(--verde); color: #fff; }
   .tag .b { background: var(--amarelo); color: #0b1410; }
 
-  .rodape { left: 0; right: 0; bottom: 112px; text-align: center; font: 400 17px/1 "Michroma"; letter-spacing: 7px;
+  .rodape { left: 0; right: 0; bottom: 134px; text-align: center; font: 400 17px/1 "Michroma"; letter-spacing: 7px;
     color: rgba(255,255,255,0.9); text-shadow: 0 2px 8px rgba(0,0,0,0.7); }
 
   /* barra de patrocinadores (logos da arte Race Week) */
-  .barra { left: 0; right: 0; bottom: 0; height: 190px;
-    background: linear-gradient(180deg, rgba(4,22,15,0) 0%, rgba(4,22,15,0.85) 45%, #04160f 100%); }
-  .logos { left: 50%; bottom: 0; width: 900px; transform: translateX(-50%); }
+  .sombra-barra { left: 0; right: 0; bottom: 120px; height: 120px;
+    background: linear-gradient(180deg, rgba(4,22,15,0), rgba(4,22,15,0.8)); }
+  .barra { left: 0; right: 0; bottom: 0; height: 120px; background: #04160f;
+    box-shadow: 0 -1px 0 rgba(79,201,138,0.25); }
+  .logos { left: 50%; bottom: 27px; width: 900px; transform: translateX(-50%); }
+
+  /* 48 gigante vazado atrás do piloto, como na Race Week de Interlagos */
+  .numero { left: 0; top: 150px; width: 1080px; height: 760px; }
 
   /* borda lateral repetida, como na Race Week */
-  .borda { top: 0; bottom: 0; width: 46px; overflow: hidden; background: rgba(2,14,9,0.55); }
+  .borda { top: 0; bottom: 0; width: 46px; overflow: hidden; background: rgba(6,40,26,0.85); box-shadow: inset 0 0 0 1px rgba(79,201,138,0.12); }
   .borda.e { left: 0; } .borda.d { right: 0; }
   .borda div { position: absolute; top: 50%; left: 50%; white-space: nowrap;
-    font: 700 21px/1 "Unbounded"; letter-spacing: 3px; color: rgba(79,201,138,0.42); }
+    font: 700 21px/1 "Unbounded"; letter-spacing: 3px; color: rgba(120,220,160,0.55); }
   .borda.e div { transform: translate(-50%, -50%) rotate(-90deg); }
   .borda.d div { transform: translate(-50%, -50%) rotate(90deg); }
 
@@ -77,6 +82,21 @@
   <div class="abs fundo"></div>
   <div class="abs tinta"></div>
   <img class="abs faixa" src="camadas/foto-baixo.jpg" alt="" />
+  <svg class="abs numero" viewBox="0 0 1080 760">
+    <defs>
+      <mask id="vazado" maskUnits="userSpaceOnUse" x="0" y="0" width="1080" height="760">
+        <g font-family="Unbounded" font-weight="900" font-size="620" text-anchor="middle" fill="none" transform="translate(545 640) skewX(-12)">
+          <text stroke="#fff" stroke-width="22" stroke-linejoin="miter" letter-spacing="200">48</text>
+          <text stroke="#000" stroke-width="12" stroke-linejoin="miter" letter-spacing="200">48</text>
+          <text stroke="#fff" stroke-width="3" letter-spacing="200" transform="translate(26 -26)">48</text>
+        </g>
+      </mask>
+      <linearGradient id="g48" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#e8f24a"/><stop offset="1" stop-color="#4fc98a"/>
+      </linearGradient>
+    </defs>
+    <rect width="1080" height="760" fill="url(#g48)" mask="url(#vazado)" opacity="0.7"/>
+  </svg>
   <img class="abs piloto" src="camadas/piloto-recorte.png" alt="" />
   <img class="abs carro" src="camadas/carro-recorte.png" alt="" />
   <div class="abs vinheta"></div>
@@ -87,8 +107,9 @@
   </div>
   <div class="abs tag"><span class="a">F4 BRASIL</span><span class="b">#48</span></div>
 
+  <div class="abs sombra-barra"></div>
   <div class="abs barra"></div>
-  <img class="abs logos" src="camadas/logos.png" alt="Leo, Duratex, Tegus, Baldan, Meta, FGV" />
+  <img class="abs logos" src="camadas/logos.png" alt="Leo, Duratex, Tegus, Baldan, Meta, FGV, Solução" />
   <div class="abs borda e"><div>SEASON COMPLETED - F4 BRASIL #48 | SEASON COMPLETED - F4 BRASIL #48 | SEASON COMPLETED - F4 BRASIL #48 | SEASON COMPLETED - F4 BRASIL #48 | SEASON COMPLETED - F4 BRASIL #48 | SEASON COMPLETED - F4 BRASIL #48 | </div></div>
   <div class="abs borda d"><div>SEASON COMPLETED - F4 BRASIL #48 | SEASON COMPLETED - F4 BRASIL #48 | SEASON COMPLETED - F4 BRASIL #48 | SEASON COMPLETED - F4 BRASIL #48 | SEASON COMPLETED - F4 BRASIL #48 | SEASON COMPLETED - F4 BRASIL #48 | </div></div>
 

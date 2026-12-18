@@ -15,3 +15,8 @@ piloto grande no alto, nome gigante em itálico com rastro de velocidade e o car
 - `logos.py`: faixa de patrocinadores recortada de `assets/referencia-race-week.jpg`, ampliada 4x com Real-ESRGAN (`../design-ze-neto/upscale_ia.py`) e com o fundo verde removido → `camadas/logos.png`. A Solução ficou de fora: no print ela está coberta pelo ícone de som.
 - Borda lateral repetida "SEASON COMPLETED - F4 BRASIL #48 |", como na Race Week.
 - Fontes: Unbounded 900/700 (título e borda) e Michroma (textos pequenos).
+
+## Ajustes conforme a Race Week de Interlagos
+- `logos.py` agora usa `assets/referencia-race-week-2.jpg` (tem as 7 logos, Solução incluída), numa barra verde-escura sólida no rodapé.
+- "48" gigante vazado (contorno duplo verde/amarelo, SVG com máscara) atrás do piloto.
+- Bordas laterais com faixa verde mais visível.
