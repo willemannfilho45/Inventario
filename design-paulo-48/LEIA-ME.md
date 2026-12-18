@@ -26,3 +26,4 @@ piloto grande no alto, nome gigante em itálico com rastro de velocidade e o car
 - Título e borda em Tomorrow 900 itálico alargada (scaleX 1.22), fonte escolhida pelo cliente por ser a mais parecida com a do "RACE WEEK".
 - Texto da borda mais apagado.
 - "48" vazado também em Tomorrow 900 itálico, menor; borda lateral mais fina (26 px), com o texto rente ao limite da arte.
+- Céu nublado acima do guardrail: `assets/ceu-nublado-ia.png` (gerado por IA no ElevenLabs, nenhuma foto tinha céu nublado); do guardrail para baixo continua a foto do carro de perfil.

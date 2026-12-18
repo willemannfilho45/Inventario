@@ -21,6 +21,10 @@
 
   /* fundo: arquibancada borrada (foto diagonal), escurecida e puxada pro verde */
   .fundo { inset: 0; background: url(camadas/fundo-alto.jpg) center / cover; filter: brightness(.75); }
+  /* céu nublado acima do guardrail (gerado por IA, assets/ceu-nublado-ia.png) */
+  .ceu { left: 0; top: 0; width: 1080px; height: 700px; background: url(assets/ceu-nublado-ia.png) 60% 40% / cover;
+    filter: brightness(.9) contrast(1.05);
+    -webkit-mask-image: linear-gradient(180deg, #000 88%, transparent 100%); }
   .tinta { inset: 0; background:
       radial-gradient(70% 45% at 50% 28%, rgba(255,210,31,0.22), rgba(255,210,31,0) 70%),
       linear-gradient(180deg, rgba(0,0,0,0) 70%, rgba(0,0,0,0.35) 100%); }
@@ -33,7 +37,7 @@
   /* faixa da pista com o carro, embaixo */
   /* pista real da foto do carro de perfil (carro no lugar original), fundindo com o céu */
   .faixa { left: 0; bottom: 0; width: 1080px;
-    -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 30%); }
+    -webkit-mask-image: linear-gradient(180deg, transparent 4%, #000 11%); }
   /* carro recortado exatamente sobre o carro da foto, na frente do piloto */
   .carro { left: 15.9px; top: 857.6px; width: 1032.3px; filter: drop-shadow(0 0 18px rgba(0,0,0,0.55)); }
 
@@ -76,6 +80,7 @@
 <body>
 <div class="arte">
   <div class="abs fundo"></div>
+  <div class="abs ceu"></div>
   <div class="abs tinta"></div>
   <img class="abs faixa" src="camadas/foto-baixo.jpg" alt="" />
   <svg class="abs numero" viewBox="0 0 1080 760">
