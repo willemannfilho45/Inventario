@@ -22,7 +22,7 @@ pix_t = pix + torto
 
 luz = np.zeros(H * W, np.float32)
 vinco = np.zeros((H, W), np.float32)
-for pontos, inclinacao, peso, marca in ((45, 0.55, 1.0, 1.0), (260, 0.40, 0.7, 0.3), (1400, 0.25, 0.45, 0.0)):
+for pontos, inclinacao, peso, marca in ((18, 0.55, 1.0, 1.0), (140, 0.40, 0.7, 0.0), (900, 0.25, 0.45, 0.0)):
     sementes = rng.random((pontos, 2)) * [W, H]
     _, idx = cKDTree(sementes).query(pix_t, workers=-1)
     if marca:  # dobras marcadas em branco: fronteiras entre facetas
@@ -48,3 +48,22 @@ alfa = np.clip(alfa * 1.6, 0, 1) * 0.85
 rgba = np.zeros((H, W, 4), np.uint8); rgba[..., :3] = 255; rgba[..., 3] = (alfa * 255).astype(np.uint8)
 Image.fromarray(rgba, "RGBA").save("camadas/papel-dobras.png")
 print("ok papel")
+
+# sem dobras por baixo da foto de costas em verde (CSS: left -380, top -60, largura 860,
+# máscara que some entre 28% e 46% da altura) -> apaga o vinco onde a figura cobre
+fig = Image.open("camadas/costas-gigante-verde.png").getchannel("A")
+S = W / 1080
+fw = round(860 * S); fh = round(fig.height * fw / fig.width)
+fa = np.asarray(fig.resize((fw, fh), Image.LANCZOS), np.float32) / 255
+grad = np.clip((0.46 - np.linspace(0, 1, fh)) / (0.46 - 0.28), 0, 1)[:, None]
+fa = fa * grad
+cobre = np.zeros((H, W), np.float32)
+x0, y0 = round(-380 * S), round(-60 * S)
+xs, ys = max(0, x0), max(0, y0)
+xe, ye = min(W, x0 + fw), min(H, y0 + fh)
+cobre[ys:ye, xs:xe] = fa[ys - y0:ye - y0, xs - x0:xe - x0]
+cobre = np.asarray(Image.fromarray((cobre * 255).astype(np.uint8)).filter(ImageFilter.MaxFilter(9)).filter(ImageFilter.GaussianBlur(6)), np.float32) / 255
+d = np.array(Image.open("camadas/papel-dobras.png"))
+d[..., 3] = (d[..., 3] * (1 - cobre)).astype(np.uint8)
+Image.fromarray(d, "RGBA").save("camadas/papel-dobras.png")
+print("ok dobras fora da figura")
