@@ -34,6 +34,6 @@ Ordem: `preparar_camadas.py` → `corrigir_retrato.py` → `camadas_verde.py` �
 - `#sem-dobras` → fundo escuro sem dobras
 
 ## Post do feed 3:4 (1080x1440)
-- `feed.html`: a mesma composição do story num "palco" escalado 0,8; fundo, papel amassado e vinheta ocupam a arte inteira. ZÉ e 14 deslocados para continuarem sangrando pelas bordas.
-- Papel/dobras próprios do feed: `FEED=1 python3 papel_amassado.py` (mesma densidade de dobras do story, sem dobras na foto de costas).
+- `feed.html`: a mesma composição do story num "palco" escalado 0,8; fundo e vinheta ocupam a arte inteira. Sem papel amassado e sem a luz verde atrás do SESI (pedido do cliente). ZÉ e 14 deslocados para continuarem sangrando pelas bordas.
+- (Opcional) papel/dobras para o feed: `FEED=1 python3 papel_amassado.py` — hoje não usado.
 - Exportar: `node render.mjs feed.html ZE-NETO-14-feed 1440 2` → `ZE-NETO-14-feed.png/.jpg` (2160x2880) e `ZE-NETO-14-feed-1080.png` (1080x1440).
