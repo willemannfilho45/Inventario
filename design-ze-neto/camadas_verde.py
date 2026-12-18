@@ -7,13 +7,14 @@ VERDE = [(0.0, (2, 14, 11)), (0.45, (10, 92, 62)), (0.8, (84, 205, 146)), (1.0, 
 STOPS = VERDE
 
 
-def duotone(im, contrast=1.15):
+def duotone(im, contrast=1.15, stops=None):
+    stops = stops or STOPS
     rgba = im.convert("RGBA")
     a = np.array(rgba).astype(float)
     lum = (0.299 * a[..., 0] + 0.587 * a[..., 1] + 0.114 * a[..., 2]) / 255
     lum = np.clip((lum - 0.5) * contrast + 0.5, 0, 1)
     out = np.zeros_like(a)
-    for (p0, c0), (p1, c1) in zip(STOPS, STOPS[1:]):
+    for (p0, c0), (p1, c1) in zip(stops, stops[1:]):
         m = (lum >= p0) & (lum <= p1)
         t = ((lum - p0) / (p1 - p0))[m]
         for ch in range(3):
@@ -38,4 +39,7 @@ duotone(upscale(costas, 620), 1.0).filter(ImageFilter.GaussianBlur(14)).save(f"{
 # cartão de costas em verde
 quadra = Image.open("assets/foto-quadra.jpg")
 duotone(ImageEnhance.Brightness(quadra.crop((250, 280, 650, 700))).enhance(1.9), 1.25).resize((340, 360), Image.LANCZOS).save(f"{OUT}/card-costas-verde.png")
+# piso da quadra no mesmo azul do fundo (para o retângulo sob os pés)
+AZUL = [(0.0, (4, 14, 46)), (0.45, (22, 74, 190)), (0.8, (110, 170, 245)), (1.0, (235, 245, 255))]
+duotone(Image.open("assets/foto-quadra-amarela.jpg"), 1.15, AZUL).save(f"{OUT}/piso-azul.png")
 print("camadas verdes prontas")
