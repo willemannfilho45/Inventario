@@ -32,3 +32,8 @@ Ordem: `preparar_camadas.py` → `corrigir_retrato.py` → `camadas_verde.py` �
 - `node render.mjs "story.html#azul" ZE-NETO-14-story-azul 1920 3` → fundo azul com dobras
 - `node render.mjs "story.html#azul-sem-dobras" ZE-NETO-14-story-azul-sem-dobras 1920 3` → fundo azul sem dobras
 - `#sem-dobras` → fundo escuro sem dobras
+
+## Post do feed 3:4 (1080x1440)
+- `feed.html`: a mesma composição do story num "palco" escalado 0,8; fundo, papel amassado e vinheta ocupam a arte inteira. ZÉ e 14 deslocados para continuarem sangrando pelas bordas.
+- Papel/dobras próprios do feed: `FEED=1 python3 papel_amassado.py` (mesma densidade de dobras do story, sem dobras na foto de costas).
+- Exportar: `node render.mjs feed.html ZE-NETO-14-feed 1440 2` → `ZE-NETO-14-feed.png/.jpg` (2160x2880) e `ZE-NETO-14-feed-1080.png` (1080x1440).

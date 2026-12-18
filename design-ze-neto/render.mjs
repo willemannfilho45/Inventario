@@ -4,6 +4,7 @@
 //   node render.mjs story.html ZE-NETO-14-story 1920   (formato Stories)
 //   node render.mjs story.html ZE-NETO-14-story-3x 1920 3   (escala 3x: 3240x5760)
 //   node render.mjs "story.html#azul" ZE-NETO-14-story-azul 1920 3   (variações: #azul, #azul-sem-dobras, #sem-dobras)
+//   node render.mjs feed.html ZE-NETO-14-feed 1440 2   (post do feed 3:4, 1080x1440)
 import { createRequire } from "node:module";
 import path from "node:path";
 const { chromium } = createRequire(import.meta.url)("playwright");

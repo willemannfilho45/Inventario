@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<title>Zé Neto 14 — Feed 3:4</title>
+<style>
+  /* ===== CONFIGURAÇÃO ===== */
+  :root {
+    --azul: #1d5fe0;
+    --azul-medio: #1446b8;
+    --azul-escuro: #061a4a;
+    --azul-profundo: #030b24;
+    --branco: #ffffff;
+    --verde: #72bf44;
+  }
+  @font-face { font-family: "Saira"; font-weight: 800; font-style: italic; src: url(fonts/saira-latin-800-italic.woff2); }
+  @font-face { font-family: "Saira"; font-weight: 900; font-style: italic; src: url(fonts/saira-latin-900-italic.woff2); }
+  @font-face { font-family: "Audiowide"; src: url(fonts/audiowide-latin-400-normal.woff2); }
+  @font-face { font-family: "Racing"; src: url(fonts/racing-sans-one-latin-400-normal.woff2); }
+  @font-face { font-family: "Teko"; font-weight: 700; src: url(fonts/teko-latin-700-normal.woff2); }
+  @font-face { font-family: "Inter"; font-weight: 600; src: url(fonts/inter-latin-600-normal.woff2); }
+  @font-face { font-family: "Inter"; font-weight: 800; src: url(fonts/inter-latin-800-normal.woff2); }
+  @font-face { font-family: "Fraunces"; font-weight: 600; src: url(fonts/fraunces-latin-600-normal.woff2); }
+  @font-face { font-family: "Fraunces"; font-weight: 600; font-style: italic; src: url(fonts/fraunces-latin-600-italic.woff2); }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 1080px; height: 1440px; background: #000; }
+  .arte { position: relative; width: 1080px; height: 1440px; overflow: hidden;
+    background: radial-gradient(90% 60% at 60% 40%, #121826 0%, #070a12 60%, #020306 100%); }
+  .abs { position: absolute; }
+  /* post do feed 3:4: a composição do story (1080x1920) vai num "palco" escalado 0,8
+     e deslocado (108, -60); fundo, papel e vinheta ocupam a arte inteira */
+  .palco { left: 0; top: 0; width: 1080px; height: 1920px; transform: translate(108px, -60px) scale(.8); transform-origin: 0 0; }
+
+  /* fundo: arena em P&B frio */
+  .arena { left: 0; top: 0; width: 1080px; opacity: .35;
+    -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 14%, transparent 30%); }
+
+  /* textura de papel amassado, sutil, só no fundo */
+  .papel { left: 0; top: 0; width: 1080px; height: 1440px; mix-blend-mode: hard-light; opacity: .32; }
+
+  .dobras { left: 0; top: 0; width: 1080px; height: 1440px; opacity: .38; }
+
+  /* letras gigantes com glitch (cortadas pelas bordas, como na referência) */
+  .gl { font: 900 italic 470px/0.8 "Saira"; color: transparent; -webkit-text-stroke: 5px #fff; white-space: nowrap; letter-spacing: -8px; }
+  .ze { left: 470px; top: 290px; }
+  .num { left: -20px; top: 880px; font-size: 440px; }
+
+  /* figuras */
+  .costas-verde { left: -380px; top: -60px; width: 860px; opacity: 1; filter: brightness(1.8) contrast(1.1);
+    -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 28%, transparent 46%); }
+  .retrato-mono { left: 10px; top: 300px; width: 860px; opacity: .92;
+    -webkit-mask-image: linear-gradient(180deg, #000 40%, transparent 70%); }
+  .retrato-nat { left: 300px; top: 500px; width: 1040px;
+    filter: drop-shadow(0 0 1px rgba(255,255,255,0.5)) drop-shadow(-20px 0 50px rgba(0,0,0,0.6));
+    -webkit-mask-image: linear-gradient(180deg, #000 55%, transparent 85%); }
+  .acao { left: 300px; top: 700px; height: 1120px;
+    filter: drop-shadow(-24px 30px 40px rgba(0,0,0,0.6)); }
+  .desfocado { right: -330px; top: 1330px; width: 640px; opacity: .95; }
+
+  /* retângulo com o piso (alinhado aos pés do jogador) */
+  .piso { left: 210px; top: 1540px; width: 720px; height: 300px; overflow: hidden;
+    border: 6px solid #0b0f17; box-shadow: 0 24px 50px rgba(0,0,0,0.6); }
+  .piso img { position: absolute; left: -460.25px; top: -1341.25px; width: 1494.5px; }
+
+  /* luzes */
+  .bokeh { border-radius: 50%; }
+  .bv { background: radial-gradient(circle, rgba(70,200,140,0.55) 0%, rgba(70,200,140,0.15) 50%, rgba(70,200,140,0) 70%); }
+  .br { background: radial-gradient(circle, rgba(170,120,230,0.45) 0%, rgba(170,120,230,0.12) 50%, rgba(170,120,230,0) 70%); }
+  .vinheta { inset: 0; background: radial-gradient(120% 85% at 55% 45%, rgba(0,0,0,0) 50%, rgba(0,0,0,0.7) 100%); }
+
+  /* etiquetas verde-escuras */
+  .tag div { width: fit-content; background: rgba(12,72,52,0.95); color: #fff; font-family: "Audiowide";
+    line-height: 1; box-shadow: 0 14px 30px rgba(0,0,0,0.5); }
+  .tag div + div { margin-top: 8px; }
+  .info { left: 711px; top: 1374px; } /* centrado na altura do logo do SESI */
+  .info .l1 { font-size: 50px; padding: 14px 24px 10px; }
+  .info .l2 { font-size: 34px; padding: 10px 24px 8px; }
+  .clube { left: 50px; top: 1400px; display: flex; flex-direction: column; align-items: flex-end; }
+  .clube img { width: 210px; margin-bottom: 14px; filter: drop-shadow(0 6px 16px rgba(0,0,0,0.6)); }
+  .clube .l2 { font-size: 34px; padding: 10px 24px 8px; letter-spacing: 3px; }
+
+  .topo { left: 50%; top: 130px; width: 92px; height: 92px; transform: translateX(-50%); filter: drop-shadow(0 6px 16px rgba(0,0,0,0.5)); }
+
+  /* ===== VARIAÇÕES (escolhidas pelo #hash do endereço) =====
+     story.html#azul             -> fundo azul com dobras
+     story.html#azul-sem-dobras  -> fundo azul sem dobras
+     story.html#sem-dobras       -> fundo escuro sem dobras
+     As fotos do Zé Neto não mudam de cor em nenhuma variação. */
+  .azul .arte { background: radial-gradient(90% 60% at 60% 40%, #1d58d6 0%, #0b2c7a 55%, #04123a 100%); }
+  .azul .vinheta { background: radial-gradient(120% 85% at 55% 45%, rgba(0,0,0,0) 50%, rgba(2,8,30,0.7) 100%); }
+  /* ajustes do feed: ZÉ e 14 voltam a sangrar pelas bordas */
+  .palco .ze { left: 610px; }
+  .palco .num { left: -170px; }
+  .sem-dobras .papel, .sem-dobras .dobras { display: none; }
+</style>
+</head>
+<body>
+<div class="arte">
+  <img class="abs arena" src="camadas/arena-mono.jpg" alt="" />
+  <img class="abs papel" src="camadas/papel-amassado-feed.jpg" alt="" />
+  <img class="abs dobras" src="camadas/papel-dobras-feed.png" alt="" />
+  <div class="abs palco">
+  <img class="abs costas-verde" src="camadas/costas-gigante-verde.png" alt="" />
+  <div class="abs gl ze">ZÉ</div>
+  <div class="abs gl num">14</div>
+  <img class="abs retrato-nat" src="camadas/retrato-natural.png" alt="" />
+
+  <div class="abs bokeh bv" style="left:-80px;top:1280px;width:300px;height:300px;opacity:.6"></div>
+  <div class="abs bokeh br" style="left:700px;top:1050px;width:220px;height:220px;opacity:.7"></div>
+  <div class="abs bokeh bv" style="left:860px;top:1500px;width:240px;height:240px;opacity:.7"></div>
+
+  <div class="abs piso"><img src="camadas/piso-mono.jpg" alt="" /></div>
+  <img class="abs acao" src="camadas/acao.png" alt="" />
+  <img class="abs desfocado" src="camadas/costas-desfocado-verde.png" alt="" />
+  </div>
+  <div class="abs vinheta"></div>
+  <div class="abs palco">
+
+  <div class="abs tag info"><div class="l1">Zé Neto</div><div class="l2">Atleta - Futsal</div></div>
+  <div class="abs tag clube"><img src="assets/sesi-logo-branco.png" alt="SESI" /></div>
+
+  <svg class="abs topo" viewBox="0 0 120 120">
+    <rect x="17" y="16" width="43" height="11" rx="2" fill="#F7F5EF"/>
+    <rect x="29" y="52" width="31" height="11" rx="2" fill="#F7F5EF"/>
+    <rect x="60" y="16" width="43" height="11" rx="2" fill="#4FC98A"/>
+    <rect x="60" y="52" width="31" height="11" rx="2" fill="#4FC98A"/>
+    <path d="M54 16 H66 V102 A2 2 0 0 1 64 104 H56 A2 2 0 0 1 54 102 Z" fill="#4FC98A"/>
+  </svg>
+  </div>
+</div>
+<script>
+  const v = location.hash.slice(1);
+  if (v.includes("azul")) {
+    document.body.classList.add("azul");
+    document.querySelector(".arena").src = "camadas/arena-azul.jpg";
+    document.querySelector(".piso img").src = "camadas/piso-azul.jpg";
+  }
+  if (v.includes("sem-dobras")) document.body.classList.add("sem-dobras");
+</script>
+</body>
+</html>
