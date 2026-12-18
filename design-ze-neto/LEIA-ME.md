@@ -17,3 +17,11 @@ Artes do atleta Zé Neto (#14, SESI Futsal).
 - `camadas_verde.py`: gera as versões em duotone verde-esmeralda (figura de costas gigante, cartão de costas e primeiro plano desfocado).
 - O retângulo do piso usa a foto original `assets/foto-quadra-amarela.jpg`, posicionada para coincidir com o recorte do jogador (offset 311,283 na foto, escala 1,75).
 - `camadas_ref.py`: camadas do layout atual no estilo pôster de luta (arena e piso em P&B frio, retrato em cor natural e em P&B, reaproveitando o alfa corrigido).
+
+## Alta qualidade (super-resolução por IA)
+As fotos originais são pequenas (o jogador em ação tem 303×640 px), então eram ampliadas 3–4× e ficavam borradas.
+- `upscale_ia.py`: amplia 4× com Real-ESRGAN x4plus (ONNX, via onnxruntime). O modelo não está no repositório:
+  baixe `real-esrgan-x4plus-128.onnx` de huggingface.co/latentdivergence/realesrgan-x4plus-onnx e aponte `ESRGAN_ONNX` para ele.
+- `cutouts-hd/`: fotos ampliadas (retrato, jogador em ação, foto de costas, foto da quadra).
+- `camadas_hd.py`: gera as camadas finais já no tamanho de exportação (2×), misturando 20% da foto original para manter a textura da pele.
+Ordem: `preparar_camadas.py` → `corrigir_retrato.py` → `camadas_verde.py` → `camadas_ref.py` → `camadas_hd.py` → `node render.mjs story.html ZE-NETO-14-story 1920`.
