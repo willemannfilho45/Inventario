@@ -48,3 +48,4 @@ piloto grande no alto, nome gigante em itálico com rastro de velocidade e o car
 - Mesmo `arte.html`, escolhido pelo #hash: `arte.html#3x4` (1080x1440). O céu e o piloto crescem; do guardrail para baixo tudo desce junto.
 - Exportar em 3x: `node render.mjs "arte.html#3x4" PAULO-WILLEMANN-48-3x4 1440 3` → 3240x4320 (PNG e JPG).
 - Também existe `arte.html#9x16` (1080x1920, story), sem arquivo exportado.
+- Profundidade no título (como no exemplo de kart): perspectiva 3D (rotateY -22°), as letras crescem da esquerda para a direita.

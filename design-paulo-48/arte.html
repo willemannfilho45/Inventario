@@ -50,7 +50,7 @@
   .carro { left: 15.9px; top: calc(857.6px + var(--d)); width: 1032.3px; filter: drop-shadow(0 0 18px rgba(0,0,0,0.55)); }
 
   /* texto gigante com rastro de velocidade */
-  .titulo { left: 0; right: 0; top: calc(700px + var(--d)); text-align: center; transform: skewX(-10deg) rotate(-4deg); }
+  .titulo { left: 0; right: 0; top: calc(700px + var(--d)); text-align: center; transform: translateX(-75px) perspective(800px) rotateY(-22deg) rotate(-4deg) skewX(-8deg); transform-origin: 50% 50%; }
   .titulo .nome { transform: scaleX(1.22); font: 900 italic 100px/0.9 "Tomorrow"; z-index: 0; isolation: isolate; color: var(--branco); letter-spacing: -2px;
     text-shadow: 0 6px 0 rgba(0,0,0,0.35), 0 14px 34px rgba(0,0,0,0.7); white-space: nowrap; position: relative; }
   .titulo .rastro { position: absolute; inset: 0; z-index: -1; color: rgba(255,255,255,0.35); filter: blur(10px);
