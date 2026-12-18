@@ -1,0 +1,204 @@
+[
+  {
+    "id": "hook",
+    "file": "audio/voice-hook.mp3",
+    "start": 0.05,
+    "duration": 3.689,
+    "rate": 55,
+    "words": [
+      {
+        "text": "Sua",
+        "t": 0.03
+      },
+      {
+        "text": "loja",
+        "t": 0.248
+      },
+      {
+        "text": "ainda",
+        "t": 0.506
+      },
+      {
+        "text": "não",
+        "t": 0.675
+      },
+      {
+        "text": "aparece",
+        "t": 0.804
+      },
+      {
+        "text": "na",
+        "t": 1.143
+      },
+      {
+        "text": "internet",
+        "t": 1.207
+      },
+      {
+        "text": "Então",
+        "t": 2.182
+      },
+      {
+        "text": "ela",
+        "t": 2.504
+      },
+      {
+        "text": "tá",
+        "t": 2.633
+      },
+      {
+        "text": "perdendo",
+        "t": 2.706
+      },
+      {
+        "text": "cliente",
+        "t": 3.036
+      },
+      {
+        "text": "agora",
+        "t": 3.303
+      }
+    ],
+    "clickAt": 3.036
+  },
+  {
+    "id": "split",
+    "file": "audio/voice-split.mp3",
+    "start": 3.85,
+    "duration": 3.054,
+    "rate": 2,
+    "words": [
+      {
+        "text": "Enquanto",
+        "t": 0.03
+      },
+      {
+        "text": "isso",
+        "t": 0.545
+      },
+      {
+        "text": "o",
+        "t": 1.108
+      },
+      {
+        "text": "concorrente",
+        "t": 1.194
+      },
+      {
+        "text": "vende",
+        "t": 1.881
+      },
+      {
+        "text": "pelo",
+        "t": 2.236
+      },
+      {
+        "text": "celular",
+        "t": 2.457
+      }
+    ]
+  },
+  {
+    "id": "services",
+    "file": "audio/voice-services.mp3",
+    "start": 7.05,
+    "duration": 4.525,
+    "rate": 0,
+    "words": [
+      {
+        "text": "A",
+        "t": 0.03
+      },
+      {
+        "text": "gente",
+        "t": 0.155
+      },
+      {
+        "text": "cria",
+        "t": 0.505
+      },
+      {
+        "text": "seu",
+        "t": 0.805
+      },
+      {
+        "text": "site",
+        "t": 0.992
+      },
+      {
+        "text": "cardápio",
+        "t": 1.718
+      },
+      {
+        "text": "digital",
+        "t": 2.268
+      },
+      {
+        "text": "e",
+        "t": 2.843
+      },
+      {
+        "text": "artes",
+        "t": 2.917
+      },
+      {
+        "text": "que",
+        "t": 3.318
+      },
+      {
+        "text": "chamam",
+        "t": 3.443
+      },
+      {
+        "text": "atenção",
+        "t": 3.83
+      }
+    ]
+  },
+  {
+    "id": "final",
+    "file": "audio/voice-final.mp3",
+    "start": 12,
+    "duration": 3.718,
+    "rate": 14,
+    "words": [
+      {
+        "text": "2F",
+        "t": 0.03
+      },
+      {
+        "text": "Design",
+        "t": 0.589
+      },
+      {
+        "text": "Sua",
+        "t": 1.822
+      },
+      {
+        "text": "loja",
+        "t": 2.096
+      },
+      {
+        "text": "a",
+        "t": 2.458
+      },
+      {
+        "text": "um",
+        "t": 2.491
+      },
+      {
+        "text": "clique",
+        "t": 2.644
+      },
+      {
+        "text": "do",
+        "t": 2.973
+      },
+      {
+        "text": "cliente",
+        "t": 3.072
+      }
+    ],
+    "clickAt": 3.072
+  }
+]

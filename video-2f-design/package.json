@@ -10,7 +10,10 @@
     "render": "remotion render src/index.ts Reels out/2F-Design-reels.mp4 --codec=h264 --audio-codec=aac"
   },
   "dependencies": {
+    "@fontsource/fraunces": "^5.3.2",
+    "@fontsource/inter": "^5.3.2",
     "@remotion/cli": "^4.0.550",
+    "@remotion/fonts": "^4.0.550",
     "@remotion/google-fonts": "^4.0.550",
     "@remotion/media-utils": "^4.0.550",
     "@remotion/transitions": "^4.0.550",
