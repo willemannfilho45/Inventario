@@ -24,11 +24,11 @@ def duotone(im, stops, contrast=1.15):
     return Image.fromarray(out.astype(np.uint8))
 
 
-def hd(ia_path, orig, size):
+def hd(ia_path, orig, size, textura=None):
     """versão IA no tamanho final, com um pouco da textura da foto original"""
     ia = Image.open(ia_path).convert("RGBA").resize(size, Image.LANCZOS)
     org = orig.convert("RGBA").resize(size, Image.LANCZOS)
-    out = Image.blend(ia, org, TEXTURA)
+    out = Image.blend(ia, org, TEXTURA if textura is None else textura)
     arr = np.asarray(out).astype(np.float32)
     rng = np.random.default_rng(14)
     ruido = ImageFilter.GaussianBlur(0.6)
@@ -64,7 +64,8 @@ tom_natural(ret, 1.25, 0.75).save(f"{OUT}/retrato-natural.png")
 
 # jogador em ação (CSS 1120 px de altura -> 2240 px)
 acao_src = Image.open("cutouts/foto-quadra-amarela-clean.png")
-acao = hd("cutouts-hd/foto-quadra-amarela-clean.png", acao_src, tamanho("cutouts-hd/foto-quadra-amarela-clean.png", altura=2240))
+# rosto pequeno: a IA inventa demais, então aqui vale mais a foto original
+acao = hd("cutouts-hd/foto-quadra-amarela-clean.png", acao_src, tamanho("cutouts-hd/foto-quadra-amarela-clean.png", altura=2240), textura=0.8)
 tom_natural(acao, 1.12, 0.9).save(f"{OUT}/acao.png")
 
 # figura de costas em verde (CSS 860 px -> 1720 px)
