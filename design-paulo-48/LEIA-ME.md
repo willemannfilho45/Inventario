@@ -1,0 +1,8 @@
+# Arte — Paulo Willemann #48 (F4 Brasil)
+
+Pôster 1080×1350 (feed do Instagram) no estilo da referência `assets/referencia-season.png`:
+piloto grande no alto, nome gigante em itálico com rastro de velocidade e o carro passando na pista embaixo.
+
+- Fotos usadas: `assets/foto-piloto.jpg` (retrato), `assets/foto-perfil.jpg` (carro), `assets/foto-diagonal.jpg` (fundo borrado).
+- `recortar.py`: remove o fundo do retrato (rembg, isnet-general-use) → `camadas/piloto-recorte.png`.
+- `arte.html`: layout e textos. `node render.mjs arte.html PAULO-WILLEMANN-48 1350 2` exporta PNG/JPG em 2160×2700.

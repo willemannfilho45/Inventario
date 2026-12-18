@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<title>Paulo Willemann 48</title>
+<style>
+  @font-face { font-family: "Saira"; font-weight: 900; font-style: italic; src: url(fonts/saira-latin-900-italic.woff2); }
+  @font-face { font-family: "Saira"; font-weight: 800; font-style: italic; src: url(fonts/saira-latin-800-italic.woff2); }
+  @font-face { font-family: "Inter"; font-weight: 800; src: url(fonts/inter-latin-800-normal.woff2); }
+  @font-face { font-family: "Inter"; font-weight: 600; src: url(fonts/inter-latin-600-normal.woff2); }
+  :root { --amarelo: #ffd21f; --verde: #0f7a3c; --branco: #fff; }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 1080px; height: 1350px; background: #000; }
+  .arte { position: relative; width: 1080px; height: 1350px; overflow: hidden; background: #0b1410; }
+  .abs { position: absolute; }
+
+  /* fundo: arquibancada borrada (foto diagonal), escurecida e puxada pro verde */
+  .fundo { inset: -40px; background: url(assets/foto-diagonal.jpg) 0% 0% / 190% auto no-repeat;
+    filter: blur(5px) brightness(.62) saturate(1.1); }
+  .tinta { inset: 0; background:
+      radial-gradient(70% 45% at 50% 30%, rgba(255,210,31,0.22), rgba(255,210,31,0) 70%),
+      linear-gradient(180deg, rgba(6,40,22,0.55) 0%, rgba(6,40,22,0.1) 45%, rgba(0,0,0,0.0) 60%); }
+
+  /* piloto grande */
+  .piloto { left: 50%; top: 20px; width: 1020px; transform: translateX(-46%);
+    -webkit-mask-image: linear-gradient(180deg, #000 52%, transparent 74%);
+    filter: drop-shadow(0 30px 50px rgba(0,0,0,0.5)); }
+
+  /* faixa da pista com o carro, embaixo */
+  .faixa { left: 0; bottom: 0; width: 1080px;
+    -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 26%); }
+
+  /* texto gigante com rastro de velocidade */
+  .titulo { left: 0; right: 0; top: 690px; text-align: center; transform: skewX(-6deg) rotate(-4deg); }
+  .titulo .nome { font: 900 italic 172px/0.86 "Saira"; z-index: 0; isolation: isolate; color: var(--branco); letter-spacing: -4px;
+    text-shadow: 0 14px 30px rgba(0,0,0,0.45); white-space: nowrap; position: relative; }
+  .titulo .rastro { position: absolute; inset: 0; z-index: -1; color: rgba(255,255,255,0.35); filter: blur(10px);
+    transform: translateX(-46px); }
+  .titulo .rastro2 { position: absolute; inset: 0; z-index: -1; color: rgba(255,210,31,0.35); filter: blur(4px);
+    transform: translateX(-18px); }
+  .titulo .pre { position: absolute; left: 120px; top: -58px; font: 800 italic 64px/1 "Saira"; color: var(--amarelo);
+    letter-spacing: 2px; text-shadow: 0 6px 16px rgba(0,0,0,0.5); }
+
+  .tag { right: 80px; top: 880px; display: flex; gap: 0; transform: skewX(-12deg) rotate(-4deg);
+    box-shadow: 0 14px 30px rgba(0,0,0,0.45); }
+  .tag span { font: 800 30px/1 "Inter"; letter-spacing: 3px; padding: 12px 18px 11px; }
+  .tag .a { background: var(--verde); color: #fff; }
+  .tag .b { background: var(--amarelo); color: #0b1410; }
+
+  .rodape { left: 0; right: 0; bottom: 34px; text-align: center; font: 600 22px/1 "Inter"; letter-spacing: 8px;
+    color: rgba(255,255,255,0.9); text-shadow: 0 2px 8px rgba(0,0,0,0.7); }
+
+  .marca { right: 44px; top: 40px; width: 74px; height: 74px; filter: drop-shadow(0 4px 12px rgba(0,0,0,0.5)); }
+  .vinheta { inset: 0; background: radial-gradient(120% 90% at 50% 40%, rgba(0,0,0,0) 55%, rgba(0,0,0,0.55) 100%); }
+</style>
+</head>
+<body>
+<div class="arte">
+  <div class="abs fundo"></div>
+  <div class="abs tinta"></div>
+  <img class="abs piloto" src="camadas/piloto-recorte.png" alt="" />
+  <img class="abs faixa" src="camadas/faixa-carro.jpg" alt="" />
+  <div class="abs vinheta"></div>
+
+  <div class="abs titulo">
+    <div class="pre">PAULO</div>
+    <div class="nome"><span class="rastro">WILLEMANN</span><span class="rastro2">WILLEMANN</span>WILLEMANN</div>
+  </div>
+  <div class="abs tag"><span class="a">F4 BRASIL</span><span class="b">#48</span></div>
+
+  <div class="abs rodape">F4 BRAZILIAN CHAMPIONSHIP</div>
+
+  <svg class="abs marca" viewBox="0 0 120 120">
+    <rect x="17" y="16" width="43" height="11" rx="2" fill="#F7F5EF"/>
+    <rect x="29" y="52" width="31" height="11" rx="2" fill="#F7F5EF"/>
+    <rect x="60" y="16" width="43" height="11" rx="2" fill="#D9A23A"/>
+    <rect x="60" y="52" width="31" height="11" rx="2" fill="#D9A23A"/>
+    <path d="M54 16 H66 V102 A2 2 0 0 1 64 104 H56 A2 2 0 0 1 54 102 Z" fill="#D9A23A"/>
+  </svg>
+</div>
+</body>
+</html>
