@@ -43,3 +43,8 @@ piloto grande no alto, nome gigante em itálico com rastro de velocidade e o car
 - "48" vazado com as 3 linhas (contorno duplo 32/14 + cópia deslocada de 5 px), todas mais grossas que antes.
 - "48" vazado: o 4 em verde (#2fd16b) e o 8 em amarelo (#ffd21f).
 - Faixas laterais com fundo verde-escuro quase opaco (85%).
+
+## Formato 3:4 para o feed (alta qualidade)
+- Mesmo `arte.html`, escolhido pelo #hash: `arte.html#3x4` (1080x1440). O céu e o piloto crescem; do guardrail para baixo tudo desce junto.
+- Exportar em 3x: `node render.mjs "arte.html#3x4" PAULO-WILLEMANN-48-3x4 1440 3` → 3240x4320 (PNG e JPG).
+- Também existe `arte.html#9x16` (1080x1920, story), sem arquivo exportado.

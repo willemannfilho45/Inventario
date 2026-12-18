@@ -15,25 +15,30 @@
   @font-face { font-family: "Inter"; font-weight: 600; src: url(fonts/inter-latin-600-normal.woff2); }
   :root { --amarelo: #ffd21f; --verde: #0f7a3c; --branco: #fff; }
   * { margin: 0; padding: 0; box-sizing: border-box; }
-  html, body { width: 1080px; height: 1350px; background: #000; }
-  .arte { position: relative; width: 1080px; height: 1350px; overflow: hidden; background: #0b1410; }
+  /* formatos: 4:5 (padrão, 1080x1350), arte.html#3x4 (1080x1440), arte.html#9x16 (1080x1920).
+     --d = altura extra; o céu e o piloto crescem, o resto (guardrail para baixo) desce junto. */
+  :root { --h: 1350px; --d: 0px; --pw: 700px; --pt: 20px; }
+  .f3x4 { --h: 1440px; --d: 90px; --pw: 780px; --pt: 20px; }
+  .f9x16 { --h: 1920px; --d: 570px; --pw: 920px; --pt: 341px; }
+  html, body { width: 1080px; height: var(--h); background: #000; }
+  .arte { position: relative; width: 1080px; height: var(--h); overflow: hidden; background: #0b1410; }
   .abs { position: absolute; }
 
   /* fundo: arquibancada borrada (foto diagonal), escurecida e puxada pro verde */
   .fundo { inset: 0; background: url(camadas/fundo-alto.jpg) center / cover; filter: brightness(.75); }
   /* céu limpo e desfocado acima do guardrail (gerado por IA, ver ceu.py) */
-  .ceu { left: 0; top: 0; width: 1080px; height: 830px; background: url(camadas/ceu-limpo.jpg) 50% 30% / cover;
+  .ceu { left: 0; top: 0; width: 1080px; height: calc(830px + var(--d)); background: url(camadas/ceu-limpo.jpg) 50% 30% / cover;
     filter: saturate(.9);
     -webkit-mask-image: linear-gradient(180deg, #000 88%, transparent 100%); }
   /* degradê: o azul do céu escurece para o topo (azul-marinho, não preto) */
-  .ceu-degrade { left: 0; top: 0; width: 1080px; height: 830px; mix-blend-mode: multiply;
+  .ceu-degrade { left: 0; top: 0; width: 1080px; height: calc(830px + var(--d)); mix-blend-mode: multiply;
     background: linear-gradient(180deg, rgba(20,55,140,1) 0%, rgba(40,90,190,0.75) 25%, rgba(80,130,220,0) 60%); }
   .tinta { inset: 0; background:
       radial-gradient(70% 45% at 50% 28%, rgba(255,210,31,0.22), rgba(255,210,31,0) 70%),
       linear-gradient(180deg, rgba(0,0,0,0) 70%, rgba(0,0,0,0.35) 100%); }
 
   /* piloto grande */
-  .piloto { left: 50%; top: 20px; width: 700px; transform: translateX(-50%);
+  .piloto { left: 50%; top: var(--pt); width: var(--pw); transform: translateX(-50%);
     -webkit-mask-image: linear-gradient(180deg, #000 82%, transparent 98%);
     filter: drop-shadow(0 30px 50px rgba(0,0,0,0.5)); }
 
@@ -42,10 +47,10 @@
   .faixa { left: 0; bottom: 0; width: 1080px;
     -webkit-mask-image: linear-gradient(183deg, transparent 23.5%, #000 25.5%); }
   /* carro recortado exatamente sobre o carro da foto, na frente do piloto */
-  .carro { left: 15.9px; top: 857.6px; width: 1032.3px; filter: drop-shadow(0 0 18px rgba(0,0,0,0.55)); }
+  .carro { left: 15.9px; top: calc(857.6px + var(--d)); width: 1032.3px; filter: drop-shadow(0 0 18px rgba(0,0,0,0.55)); }
 
   /* texto gigante com rastro de velocidade */
-  .titulo { left: 0; right: 0; top: 700px; text-align: center; transform: skewX(-10deg) rotate(-4deg); }
+  .titulo { left: 0; right: 0; top: calc(700px + var(--d)); text-align: center; transform: skewX(-10deg) rotate(-4deg); }
   .titulo .nome { transform: scaleX(1.22); font: 900 italic 100px/0.9 "Tomorrow"; z-index: 0; isolation: isolate; color: var(--branco); letter-spacing: -2px;
     text-shadow: 0 6px 0 rgba(0,0,0,0.35), 0 14px 34px rgba(0,0,0,0.7); white-space: nowrap; position: relative; }
   .titulo .rastro { position: absolute; inset: 0; z-index: -1; color: rgba(255,255,255,0.35); filter: blur(10px);
@@ -66,11 +71,11 @@
   .logos { left: 50%; bottom: 34px; width: 860px; transform: translateX(-50%); filter: drop-shadow(0 3px 10px rgba(0,0,0,0.6)); }
 
   /* sombreado escuro atrás de SEASON COMPLETED, para destacar o título */
-  .sombra-titulo { left: -40px; top: 560px; width: 1160px; height: 360px; transform: rotate(-4deg);
+  .sombra-titulo { left: -40px; top: calc(560px + var(--d)); width: 1160px; height: 360px; transform: rotate(-4deg);
     background: radial-gradient(50% 50% at 50% 50%, rgba(3,12,30,0.78) 0%, rgba(3,12,30,0.5) 45%, rgba(3,12,30,0) 75%);
     filter: blur(10px); }
   /* 48 gigante vazado atrás do piloto, como na Race Week de Interlagos */
-  .numero { left: 0; top: 150px; width: 1080px; height: 760px; }
+  .numero { left: 0; top: calc(150px + var(--d)); width: 1080px; height: 760px; }
 
   /* borda lateral repetida, como na Race Week */
   .borda { top: 0; bottom: 0; width: 26px; overflow: hidden; background: rgba(6,40,24,0.85); }
@@ -112,7 +117,7 @@
   <img class="abs faixa" src="camadas/foto-baixo-asfalto.jpg" alt="" />
   <img class="abs carro" src="camadas/carro-recorte.png" alt="" />
   <div class="abs vinheta"></div>
-  <svg class="abs grao" width="1080" height="1350"><filter id="ruido"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/></filter><rect width="1080" height="1350" filter="url(#ruido)"/></svg>
+  <svg class="abs grao" width="1080" height="1920"><filter id="ruido"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/></filter><rect width="1080" height="1920" filter="url(#ruido)"/></svg>
 
   <div class="abs sombra-titulo"></div>
   <div class="abs titulo">
@@ -135,5 +140,9 @@
     <path d="M54 16 H66 V102 A2 2 0 0 1 64 104 H56 A2 2 0 0 1 54 102 Z" fill="#D9A23A"/>
   </svg>
 </div>
+<script>
+  const f = location.hash.slice(1);
+  if (f === "3x4" || f === "9x16") document.body.classList.add("f" + f);
+</script>
 </body>
 </html>
