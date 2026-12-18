@@ -8,6 +8,7 @@
   @font-face { font-family: "Saira"; font-weight: 800; font-style: italic; src: url(fonts/saira-latin-800-italic.woff2); }
   @font-face { font-family: "Unbounded"; font-weight: 900; src: url(fonts/unbounded-latin-900-normal.woff2); }
   @font-face { font-family: "Unbounded"; font-weight: 700; src: url(fonts/unbounded-latin-700-normal.woff2); }
+  @font-face { font-family: "Tomorrow"; font-weight: 900; font-style: italic; src: url(fonts/tomorrow-latin-900-italic.woff2); }
   @font-face { font-family: "Oxanium"; font-weight: 800; src: url(fonts/oxanium-latin-800-normal.woff2); }
   @font-face { font-family: "Michroma"; font-weight: 400; src: url(fonts/michroma-latin-400-normal.woff2); }
   @font-face { font-family: "Inter"; font-weight: 800; src: url(fonts/inter-latin-800-normal.woff2); }
@@ -38,13 +39,13 @@
 
   /* texto gigante com rastro de velocidade */
   .titulo { left: 0; right: 0; top: 700px; text-align: center; transform: skewX(-10deg) rotate(-4deg); }
-  .titulo .nome { transform: scaleX(1.22); font: 800 118px/0.9 "Oxanium"; z-index: 0; isolation: isolate; color: var(--branco); letter-spacing: -2px;
+  .titulo .nome { transform: scaleX(1.22); font: 900 italic 100px/0.9 "Tomorrow"; z-index: 0; isolation: isolate; color: var(--branco); letter-spacing: -2px;
     text-shadow: 0 14px 30px rgba(0,0,0,0.45); white-space: nowrap; position: relative; }
   .titulo .rastro { position: absolute; inset: 0; z-index: -1; color: rgba(255,255,255,0.35); filter: blur(10px);
     transform: translateX(-46px); }
   .titulo .rastro2 { position: absolute; inset: 0; z-index: -1; color: rgba(255,210,31,0.35); filter: blur(4px);
     transform: translateX(-18px); }
-  .titulo .pre { position: absolute; left: 112px; top: -60px; font: 800 62px/1 "Oxanium"; transform: scaleX(1.22); transform-origin: left; color: var(--amarelo);
+  .titulo .pre { position: absolute; left: 112px; top: -60px; font: 900 italic 60px/1 "Tomorrow"; transform: scaleX(1.22); transform-origin: left; color: var(--amarelo);
     letter-spacing: 2px; text-shadow: 0 6px 16px rgba(0,0,0,0.5); }
 
 
@@ -63,7 +64,7 @@
   .borda { top: 0; bottom: 0; width: 46px; overflow: hidden; background: rgba(6,40,26,0.7); }
   .borda.e { left: 0; } .borda.d { right: 0; }
   .borda div { position: absolute; top: 50%; left: 50%; white-space: nowrap;
-    font: 800 22px/1 "Oxanium"; letter-spacing: 4px; color: rgba(120,220,160,0.28); }
+    font: 900 italic 22px/1 "Tomorrow"; letter-spacing: 4px; color: rgba(120,220,160,0.28); }
   .borda.e div { transform: translate(-50%, -50%) rotate(-90deg); }
   .borda.d div { transform: translate(-50%, -50%) rotate(90deg); }
 

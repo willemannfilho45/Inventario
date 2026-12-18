@@ -23,5 +23,5 @@ piloto grande no alto, nome gigante em itálico com rastro de velocidade e o car
 
 ## Logo F4 no lugar dos textos e fonte da Race Week
 - Saíram "F4 BRAZILIAN CHAMPIONSHIP" e "F4 BRASIL #48". No lugar entrou a logo F4 Brazilian Championship (`logo_f4.py` → `camadas/logo-f4.png`, recortada da arte de Interlagos e ampliada 4x), do tamanho das logos de baixo.
-- Título e borda em Oxanium 800 alargada (scaleX 1.22): é a fonte gratuita mais próxima da do "RACE WEEK" (cantos chanfrados, larga e pesada).
+- Título e borda em Tomorrow 900 itálico alargada (scaleX 1.22), fonte escolhida pelo cliente por ser a mais parecida com a do "RACE WEEK".
 - Texto da borda mais apagado.
