@@ -1,9 +1,11 @@
 """Gera as camadas do story em alta resolução (2x, igual à exportação) a partir das fotos
 ampliadas por IA em cutouts-hd/ (ver upscale_ia.py). Rodar depois de corrigir_retrato.py."""
+import os
 import numpy as np
 from PIL import Image, ImageFilter, ImageEnhance
 
 OUT = "camadas"
+E = float(os.environ.get("ESCALA", 3))  # escala da exportação (camadas em E x o tamanho CSS)
 MONO = [(0.0, (5, 7, 12)), (0.45, (56, 64, 80)), (0.8, (168, 178, 196)), (1.0, (242, 245, 250))]
 VERDE = [(0.0, (2, 14, 11)), (0.45, (10, 92, 62)), (0.8, (84, 205, 146)), (1.0, (232, 255, 242))]
 TEXTURA = 0.5  # quanto da foto original (ampliada) volta por cima da versão IA
@@ -57,7 +59,7 @@ def tom_natural(im, contraste, cor):
 # retrato grande (CSS 1040 px de largura -> 2080 px), alfa já corrigido (cabelo/orelha)
 frente = Image.open("cutouts/foto-onibus-clean.png")
 ret_src = frente.crop((0, 0, frente.width, int(frente.height * 0.42)))
-size = tamanho("cutouts-hd/retrato.png", largura=2080)
+size = tamanho("cutouts-hd/retrato.png", largura=round(1040 * E))
 ret = hd("cutouts-hd/retrato.png", ret_src, size)
 ret.putalpha(Image.open(f"{OUT}/retrato-duotone.png").getchannel("A").resize(size, Image.LANCZOS))
 tom_natural(ret, 1.25, 0.75).save(f"{OUT}/retrato-natural.png")
@@ -65,18 +67,18 @@ tom_natural(ret, 1.25, 0.75).save(f"{OUT}/retrato-natural.png")
 # jogador em ação (CSS 1120 px de altura -> 2240 px)
 acao_src = Image.open("cutouts/foto-quadra-amarela-clean.png")
 # rosto pequeno: a IA inventa demais, então aqui vale mais a foto original
-acao = hd("cutouts-hd/foto-quadra-amarela-clean.png", acao_src, tamanho("cutouts-hd/foto-quadra-amarela-clean.png", altura=2240), textura=0.8)
+acao = hd("cutouts-hd/foto-quadra-amarela-clean.png", acao_src, tamanho("cutouts-hd/foto-quadra-amarela-clean.png", altura=round(1120 * E)), textura=0.8)
 tom_natural(acao, 1.12, 0.9).save(f"{OUT}/acao.png")
 
 # figura de costas em verde (CSS 860 px -> 1720 px)
 costas_src = Image.open("cutouts/foto-quadra-clean.png")
-costas = hd("cutouts-hd/foto-quadra-clean.png", costas_src, tamanho("cutouts-hd/foto-quadra-clean.png", largura=1720))
+costas = hd("cutouts-hd/foto-quadra-clean.png", costas_src, tamanho("cutouts-hd/foto-quadra-clean.png", largura=round(860 * E)))
 duotone(costas, VERDE, 1.2).save(f"{OUT}/costas-gigante-verde.png")
 
 # piso (CSS 1494.5 px -> 2989 px) e arena (CSS 1080 -> 2160, desfocada)
 quadra_src = Image.open("assets/foto-quadra-amarela.jpg")
-piso = hd("cutouts-hd/foto-quadra-amarela.jpg", quadra_src, tamanho("cutouts-hd/foto-quadra-amarela.jpg", largura=2989))
+piso = hd("cutouts-hd/foto-quadra-amarela.jpg", quadra_src, tamanho("cutouts-hd/foto-quadra-amarela.jpg", largura=round(1494.5 * E)))
 duotone(piso, MONO, 1.2).convert("RGB").save(f"{OUT}/piso-mono.jpg", quality=92)
-arena = Image.open("cutouts-hd/foto-quadra-amarela.jpg").resize(tamanho("cutouts-hd/foto-quadra-amarela.jpg", largura=2160), Image.LANCZOS)
+arena = Image.open("cutouts-hd/foto-quadra-amarela.jpg").resize(tamanho("cutouts-hd/foto-quadra-amarela.jpg", largura=round(1080 * E)), Image.LANCZOS)
 duotone(arena, MONO, 1.1).filter(ImageFilter.GaussianBlur(5)).convert("RGB").save(f"{OUT}/arena-mono.jpg", quality=90)
 print("camadas HD prontas")
