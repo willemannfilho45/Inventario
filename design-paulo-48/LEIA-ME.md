@@ -25,3 +25,4 @@ piloto grande no alto, nome gigante em itálico com rastro de velocidade e o car
 - Saíram "F4 BRAZILIAN CHAMPIONSHIP" e "F4 BRASIL #48". No lugar entrou a logo F4 Brazilian Championship (`logo_f4.py` → `camadas/logo-f4.png`, recortada da arte de Interlagos e ampliada 4x), do tamanho das logos de baixo.
 - Título e borda em Tomorrow 900 itálico alargada (scaleX 1.22), fonte escolhida pelo cliente por ser a mais parecida com a do "RACE WEEK".
 - Texto da borda mais apagado.
+- "48" vazado também em Tomorrow 900 itálico, menor; borda lateral mais fina (26 px), com o texto rente ao limite da arte.
