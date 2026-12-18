@@ -26,10 +26,9 @@
     filter: drop-shadow(0 30px 50px rgba(0,0,0,0.5)); }
 
   /* faixa da pista com o carro, embaixo */
-  .carro { left: 60px; top: 1000px; width: 980px; filter: drop-shadow(0 18px 14px rgba(0,0,0,0.45)); }
-  .carro-rastro { left: -40px; top: 1000px; width: 980px; opacity: .45; filter: blur(14px); }
-  .sombra { left: 120px; top: 1268px; width: 880px; height: 50px; border-radius: 50%;
-    background: radial-gradient(closest-side, rgba(0,0,0,0.55), rgba(0,0,0,0)); }
+  /* pista real da foto do carro de perfil (carro no lugar original), fundindo com o céu */
+  .faixa { left: 0; bottom: 0; width: 1080px;
+    -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 24%); }
 
   /* texto gigante com rastro de velocidade */
   .titulo { left: 0; right: 0; top: 690px; text-align: center; transform: skewX(-6deg) rotate(-4deg); }
@@ -42,7 +41,7 @@
   .titulo .pre { position: absolute; left: 120px; top: -58px; font: 800 italic 64px/1 "Saira"; color: var(--amarelo);
     letter-spacing: 2px; text-shadow: 0 6px 16px rgba(0,0,0,0.5); }
 
-  .tag { right: 80px; top: 880px; display: flex; gap: 0; transform: skewX(-12deg) rotate(-4deg);
+  .tag { right: 80px; top: 1110px; display: flex; gap: 0; transform: skewX(-12deg) rotate(-4deg);
     box-shadow: 0 14px 30px rgba(0,0,0,0.45); }
   .tag span { font: 800 30px/1 "Inter"; letter-spacing: 3px; padding: 12px 18px 11px; }
   .tag .a { background: var(--verde); color: #fff; }
@@ -60,9 +59,7 @@
   <div class="abs fundo"></div>
   <div class="abs tinta"></div>
   <img class="abs piloto" src="camadas/piloto-recorte.png" alt="" />
-  <div class="abs sombra"></div>
-  <img class="abs carro-rastro" src="camadas/carro-recorte.png" alt="" />
-  <img class="abs carro" src="camadas/carro-recorte.png" alt="" />
+  <img class="abs faixa" src="camadas/faixa-carro.jpg" alt="" />
   <div class="abs vinheta"></div>
 
   <div class="abs titulo">
