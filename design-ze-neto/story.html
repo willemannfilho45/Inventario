@@ -141,19 +141,26 @@
   <div class="abs card" style="left:690px;top:1080px"><img src="camadas/card-rosto.png" alt="" /><i></i><i></i><i></i><i></i></div>
   <div class="abs card" style="left:690px;top:1420px;transform:rotate(0deg)"><img src="camadas/card-costas.png" alt="" /><i></i><i></i><i></i><i></i></div>
 
-  <div class="abs chao"></div>
-  <div class="abs chao-rastro"></div>
 
   <div class="abs info"><div class="l1">Zé Neto</div><div class="l2"><b>CAMISA 14</b></div></div>
 
   <div class="abs sombra-pe"></div>
   <img class="abs acao" src="camadas/acao.png" alt="" />
 
-  <!-- rastro de luz em volta das pernas -->
-  <svg class="abs" style="left:0;top:1380px" width="1080" height="540" viewBox="0 0 1080 540">
-    <defs><filter id="brilho"><feGaussianBlur stdDeviation="6" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
-    <path d="M80 420 C 260 330, 460 300, 700 360" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" filter="url(#brilho)" opacity=".9"/>
-    <path d="M140 470 C 320 400, 520 390, 760 430" fill="none" stroke="#8be05a" stroke-width="3" stroke-linecap="round" filter="url(#brilho)" opacity=".7"/>
+  <!-- vento sob os pés: sem chão, flutuando -->
+  <svg class="abs" style="left:0;top:1490px" width="1080" height="540" viewBox="0 0 1080 540">
+    <defs>
+      <filter id="brilho"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+      <linearGradient id="vb" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+      <linearGradient id="vv" x1="0" x2="1"><stop offset="0" stop-color="#8be05a" stop-opacity="0"/><stop offset=".5" stop-color="#8be05a"/><stop offset="1" stop-color="#8be05a" stop-opacity="0"/></linearGradient>
+      <radialGradient id="aura"><stop offset="0" stop-color="#72bf44" stop-opacity=".55"/><stop offset="1" stop-color="#72bf44" stop-opacity="0"/></radialGradient>
+    </defs>
+    <ellipse cx="440" cy="250" rx="340" ry="110" fill="url(#aura)"/>
+    <path d="M40 300 C 220 230, 420 250, 560 215 S 820 180, 980 230" fill="none" stroke="url(#vb)" stroke-width="5" stroke-linecap="round" filter="url(#brilho)"/>
+    <path d="M120 350 C 300 290, 480 310, 640 280 S 880 270, 1040 320" fill="none" stroke="url(#vv)" stroke-width="4" stroke-linecap="round" filter="url(#brilho)"/>
+    <path d="M200 395 C 360 350, 520 365, 700 340" fill="none" stroke="url(#vb)" stroke-width="2.5" stroke-linecap="round" opacity=".8"/>
+    <path d="M560 260 c 60 -40 130 -20 120 30 c -8 40 -70 40 -70 5" fill="none" stroke="url(#vv)" stroke-width="3" stroke-linecap="round" filter="url(#brilho)"/>
+    <path d="M60 250 C 180 215, 280 220, 380 200" fill="none" stroke="url(#vb)" stroke-width="2" stroke-linecap="round" opacity=".7"/>
   </svg>
 
   <img class="abs desfocado" src="camadas/costas-desfocado.png" alt="" />
