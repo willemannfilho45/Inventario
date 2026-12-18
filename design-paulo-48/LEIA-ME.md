@@ -40,4 +40,4 @@ piloto grande no alto, nome gigante em itálico com rastro de velocidade e o car
 - Degradê no céu: o azul escurece para azul-marinho em direção ao topo (camada `.ceu-degrade`, modo multiply).
 - Sombreado azul-escuro desfocado atrás de SEASON COMPLETED (`.sombra-titulo`) e sombras mais fortes nas letras.
 - Título duplicado só no contorno (SEASON em amarelo, COMPLETED em branco), deslocado para cima e para a direita, atrás das letras.
-- "48" vazado com 2 linhas (era 3: saiu a cópia fina deslocada) e linhas mais grossas (contorno 32/14).
+- "48" vazado com as 3 linhas (contorno duplo 32/14 + cópia deslocada de 5 px), todas mais grossas que antes.
