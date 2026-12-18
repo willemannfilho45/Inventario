@@ -6,6 +6,9 @@
 <style>
   @font-face { font-family: "Saira"; font-weight: 900; font-style: italic; src: url(fonts/saira-latin-900-italic.woff2); }
   @font-face { font-family: "Saira"; font-weight: 800; font-style: italic; src: url(fonts/saira-latin-800-italic.woff2); }
+  @font-face { font-family: "Unbounded"; font-weight: 900; src: url(fonts/unbounded-latin-900-normal.woff2); }
+  @font-face { font-family: "Unbounded"; font-weight: 700; src: url(fonts/unbounded-latin-700-normal.woff2); }
+  @font-face { font-family: "Michroma"; font-weight: 400; src: url(fonts/michroma-latin-400-normal.woff2); }
   @font-face { font-family: "Inter"; font-weight: 800; src: url(fonts/inter-latin-800-normal.woff2); }
   @font-face { font-family: "Inter"; font-weight: 600; src: url(fonts/inter-latin-600-normal.woff2); }
   :root { --amarelo: #ffd21f; --verde: #0f7a3c; --branco: #fff; }
@@ -33,26 +36,39 @@
   .carro { left: 15.9px; top: 857.6px; width: 1032.3px; filter: drop-shadow(0 0 18px rgba(0,0,0,0.55)); }
 
   /* texto gigante com rastro de velocidade */
-  .titulo { left: 0; right: 0; top: 690px; text-align: center; transform: skewX(-6deg) rotate(-4deg); }
-  .titulo .nome { font: 900 italic 172px/0.86 "Saira"; z-index: 0; isolation: isolate; color: var(--branco); letter-spacing: -4px;
+  .titulo { left: 0; right: 0; top: 700px; text-align: center; transform: skewX(-10deg) rotate(-4deg); }
+  .titulo .nome { font: 900 114px/0.9 "Unbounded"; z-index: 0; isolation: isolate; color: var(--branco); letter-spacing: -3px;
     text-shadow: 0 14px 30px rgba(0,0,0,0.45); white-space: nowrap; position: relative; }
   .titulo .rastro { position: absolute; inset: 0; z-index: -1; color: rgba(255,255,255,0.35); filter: blur(10px);
     transform: translateX(-46px); }
   .titulo .rastro2 { position: absolute; inset: 0; z-index: -1; color: rgba(255,210,31,0.35); filter: blur(4px);
     transform: translateX(-18px); }
-  .titulo .pre { position: absolute; left: 120px; top: -58px; font: 800 italic 64px/1 "Saira"; color: var(--amarelo);
+  .titulo .pre { position: absolute; left: 92px; top: -66px; font: 900 62px/1 "Unbounded"; color: var(--amarelo);
     letter-spacing: 2px; text-shadow: 0 6px 16px rgba(0,0,0,0.5); }
 
-  .tag { right: 80px; top: 1200px; display: flex; gap: 0; transform: skewX(-12deg) rotate(-4deg);
+  .tag { right: 78px; top: 1150px; display: flex; gap: 0; transform: skewX(-12deg) rotate(-4deg);
     box-shadow: 0 14px 30px rgba(0,0,0,0.45); }
-  .tag span { font: 800 30px/1 "Inter"; letter-spacing: 3px; padding: 12px 18px 11px; }
+  .tag span { font: 400 26px/1 "Michroma"; letter-spacing: 2px; padding: 12px 18px 11px; }
   .tag .a { background: var(--verde); color: #fff; }
   .tag .b { background: var(--amarelo); color: #0b1410; }
 
-  .rodape { left: 0; right: 0; bottom: 34px; text-align: center; font: 600 22px/1 "Inter"; letter-spacing: 8px;
+  .rodape { left: 0; right: 0; bottom: 112px; text-align: center; font: 400 17px/1 "Michroma"; letter-spacing: 7px;
     color: rgba(255,255,255,0.9); text-shadow: 0 2px 8px rgba(0,0,0,0.7); }
 
-  .marca { right: 44px; top: 40px; width: 74px; height: 74px; filter: drop-shadow(0 4px 12px rgba(0,0,0,0.5)); }
+  /* barra de patrocinadores (logos da arte Race Week) */
+  .barra { left: 0; right: 0; bottom: 0; height: 190px;
+    background: linear-gradient(180deg, rgba(4,22,15,0) 0%, rgba(4,22,15,0.85) 45%, #04160f 100%); }
+  .logos { left: 50%; bottom: 0; width: 900px; transform: translateX(-50%); }
+
+  /* borda lateral repetida, como na Race Week */
+  .borda { top: 0; bottom: 0; width: 46px; overflow: hidden; background: rgba(2,14,9,0.55); }
+  .borda.e { left: 0; } .borda.d { right: 0; }
+  .borda div { position: absolute; top: 50%; left: 50%; white-space: nowrap;
+    font: 700 21px/1 "Unbounded"; letter-spacing: 3px; color: rgba(79,201,138,0.42); }
+  .borda.e div { transform: translate(-50%, -50%) rotate(-90deg); }
+  .borda.d div { transform: translate(-50%, -50%) rotate(90deg); }
+
+  .marca { right: 66px; top: 40px; width: 74px; height: 74px; filter: drop-shadow(0 4px 12px rgba(0,0,0,0.5)); }
   .vinheta { inset: 0; background: radial-gradient(120% 90% at 50% 40%, rgba(0,0,0,0) 55%, rgba(0,0,0,0.55) 100%); }
 </style>
 </head>
@@ -70,6 +86,11 @@
     <div class="nome"><span class="rastro">COMPLETED</span><span class="rastro2">COMPLETED</span>COMPLETED</div>
   </div>
   <div class="abs tag"><span class="a">F4 BRASIL</span><span class="b">#48</span></div>
+
+  <div class="abs barra"></div>
+  <img class="abs logos" src="camadas/logos.png" alt="Leo, Duratex, Tegus, Baldan, Meta, FGV" />
+  <div class="abs borda e"><div>SEASON COMPLETED - F4 BRASIL #48 | SEASON COMPLETED - F4 BRASIL #48 | SEASON COMPLETED - F4 BRASIL #48 | SEASON COMPLETED - F4 BRASIL #48 | SEASON COMPLETED - F4 BRASIL #48 | SEASON COMPLETED - F4 BRASIL #48 | </div></div>
+  <div class="abs borda d"><div>SEASON COMPLETED - F4 BRASIL #48 | SEASON COMPLETED - F4 BRASIL #48 | SEASON COMPLETED - F4 BRASIL #48 | SEASON COMPLETED - F4 BRASIL #48 | SEASON COMPLETED - F4 BRASIL #48 | SEASON COMPLETED - F4 BRASIL #48 | </div></div>
 
   <div class="abs rodape">F4 BRAZILIAN CHAMPIONSHIP</div>
 

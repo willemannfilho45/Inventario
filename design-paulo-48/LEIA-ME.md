@@ -9,3 +9,9 @@ piloto grande no alto, nome gigante em itálico com rastro de velocidade e o car
 - Texto: "SEASON / COMPLETED", como na referência.
 - `recortar.py`: remove o fundo do retrato (rembg, isnet-general-use) → `camadas/piloto-recorte.png`.
 - `arte.html`: layout e textos. `node render.mjs arte.html PAULO-WILLEMANN-48 1350 2` exporta PNG/JPG em 2160×2700.
+
+## Ajustes (logos, borda e fonte da Race Week)
+- `limpar_fios.py`: tira o fundo rosa preso entre os fios do rádio perto da mão (não é idempotente: rode sobre o recorte original do `recortar.py`).
+- `logos.py`: faixa de patrocinadores recortada de `assets/referencia-race-week.jpg`, ampliada 4x com Real-ESRGAN (`../design-ze-neto/upscale_ia.py`) e com o fundo verde removido → `camadas/logos.png`. A Solução ficou de fora: no print ela está coberta pelo ícone de som.
+- Borda lateral repetida "SEASON COMPLETED - F4 BRASIL #48 |", como na Race Week.
+- Fontes: Unbounded 900/700 (título e borda) e Michroma (textos pequenos).
