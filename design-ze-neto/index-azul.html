@@ -7,153 +7,91 @@
   /* ===== CONFIGURAÇÃO: cores (tiradas da referência azul) ===== */
   :root {
     --azul: #1f47a4;
-    --azul-claro: #3a78c8;
     --azul-profundo: #040c23;
-    --azul-sombra: #0a1440;
+    --azul-sombra: #071233;
     --verde: #72bf44;
-    --verde-escuro: #4b7830;
     --branco: #ffffff;
   }
   @font-face { font-family: "Saira"; font-weight: 900; font-style: italic; src: url(fonts/saira-latin-900-italic.woff2); }
+  @font-face { font-family: "Inter"; font-weight: 800; src: url(fonts/inter-latin-800-normal.woff2); }
 
   * { margin: 0; padding: 0; box-sizing: border-box; }
   html, body { width: 1080px; height: 1350px; background: #000; }
   .arte {
     position: relative; width: 1080px; height: 1350px; overflow: hidden;
-    background:
-      radial-gradient(60% 45% at 58% 36%, #2b5cc0 0%, rgba(31,71,164,0) 70%),
-      radial-gradient(130% 95% at 50% 40%, var(--azul) 0%, #15317a 45%, var(--azul-profundo) 100%);
+    background: radial-gradient(90% 70% at 45% 38%, #2a58bd 0%, var(--azul) 35%, #0f2560 70%, var(--azul-profundo) 100%);
   }
   .abs { position: absolute; }
 
-  /* feixe de luz diagonal */
-  .feixe {
-    left: 360px; top: -200px; width: 260px; height: 1500px;
-    background: linear-gradient(90deg, rgba(90,170,255,0), rgba(110,190,255,0.35), rgba(90,170,255,0));
-    transform: rotate(24deg); filter: blur(30px); mix-blend-mode: screen;
-  }
-  .feixe2 { left: 520px; width: 90px; opacity: .7; filter: blur(14px); }
-
-  /* número 14 vazado em verde */
+  /* número 14 vazado (fundo) */
   .numero {
-    left: 540px; top: 180px;
-    font: 900 italic 1080px/0.8 "Saira"; letter-spacing: -40px;
-    color: transparent; -webkit-text-stroke: 4px var(--verde);
-    opacity: .9;
+    right: -60px; top: 140px;
+    font: 900 italic 900px/0.8 "Saira"; letter-spacing: -30px;
+    color: transparent; -webkit-text-stroke: 3px rgba(114,191,68,0.75);
   }
 
-  /* barras inclinadas */
-  .barra { background: var(--verde); transform: skewX(-24deg); }
-  .barra-cinza { background: rgba(200,210,230,0.55); transform: skewX(-24deg); height: 7px; }
+  /* jogador de costas: elemento de fundo, em tom azul */
+  .costas {
+    right: 40px; top: 250px; height: 760px; opacity: .28;
+    filter: grayscale(1) brightness(1.4) contrast(1.1);
+    mix-blend-mode: luminosity;
+    -webkit-mask-image: linear-gradient(180deg, #000 60%, transparent 95%);
+  }
 
-  /* logo SESI branco */
-  .sesi { right: 64px; top: 80px; width: 300px; filter: drop-shadow(0 0 18px rgba(255,255,255,0.35)); }
+  /* luz atrás do jogador principal */
+  .luz {
+    left: 40px; top: 120px; width: 760px; height: 900px; border-radius: 50%;
+    background: radial-gradient(closest-side, rgba(120,180,255,0.45), rgba(120,180,255,0));
+  }
 
-  /* jogadores */
+  /* jogador principal */
   .frente-wrap {
-    left: -10px; top: 40px; width: 560px; height: 900px; overflow: hidden;
-    -webkit-mask-image: linear-gradient(180deg, #000 72%, transparent 98%);
+    left: 120px; top: 110px; width: 640px; height: 1000px; overflow: hidden;
+    -webkit-mask-image: linear-gradient(180deg, #000 70%, transparent 96%);
   }
   .frente {
-    position: absolute; left: 0; top: 0; width: 560px;
-    filter: contrast(1.05) saturate(1.05) drop-shadow(18px 0 40px rgba(0,0,0,0.5));
-  }
-  .costas-glow {
-    left: 400px; top: 300px; width: 330px; height: 560px; border-radius: 50%;
-    background: radial-gradient(closest-side, rgba(120,200,255,0.45), rgba(120,200,255,0));
-    filter: blur(10px);
-  }
-  .costas {
-    left: 418px; top: 300px; height: 660px;
-    filter: drop-shadow(0 0 22px rgba(140,210,255,0.35)) drop-shadow(0 30px 30px rgba(0,0,0,0.5));
-    -webkit-mask-image: linear-gradient(180deg, #000 80%, transparent 100%);
+    position: absolute; left: 0; top: 0; width: 640px;
+    filter: drop-shadow(0 0 18px rgba(120,180,255,0.35)) drop-shadow(20px 20px 40px rgba(0,0,0,0.5));
   }
 
-  /* pincelada verde atrás do nome */
-  .pincel { left: -40px; top: 950px; width: 1160px; height: 270px; }
+  /* logo SESI */
+  .sesi { right: 64px; top: 70px; width: 250px; }
 
-  /* nome com textura e extrusão */
+  /* faixa verde inclinada atrás do nome */
+  .faixa { left: -80px; right: -80px; top: 1010px; height: 150px; background: var(--verde); transform: skewY(-4deg); }
+  .faixa-linha { left: -80px; right: -80px; top: 1178px; height: 6px; background: var(--branco); opacity: .9; transform: skewY(-4deg); }
+  .sombra-base { left: 0; right: 0; bottom: 0; height: 360px; background: linear-gradient(180deg, rgba(4,12,35,0) 0%, rgba(4,12,35,0.7) 100%); }
+
+  /* nome */
   .nome {
-    left: 0; right: 0; top: 925px; text-align: center;
-    font: 900 italic 212px/1 "Saira"; letter-spacing: 2px; white-space: nowrap;
+    left: 0; right: 0; top: 960px; text-align: center;
+    font: 900 italic 205px/1 "Saira"; letter-spacing: 2px; white-space: nowrap; color: var(--branco);
+    text-shadow: 6px 6px 0 var(--azul-sombra), 0 18px 34px rgba(0,0,0,0.45);
   }
-  .nome.base {
-    color: #fff;
-    background: linear-gradient(180deg, #ffffff 0%, #ffffff 55%, #c9d6f5 100%);
-    -webkit-background-clip: text; background-clip: text; color: transparent;
-    filter:
-      drop-shadow(5px 5px 0 var(--azul-sombra))
-      drop-shadow(5px 5px 0 var(--azul-sombra))
-      drop-shadow(3px 3px 0 var(--azul-sombra))
-      drop-shadow(0 18px 24px rgba(0,0,0,0.45));
+  .apoio {
+    left: 0; right: 0; top: 1212px; text-align: center;
+    font: 800 30px/1 "Inter"; letter-spacing: 10px; color: var(--branco);
   }
-  .nome.textura {
-    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='600' height='300'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.085' numOctaves='4' seed='7'/><feColorMatrix type='matrix' values='0 0 0 0 0.25  0 0 0 0 0.3  0 0 0 0 0.45  0 0 0 -26 9.1'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
-    background-size: 600px 300px;
-    -webkit-background-clip: text; background-clip: text; color: transparent;
-    opacity: .75;
-  }
-
-  /* partículas e granulado */
-  .particulas { inset: 0; }
-  .grao {
-    inset: 0; opacity: .16; mix-blend-mode: overlay;
-    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><filter id='g'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23g)'/></svg>");
-  }
-  .vinheta { inset: 0; background: radial-gradient(120% 90% at 50% 45%, rgba(0,0,0,0) 55%, rgba(2,6,20,0.65) 100%); }
+  .apoio b { color: var(--verde); }
 
   /* assinatura 2F */
-  .marca { left: 50%; bottom: 46px; width: 64px; height: 64px; transform: translateX(-50%); opacity: .95; }
+  .marca { right: 56px; bottom: 44px; width: 54px; height: 54px; opacity: .9; }
 </style>
 </head>
 <body>
 <div class="arte">
-  <div class="abs feixe"></div>
-  <div class="abs feixe feixe2"></div>
-
   <div class="abs numero">14</div>
-
-  <!-- barras inclinadas (direita) -->
-  <div class="abs barra" style="left:690px;top:250px;width:460px;height:42px"></div>
-  <div class="abs barra" style="left:830px;top:318px;width:320px;height:14px"></div>
-  <div class="abs barra-cinza" style="left:900px;top:352px;width:220px"></div>
-  <div class="abs barra-cinza" style="left:830px;top:562px;width:190px"></div>
-  <!-- barras inclinadas (esquerda) -->
-  <div class="abs barra" style="left:-60px;top:835px;width:380px;height:34px"></div>
-  <div class="abs barra-cinza" style="left:-40px;top:894px;width:240px"></div>
-  <div class="abs barra-cinza" style="left:60px;top:700px;width:150px;opacity:.6"></div>
+  <img class="abs costas" src="cutouts/foto-quadra-clean.png" alt="" />
+  <div class="abs luz"></div>
+  <div class="abs frente-wrap"><img class="frente" src="cutouts/foto-onibus-clean.png" alt="" /></div>
 
   <img class="abs sesi" src="assets/sesi-logo-branco.png" alt="SESI" />
 
-  <div class="abs costas-glow"></div>
-  <img class="abs costas" src="cutouts/foto-quadra-clean.png" alt="" />
-  <div class="abs frente-wrap"><img class="frente" src="cutouts/foto-onibus-clean.png" alt="" /></div>
-
-  <!-- pincelada verde com bordas irregulares -->
-  <svg class="abs pincel" viewBox="0 0 1160 230" preserveAspectRatio="none">
-    <defs>
-      <filter id="aspero" x="-5%" y="-30%" width="110%" height="160%">
-        <feTurbulence type="fractalNoise" baseFrequency="0.035 0.12" numOctaves="4" seed="3" result="t"/>
-        <feDisplacementMap in="SourceGraphic" in2="t" scale="38" xChannelSelector="R" yChannelSelector="G"/>
-      </filter>
-      <linearGradient id="gv" x1="0" x2="1">
-        <stop offset="0" stop-color="#5a9a35"/><stop offset=".5" stop-color="#7cc94a"/><stop offset="1" stop-color="#5a9a35"/>
-      </linearGradient>
-      <pattern id="riscos" width="1160" height="12" patternUnits="userSpaceOnUse">
-        <rect width="1160" height="12" fill="url(#gv)"/>
-        <rect y="5" width="1160" height="2" fill="rgba(20,60,20,0.25)"/>
-      </pattern>
-    </defs>
-    <path filter="url(#aspero)" fill="url(#riscos)"
-      d="M10 120 C 150 60, 320 110, 470 90 S 760 40, 900 70 S 1120 30, 1150 60 L 1150 150 C 1000 170, 900 140, 760 175 S 430 150, 300 190 S 80 200, 10 180 Z"/>
-  </svg>
-
-  <div class="abs nome base">ZÉ NETO</div>
-  <div class="abs nome textura">ZÉ NETO</div>
-
-  <svg class="abs particulas" id="particulas" width="1080" height="1350"></svg>
-  <div class="abs vinheta"></div>
-  <div class="abs grao"></div>
+  <div class="abs sombra-base"></div>
+  <div class="abs faixa"></div>
+  <div class="abs faixa-linha"></div>
+  <div class="abs nome">ZÉ NETO</div>
+  <div class="abs apoio">CAMISA <b>14</b> · SESI FUTSAL</div>
 
   <svg class="abs marca" viewBox="0 0 120 120">
     <rect x="17" y="16" width="43" height="11" rx="2" fill="#F7F5EF"/>
@@ -163,23 +101,5 @@
     <path d="M54 16 H66 V102 A2 2 0 0 1 64 104 H56 A2 2 0 0 1 54 102 Z" fill="#D9A23A"/>
   </svg>
 </div>
-<script>
-  // partículas tipo "chuva" (determinísticas)
-  let seed = 42;
-  const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
-  const svg = document.getElementById("particulas");
-  let html = "";
-  for (let i = 0; i < 90; i++) {
-    const x = rnd() * 1080, y = rnd() * 1350, len = 8 + rnd() * 22;
-    const green = rnd() < 0.4;
-    const op = 0.25 + rnd() * 0.5;
-    html += `<line x1="${x}" y1="${y}" x2="${x - len * 0.35}" y2="${y + len}" stroke="${green ? "#8be05a" : "#ffffff"}" stroke-width="${1 + rnd() * 1.5}" stroke-linecap="round" opacity="${op}"/>`;
-  }
-  for (let i = 0; i < 40; i++) {
-    const x = rnd() * 1080, y = rnd() * 1350;
-    html += `<circle cx="${x}" cy="${y}" r="${0.8 + rnd() * 1.8}" fill="${rnd() < 0.5 ? "#8be05a" : "#ffffff"}" opacity="${0.3 + rnd() * 0.5}"/>`;
-  }
-  svg.innerHTML = html;
-</script>
 </body>
 </html>
