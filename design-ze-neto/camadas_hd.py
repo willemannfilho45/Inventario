@@ -6,7 +6,8 @@ from PIL import Image, ImageFilter, ImageEnhance
 OUT = "camadas"
 MONO = [(0.0, (5, 7, 12)), (0.45, (56, 64, 80)), (0.8, (168, 178, 196)), (1.0, (242, 245, 250))]
 VERDE = [(0.0, (2, 14, 11)), (0.45, (10, 92, 62)), (0.8, (84, 205, 146)), (1.0, (232, 255, 242))]
-TEXTURA = 0.2  # quanto da foto original (ampliada) volta por cima da versão IA
+TEXTURA = 0.5  # quanto da foto original (ampliada) volta por cima da versão IA
+GRAO = 3.0     # grão fino de foto, para tirar o aspecto liso da IA
 
 
 def duotone(im, stops, contrast=1.15):
@@ -28,8 +29,14 @@ def hd(ia_path, orig, size):
     ia = Image.open(ia_path).convert("RGBA").resize(size, Image.LANCZOS)
     org = orig.convert("RGBA").resize(size, Image.LANCZOS)
     out = Image.blend(ia, org, TEXTURA)
+    arr = np.asarray(out).astype(np.float32)
+    rng = np.random.default_rng(14)
+    ruido = ImageFilter.GaussianBlur(0.6)
+    n = np.asarray(Image.fromarray((rng.normal(128, GRAO * 4, arr.shape[:2])).clip(0, 255).astype(np.uint8)).filter(ruido)).astype(np.float32) - 128
+    arr[..., :3] = (arr[..., :3] + n[..., None] * (GRAO / 4)).clip(0, 255)
+    out = Image.fromarray(arr.astype(np.uint8), "RGBA")
     out.putalpha(ia.getchannel("A"))
-    return out.filter(ImageFilter.UnsharpMask(radius=1.5, percent=40, threshold=2))
+    return out
 
 
 def tamanho(path, largura=None, altura=None):
