@@ -28,3 +28,4 @@ piloto grande no alto, nome gigante em itálico com rastro de velocidade e o car
 - "48" vazado também em Tomorrow 900 itálico, menor; borda lateral mais fina (26 px), com o texto rente ao limite da arte.
 - Céu nublado acima do guardrail: `assets/ceu-nublado-ia.png` (gerado por IA no ElevenLabs, nenhuma foto tinha céu nublado); do guardrail para baixo continua a foto do carro de perfil.
 - Sem barra no rodapé: logos direto no asfalto. `asfalto.py` estende o asfalto da foto até a borda (troca a faixa branca e a grama do fim por asfalto espelhado) → `camadas/foto-baixo-asfalto.jpg`.
+- Piloto (e o 48 vazado) atrás do guardrail: a camada da foto de baixo fica por cima do recorte do piloto.
