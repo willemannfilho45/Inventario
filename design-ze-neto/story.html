@@ -33,15 +33,26 @@
   .arena { left: 0; top: 0; width: 1080px; opacity: .55;
     -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 45%, transparent 85%); }
   .tinta { inset: 0; background: radial-gradient(80% 50% at 55% 35%, rgba(40,110,240,0.55), rgba(10,40,120,0) 70%); mix-blend-mode: screen; }
-  .luz-verde { inset: 0; background:
-      radial-gradient(50% 30% at 0% 55%, rgba(114,191,68,0.45), rgba(114,191,68,0) 70%),
-      radial-gradient(45% 28% at 100% 30%, rgba(114,191,68,0.35), rgba(114,191,68,0) 70%),
-      radial-gradient(60% 20% at 50% 100%, rgba(114,191,68,0.30), rgba(114,191,68,0) 70%);
-    mix-blend-mode: screen; }
 
   /* letras gigantes do nome */
   .gigante { font: 900 italic 640px/0.8 "Saira"; color: var(--branco); letter-spacing: -10px; white-space: nowrap; }
   .ze { left: -60px; top: 362px; }
+  /* glitch: faixas horizontais deslocadas, como na referência */
+  .ze.b0 { clip-path: polygon(0 0,100% 0,100% 16%,0 16%); }
+  .ze.b1 { clip-path: polygon(0 16%,100% 16%,100% 23%,0 23%); transform: translateX(46px); }
+  .ze.b2 { clip-path: polygon(0 23%,100% 23%,100% 47%,0 47%); }
+  .ze.b3 { clip-path: polygon(0 47%,100% 47%,100% 51%,0 51%); transform: translateX(-58px); }
+  .ze.b4 { clip-path: polygon(0 51%,100% 51%,100% 78%,0 78%); }
+  .ze.b5 { clip-path: polygon(0 78%,100% 78%,100% 84%,0 84%); transform: translateX(32px); }
+  .ze.b6 { clip-path: polygon(0 84%,100% 84%,100% 100%,0 100%); }
+  .risco { height: 4px; background: #fff; }
+  .gigante-costas { left: -380px; top: -60px; width: 860px; opacity: .9; filter: brightness(1.7) contrast(1.1);
+    -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 30%, transparent 48%); }
+  .vinheta { inset: 0; background: radial-gradient(120% 80% at 55% 40%, rgba(0,0,0,0) 45%, rgba(1,6,18,0.65) 100%); }
+  /* retângulo com o piso original da quadra (alinhado aos pés do jogador) */
+  .piso { left: 60px; top: 1540px; width: 720px; height: 300px; overflow: hidden;
+    border: 6px solid #050b16; box-shadow: 0 24px 50px rgba(0,0,0,0.55); }
+  .piso img { position: absolute; left: -460.25px; top: -1341.25px; width: 1494.5px; }
   .neto { left: 250px; top: 1060px; font-size: 400px; color: transparent;
     -webkit-text-stroke: 4px rgba(255,255,255,0.85); }
 
@@ -50,24 +61,26 @@
     -webkit-mask-image: linear-gradient(180deg, #000 45%, transparent 82%); }
 
   /* luzes suaves */
+  .bokeh-v { border-radius: 50%; background: radial-gradient(circle, rgba(84,205,146,0.55) 0%, rgba(84,205,146,0.16) 50%, rgba(84,205,146,0) 70%); }
   .bokeh { border-radius: 50%; background: radial-gradient(circle, rgba(170,215,255,0.55) 0%, rgba(170,215,255,0.18) 50%, rgba(170,215,255,0) 70%); }
 
   /* textos do topo */
   .topo { left: 50%; top: 150px; width: 92px; height: 92px; transform: translateX(-50%); filter: drop-shadow(0 6px 16px rgba(0,0,0,0.35)); }
 
   /* caixa de informação (como "Ct do Caju / Sábado") */
-  .info { left: 60px; top: 560px; padding: 18px 46px 22px 34px; background: linear-gradient(100deg, #2e8b3e, #1f6e2e);
-    clip-path: polygon(14px 0, 100% 0, calc(100% - 14px) 100%, 0 100%); filter: drop-shadow(0 20px 30px rgba(0,0,0,0.35)); border-left: 8px solid var(--verde); }
-  .info .l1 { font: 400 58px/1.05 "Audiowide"; color: var(--branco); text-shadow: 2px 2px 0 rgba(0,0,0,0.25); }
-  .info .l2 { margin-top: 4px; font: 400 44px/1.05 "Audiowide"; color: var(--branco); text-shadow: 2px 2px 0 rgba(0,0,0,0.25); }
 
+  .info { left: 60px; top: 580px; }
+  .info div { width: fit-content; background: rgba(9,66,46,0.94); color: #fff; font-family: "Audiowide";
+    box-shadow: 0 14px 30px rgba(0,0,0,0.45); }
+  .info .l1 { font-size: 50px; line-height: 1; padding: 14px 24px 10px; }
+  .info .l2 { margin-top: 8px; font-size: 34px; line-height: 1; padding: 10px 24px 8px; }
   /* caixa vertical com a logo (como a caixa de escudos) */
-  .escudos { right: 70px; top: 640px; width: 210px; height: 400px; border: 3px solid var(--verde);
-    background: linear-gradient(180deg, rgba(29,95,224,0.55), rgba(6,26,74,0.55)); backdrop-filter: blur(6px);
+  .escudos { right: 70px; top: 640px; width: 210px; height: 400px; border: 2px solid rgba(255,255,255,0.75);
+    background: linear-gradient(180deg, rgba(8,22,60,0.55), rgba(2,8,24,0.7)); backdrop-filter: blur(6px);
     display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 26px; }
   .escudos img { width: 160px; }
   .escudos .num { font: 400 130px/0.85 "Audiowide"; color: var(--branco); }
-  .escudos .lbl { font: 400 24px/1 "Audiowide"; letter-spacing: 3px; color: rgba(255,255,255,0.85); }
+  .escudos .lbl { font: 400 24px/1 "Audiowide"; letter-spacing: 3px; color: #fff; background: rgba(9,66,46,0.94); padding: 9px 16px 7px; }
 
   /* cartões de foto com cantoneiras */
   .card { width: 300px; border: 3px solid rgba(255,255,255,0.9); box-shadow: 0 18px 40px rgba(0,0,0,0.4); }
@@ -86,7 +99,7 @@
 
   /* jogador em ação */
   .acao { left: 150px; top: 700px; height: 1120px;
-    filter: drop-shadow(0 0 1px rgba(255,255,255,0.6)) drop-shadow(0 0 30px rgba(114,191,68,0.35)) drop-shadow(-24px 30px 40px rgba(0,0,0,0.45)); }
+    filter: drop-shadow(0 0 1px rgba(255,255,255,0.6)) drop-shadow(0 0 18px rgba(200,230,255,0.25)) drop-shadow(-24px 30px 40px rgba(0,0,0,0.45)); }
   .sombra-pe { left: 170px; top: 1770px; width: 520px; height: 60px; border-radius: 50%;
     background: radial-gradient(closest-side, rgba(3,11,36,0.55), rgba(3,11,36,0)); }
 
@@ -103,25 +116,21 @@
 <div class="arte">
   <img class="abs arena" src="camadas/arena-duotone.png" alt="" />
   <div class="abs tinta"></div>
-  <div class="abs luz-verde"></div>
 
-  <div class="abs gigante ze">ZÉ</div>
-  <!-- faixas verdes curvas atrás do retrato -->
-  <svg class="abs" style="left:0;top:0" width="1080" height="1920" viewBox="0 0 1080 1920">
-    <defs>
-      <linearGradient id="fv" x1="0" x2="1"><stop offset="0" stop-color="#2e8b3e" stop-opacity="0"/><stop offset=".35" stop-color="#72bf44"/><stop offset="1" stop-color="#2e8b3e" stop-opacity=".2"/></linearGradient>
-      <filter id="gv"><feGaussianBlur stdDeviation="10" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
-    </defs>
-    <path d="M-80 980 C 220 760, 560 900, 1160 520" fill="none" stroke="url(#fv)" stroke-width="58" stroke-linecap="round" filter="url(#gv)" opacity=".85"/>
-    <path d="M-60 1120 C 300 960, 640 1060, 1160 760" fill="none" stroke="url(#fv)" stroke-width="16" stroke-linecap="round" filter="url(#gv)" opacity=".7"/>
-    <path d="M1160 300 C 900 420, 760 300, 560 380" fill="none" stroke="url(#fv)" stroke-width="22" stroke-linecap="round" filter="url(#gv)" opacity=".6"/>
-  </svg>
+  <img class="abs gigante-costas" src="camadas/costas-gigante-verde.png" alt="" />
+  <div class="abs gigante ze b0">ZÉ</div><div class="abs gigante ze b1">ZÉ</div><div class="abs gigante ze b2">ZÉ</div>
+  <div class="abs gigante ze b3">ZÉ</div><div class="abs gigante ze b4">ZÉ</div><div class="abs gigante ze b5">ZÉ</div>
+  <div class="abs gigante ze b6">ZÉ</div>
+  <div class="abs risco" style="left:500px;top:440px;width:150px"></div>
+  <div class="abs risco" style="left:-20px;top:672px;width:120px;height:3px"></div>
+  <div class="abs risco" style="left:430px;top:760px;width:90px;height:2px"></div>
   <img class="abs retrato" src="camadas/retrato-duotone.png" alt="" />
 
   <div class="abs bokeh" style="left:40px;top:560px;width:220px;height:220px"></div>
   <div class="abs bokeh" style="left:860px;top:380px;width:160px;height:160px;opacity:.7"></div>
-  <div class="abs bokeh" style="left:620px;top:1260px;width:260px;height:260px;opacity:.6"></div>
-  <div class="abs bokeh" style="left:-60px;top:1350px;width:280px;height:280px;opacity:.5"></div>
+  <div class="abs bokeh-v" style="left:620px;top:1260px;width:260px;height:260px;opacity:.7"></div>
+  <div class="abs bokeh-v" style="left:-60px;top:1350px;width:280px;height:280px;opacity:.55"></div>
+  <div class="abs bokeh-v" style="left:900px;top:1700px;width:200px;height:200px;opacity:.6"></div>
 
   <svg class="abs topo" viewBox="0 0 120 120">
     <rect x="17" y="16" width="43" height="11" rx="2" fill="#F7F5EF"/>
@@ -139,31 +148,17 @@
   </div>
 
   <div class="abs card" style="left:690px;top:1080px"><img src="camadas/card-rosto.png" alt="" /><i></i><i></i><i></i><i></i></div>
-  <div class="abs card" style="left:690px;top:1420px;transform:rotate(0deg)"><img src="camadas/card-costas.png" alt="" /><i></i><i></i><i></i><i></i></div>
+  <div class="abs card" style="left:690px;top:1420px;transform:rotate(0deg)"><img src="camadas/card-costas-verde.png" alt="" /><i></i><i></i><i></i><i></i></div>
 
 
   <div class="abs info"><div class="l1">Zé Neto</div><div class="l2">Camisa 14</div></div>
 
-  <div class="abs sombra-pe"></div>
+  <div class="abs piso"><img src="assets/foto-quadra-amarela.jpg" alt="" /></div>
   <img class="abs acao" src="camadas/acao.png" alt="" />
 
-  <!-- vento sob os pés: sem chão, flutuando -->
-  <svg class="abs" style="left:0;top:1490px" width="1080" height="540" viewBox="0 0 1080 540">
-    <defs>
-      <filter id="brilho"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
-      <linearGradient id="vb" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
-      <linearGradient id="vv" x1="0" x2="1"><stop offset="0" stop-color="#8be05a" stop-opacity="0"/><stop offset=".5" stop-color="#8be05a"/><stop offset="1" stop-color="#8be05a" stop-opacity="0"/></linearGradient>
-      <radialGradient id="aura"><stop offset="0" stop-color="#72bf44" stop-opacity=".55"/><stop offset="1" stop-color="#72bf44" stop-opacity="0"/></radialGradient>
-    </defs>
-    <ellipse cx="440" cy="250" rx="340" ry="110" fill="url(#aura)"/>
-    <path d="M40 300 C 220 230, 420 250, 560 215 S 820 180, 980 230" fill="none" stroke="url(#vb)" stroke-width="5" stroke-linecap="round" filter="url(#brilho)"/>
-    <path d="M120 350 C 300 290, 480 310, 640 280 S 880 270, 1040 320" fill="none" stroke="url(#vv)" stroke-width="4" stroke-linecap="round" filter="url(#brilho)"/>
-    <path d="M200 395 C 360 350, 520 365, 700 340" fill="none" stroke="url(#vb)" stroke-width="2.5" stroke-linecap="round" opacity=".8"/>
-    <path d="M560 260 c 60 -40 130 -20 120 30 c -8 40 -70 40 -70 5" fill="none" stroke="url(#vv)" stroke-width="3" stroke-linecap="round" filter="url(#brilho)"/>
-    <path d="M60 250 C 180 215, 280 220, 380 200" fill="none" stroke="url(#vb)" stroke-width="2" stroke-linecap="round" opacity=".7"/>
-  </svg>
 
-  <img class="abs desfocado" src="camadas/costas-desfocado.png" alt="" />
+  <div class="abs vinheta"></div>
+  <img class="abs desfocado" src="camadas/costas-desfocado-verde.png" alt="" />
 
 </div>
 </body>
