@@ -37,3 +37,4 @@ piloto grande no alto, nome gigante em itálico com rastro de velocidade e o car
 - `python3 recortar2.py piloto2-4x.png` → `camadas/piloto2-recorte.png` (3040x3440). Na arte: largura 700, topo 20, centralizado.
 - O recorte antigo (`camadas/piloto-recorte.png`, `recortar.py`, `limpar_fios.py`) ficou guardado mas não é mais usado.
 - Céu trocado pelo céu azul limpo (parte de cima de `assets/fundo-ceu-ia.png`), desfocado para a arte ficar em destaque: `ceu.py` → `camadas/ceu-limpo.jpg`.
+- Degradê no céu: o azul escurece para azul-marinho em direção ao topo (camada `.ceu-degrade`, modo multiply).
