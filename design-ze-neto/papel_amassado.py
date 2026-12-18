@@ -11,10 +11,26 @@ yy, xx = np.mgrid[0:H, 0:W]
 pix = np.column_stack([xx.ravel(), yy.ravel()]).astype(np.float32)
 L = np.array([-0.5, -0.6, 0.62]); L /= np.linalg.norm(L)
 
+def ruido(celula, amp):
+    g = rng.random((H // celula + 3, W // celula + 3)).astype(np.float32)
+    big = Image.fromarray(g).resize((W + 3 * celula, H + 3 * celula), Image.BICUBIC)
+    return (np.asarray(big, np.float32)[:H, :W] - 0.5) * amp
+
+# bordas das facetas levemente tortas (vinco irregular, não reta perfeita)
+torto = np.column_stack([(ruido(40, 14) + ruido(9, 4)).ravel(), (ruido(40, 14) + ruido(9, 4)).ravel()])
+pix_t = pix + torto
+
 luz = np.zeros(H * W, np.float32)
-for pontos, inclinacao, peso in ((45, 0.55, 1.0), (260, 0.40, 0.7), (1400, 0.25, 0.45)):
+vinco = np.zeros((H, W), np.float32)
+for pontos, inclinacao, peso, marca in ((45, 0.55, 1.0, 1.0), (260, 0.40, 0.7, 0.3), (1400, 0.25, 0.45, 0.0)):
     sementes = rng.random((pontos, 2)) * [W, H]
-    _, idx = cKDTree(sementes).query(pix, workers=-1)
+    _, idx = cKDTree(sementes).query(pix_t, workers=-1)
+    if marca:  # dobras marcadas em branco: fronteiras entre facetas
+        g = idx.reshape(H, W)
+        b = np.zeros((H, W), bool)
+        b[:, 1:] |= g[:, 1:] != g[:, :-1]
+        b[1:, :] |= g[1:, :] != g[:-1, :]
+        vinco = np.maximum(vinco, b.astype(np.float32) * marca)
     nrm = np.column_stack([rng.normal(0, inclinacao, (pontos, 2)), np.ones(pontos)])
     nrm /= np.linalg.norm(nrm, axis=1, keepdims=True)
     luz += peso * (nrm @ L)[idx]
@@ -23,4 +39,12 @@ luz = luz.reshape(H, W)
 luz = (luz - luz.mean()) / (luz.std() + 1e-6)
 img = Image.fromarray(np.clip(128 + luz * 20, 0, 255).astype(np.uint8))
 img.filter(ImageFilter.GaussianBlur(1.6)).save("camadas/papel-amassado.jpg", quality=90)
+
+# camada das dobras em branco "gasto/rasgado": linha falhada, com intensidade variando ao longo dela
+falha = np.clip(ruido(14, 2.2) + ruido(5, 1.2) + 0.45, 0, 1)      # partes onde o branco some
+v = Image.fromarray((vinco * 255).astype(np.uint8)).filter(ImageFilter.MaxFilter(3)).filter(ImageFilter.GaussianBlur(0.8))
+alfa = np.asarray(v, np.float32) / 255 * falha
+alfa = np.clip(alfa * 1.6, 0, 1) * 0.85
+rgba = np.zeros((H, W, 4), np.uint8); rgba[..., :3] = 255; rgba[..., 3] = (alfa * 255).astype(np.uint8)
+Image.fromarray(rgba, "RGBA").save("camadas/papel-dobras.png")
 print("ok papel")
