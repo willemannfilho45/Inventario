@@ -1,0 +1,25 @@
+{
+  "name": "2f-design-reels",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "studio": "remotion studio",
+    "voice": "python3 scripts/generate_voice.py",
+    "music": "python3 scripts/generate_music.py",
+    "stills": "node scripts/stills.mjs",
+    "render": "remotion render src/index.ts Reels out/2F-Design-reels.mp4 --codec=h264 --audio-codec=aac"
+  },
+  "dependencies": {
+    "@remotion/cli": "^4.0.550",
+    "@remotion/google-fonts": "^4.0.550",
+    "@remotion/media-utils": "^4.0.550",
+    "@remotion/transitions": "^4.0.550",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "remotion": "^4.0.550"
+  },
+  "devDependencies": {
+    "@types/react": "^19.3.4",
+    "typescript": "^7.1.2"
+  }
+}
