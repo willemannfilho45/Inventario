@@ -15,6 +15,7 @@
   }
   @font-face { font-family: "Saira"; font-weight: 800; font-style: italic; src: url(fonts/saira-latin-800-italic.woff2); }
   @font-face { font-family: "Saira"; font-weight: 900; font-style: italic; src: url(fonts/saira-latin-900-italic.woff2); }
+  @font-face { font-family: "Audiowide"; src: url(fonts/audiowide-latin-400-normal.woff2); }
   @font-face { font-family: "Racing"; src: url(fonts/racing-sans-one-latin-400-normal.woff2); }
   @font-face { font-family: "Teko"; font-weight: 700; src: url(fonts/teko-latin-700-normal.woff2); }
   @font-face { font-family: "Inter"; font-weight: 600; src: url(fonts/inter-latin-600-normal.woff2); }
@@ -55,19 +56,18 @@
   .topo { left: 50%; top: 150px; width: 92px; height: 92px; transform: translateX(-50%); filter: drop-shadow(0 6px 16px rgba(0,0,0,0.35)); }
 
   /* caixa de informação (como "Ct do Caju / Sábado") */
-  .info { left: 60px; top: 640px; padding: 18px 46px 22px 34px; background: linear-gradient(100deg, #2e8b3e, #1f6e2e);
+  .info { left: 60px; top: 560px; padding: 18px 46px 22px 34px; background: linear-gradient(100deg, #2e8b3e, #1f6e2e);
     clip-path: polygon(14px 0, 100% 0, calc(100% - 14px) 100%, 0 100%); filter: drop-shadow(0 20px 30px rgba(0,0,0,0.35)); border-left: 8px solid var(--verde); }
-  .info .l1 { font: 400 64px/0.95 "Racing"; color: var(--branco); letter-spacing: 1px; text-transform: uppercase; text-shadow: 3px 3px 0 rgba(0,0,0,0.35); }
-  .info .l2 { margin-top: 6px; font: 700 40px/0.9 "Teko"; letter-spacing: 3px; color: #0b1a10; }
-  .info .l2 b { display: inline-block; padding: 4px 12px 0; background: var(--branco); transform: skewX(-12deg); }
+  .info .l1 { font: 400 58px/1.05 "Audiowide"; color: var(--branco); text-shadow: 2px 2px 0 rgba(0,0,0,0.25); }
+  .info .l2 { margin-top: 4px; font: 400 44px/1.05 "Audiowide"; color: var(--branco); text-shadow: 2px 2px 0 rgba(0,0,0,0.25); }
 
   /* caixa vertical com a logo (como a caixa de escudos) */
   .escudos { right: 70px; top: 640px; width: 210px; height: 400px; border: 3px solid var(--verde);
     background: linear-gradient(180deg, rgba(29,95,224,0.55), rgba(6,26,74,0.55)); backdrop-filter: blur(6px);
     display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 26px; }
   .escudos img { width: 160px; }
-  .escudos .num { font: 900 italic 150px/0.8 "Saira"; color: var(--branco); }
-  .escudos .lbl { font: 600 20px/1 "Inter"; letter-spacing: 5px; color: rgba(255,255,255,0.85); }
+  .escudos .num { font: 400 130px/0.85 "Audiowide"; color: var(--branco); }
+  .escudos .lbl { font: 400 24px/1 "Audiowide"; letter-spacing: 3px; color: rgba(255,255,255,0.85); }
 
   /* cartões de foto com cantoneiras */
   .card { width: 300px; border: 3px solid rgba(255,255,255,0.9); box-shadow: 0 18px 40px rgba(0,0,0,0.4); }
@@ -142,7 +142,7 @@
   <div class="abs card" style="left:690px;top:1420px;transform:rotate(0deg)"><img src="camadas/card-costas.png" alt="" /><i></i><i></i><i></i><i></i></div>
 
 
-  <div class="abs info"><div class="l1">Zé Neto</div><div class="l2"><b>CAMISA 14</b></div></div>
+  <div class="abs info"><div class="l1">Zé Neto</div><div class="l2">Camisa 14</div></div>
 
   <div class="abs sombra-pe"></div>
   <img class="abs acao" src="camadas/acao.png" alt="" />
