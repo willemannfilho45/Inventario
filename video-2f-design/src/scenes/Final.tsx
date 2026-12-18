@@ -5,7 +5,7 @@ import { C, FPS, W, easeInOut, easeOut, mix, prog, sec } from "../lib";
 import { BODY } from "../fonts";
 import { LogoSymbol, Wordmark } from "../components/Logo";
 import { Cursor } from "../components/Cursor";
-import { CLICK_TIME } from "../timing";
+import { CLICK_TIME, wordTime } from "../timing";
 
 const LOGO = 400;
 const LOGO_TOP = 470;
@@ -24,17 +24,18 @@ export const Final: React.FC = () => {
   const stem = spring({ frame: f - (tl + 10), fps: FPS, config: { damping: 11, stiffness: 160 } });
   const shine = prog(f, tl + 26, 16, (x) => x);
 
-  // nome (sincronizado com "Design" na narração ~12,6 s)
-  const word = prog(f, sec(12.5), 16, easeOut);
-  const rule = prog(f, sec(13.4), 14, easeOut);
+  // nome sincronizado com a palavra "Design" da narração
+  const designAt = wordTime("final", "design", CONFIG.scenes.final.start + 0.9);
+  const word = prog(f, sec(designAt) - 3, 16, easeOut);
+  const rule = prog(f, sec(designAt) + 20, 14, easeOut);
 
-  // slogan (fala "Sua loja..." começa ~13,8 s)
+  // slogan acompanha a fala "Sua loja..."
   const sloganWords = CONFIG.brand.slogan.split(" ");
   // quebra o slogan em 2 linhas equilibradas
   const half = CONFIG.brand.slogan.length / 2;
   let acc = 0;
   const breakAt = sloganWords.findIndex((w) => (acc += w.length + 1) >= half) + 1;
-  const sloganStart = sec(13.75);
+  const sloganStart = sec(wordTime("final", "sua", CONFIG.scenes.final.start + 1.6)) - 2;
 
   // clique
   const click = sec(CLICK_TIME);

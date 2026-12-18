@@ -8,7 +8,10 @@ Saídas em public/audio/:
 Uso:  python3 scripts/generate_music.py
 """
 
+import json
+import math
 import os
+import subprocess
 import wave
 
 import numpy as np
@@ -19,11 +22,17 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, "public", "audio")
 RNG = np.random.default_rng(7)
 
+def load_config():
+    js = "import('./src/config.ts').then(m => console.log(JSON.stringify(m.CONFIG)))"
+    return json.loads(subprocess.check_output(["node", "--experimental-strip-types", "--no-warnings", "-e", js], cwd=ROOT))
+
+
+CFG = load_config()
 BPM = 120
 BEAT = 60 / BPM
-DUR = 16.0
-DROP = 3.0  # o beat entra junto com a cena 2
-OUTRO = 12.0  # a bateria sai na cena final
+DUR = float(CFG["video"]["durationInSeconds"])
+DROP = float(CFG["scenes"]["split"]["start"])  # o beat entra junto com a cena 2
+OUTRO = float(CFG["scenes"]["final"]["start"])  # a bateria sai na cena final
 
 
 def note(name):
@@ -68,10 +77,9 @@ def add(buf, sig, at):
 
 
 # Progressão (1 acorde a cada 2 s): Am - F - C - G (x2)
-CHORDS = [
-    ["A3", "C4", "E4"], ["F3", "A3", "C4"], ["C4", "E4", "G4"], ["G3", "B3", "D4"],
-] * 2
-ROOTS = ["A1", "F1", "C2", "G1"] * 2
+N_BARS = math.ceil(DUR / (4 * BEAT))
+CHORDS = ([["A3", "C4", "E4"], ["F3", "A3", "C4"], ["C4", "E4", "G4"], ["G3", "B3", "D4"]] * 8)[:N_BARS]
+ROOTS = (["A1", "F1", "C2", "G1"] * 8)[:N_BARS]
 
 
 def music():

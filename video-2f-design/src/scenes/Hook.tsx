@@ -3,6 +3,8 @@ import { CONFIG } from "../config";
 import { C, W, easeIn, easeOut, prog, sec } from "../lib";
 import { TITLE } from "../fonts";
 import { Storefront } from "../components/Storefront";
+import { wordTime } from "../timing";
+import { BODY } from "../fonts";
 
 /** Cena 1 — GANCHO: loja fechada à noite, placa balançando, luz piscando, zoom rápido. */
 export const Hook: React.FC = () => {
@@ -23,6 +25,9 @@ export const Hook: React.FC = () => {
 
   // saída: zoom-through
   const out = prog(f, end - T / 2, T, easeIn);
+
+  // "Então ela tá perdendo cliente agora": clientes indo embora
+  const lostAt = sec(wordTime("hook", "então", 2.7));
 
   // título palavra por palavra
   const lines = splitTitle(CONFIG.texts.hookTitle);
@@ -104,7 +109,73 @@ export const Hook: React.FC = () => {
           windowGlow={0}
         />
       </div>
+
+      {/* clientes saindo (−1) */}
+      {[0, 1, 2].map((k) => (
+        <LostCustomer key={k} f={f - lostAt - k * 10} index={k} />
+      ))}
     </AbsoluteFill>
+  );
+};
+
+/** Avatar de cliente que sai da porta da loja e some, com etiqueta "−1". */
+const LostCustomer: React.FC<{ f: number; index: number }> = ({ f, index }) => {
+  if (f < 0) return null;
+  const p = prog(f, 0, 48, (x) => x);
+  const pop = prog(f, 0, 8, easeOut);
+  const fade = 1 - prog(f, 34, 14);
+  // sai pela porta e anda para a direita, rente ao chão (sem cobrir o letreiro)
+  const x = 640 + p * 520;
+  const y = 1400 + index * 26 - Math.abs(Math.sin(p * Math.PI * 6)) * 14;
+  const size = 104;
+  return (
+    <div
+      style={{
+        position: "absolute",
+        left: x - size / 2,
+        top: y - size / 2,
+        width: size,
+        height: size,
+        opacity: fade,
+        transform: `scale(${0.4 + 0.6 * pop})`,
+      }}
+    >
+      <div
+        style={{
+          width: size,
+          height: size,
+          borderRadius: "50%",
+          background: C.offWhite,
+          boxShadow: "0 12px 30px rgba(0,0,0,0.4)",
+          display: "flex",
+          alignItems: "flex-end",
+          justifyContent: "center",
+          overflow: "hidden",
+        }}
+      >
+        <svg width={size * 0.8} height={size * 0.8} viewBox="0 0 24 24">
+          <circle cx={12} cy={9} r={4.6} fill={C.navySoft} />
+          <path d="M3.5 24c0-5 3.8-8.6 8.5-8.6s8.5 3.6 8.5 8.6Z" fill={C.navySoft} />
+        </svg>
+      </div>
+      <div
+        style={{
+          position: "absolute",
+          right: -26,
+          top: -20,
+          background: C.alert,
+          color: "#FFFFFF",
+          fontFamily: BODY,
+          fontWeight: 800,
+          fontSize: 34,
+          padding: "4px 14px",
+          borderRadius: 999,
+          boxShadow: "0 8px 18px rgba(0,0,0,0.35)",
+        }}
+      >
+        −1
+      </div>
+    </div>
   );
 };
 

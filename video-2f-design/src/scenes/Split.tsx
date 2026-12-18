@@ -18,8 +18,8 @@ export const Split: React.FC = () => {
   const enter = prog(f, start - T / 2, T, easeOut);
   const divider = prog(f, start + 2, 16, easeOut);
 
-  // notificações: uma a cada 0,5 s a partir de 3,45 s
-  const notifTimes = [3.45, 3.95, 4.45, 4.95, 5.45, 5.95].map(sec);
+  // notificações: uma a cada 0,5 s, começando 0,45 s depois do início da cena
+  const notifTimes = [0, 1, 2, 3, 4, 5].map((i) => sec(CONFIG.scenes.split.start + 0.45 + i * 0.5));
   const count = notifTimes.filter((t) => f >= t).length;
 
   return (

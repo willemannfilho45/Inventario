@@ -18,7 +18,7 @@ export const CONFIG = {
     width: 1080,
     height: 1920,
     fps: 30,
-    durationInSeconds: 16,
+    durationInSeconds: 18,
     outputName: "2F-Design-reels.mp4",
   },
 
@@ -47,10 +47,10 @@ export const CONFIG = {
 
   /** Tempos de cada cena (início e fim, em segundos). */
   scenes: {
-    hook: { start: 0, end: 3 },
-    split: { start: 3, end: 7 },
-    services: { start: 7, end: 12 },
-    final: { start: 12, end: 16 },
+    hook: { start: 0, end: 5 },
+    split: { start: 5, end: 8.8 },
+    services: { start: 8.8, end: 13.4 },
+    final: { start: 13.4, end: 18 },
   },
 
   /** Duração (s) das transições entre cenas. */
@@ -65,51 +65,56 @@ export const CONFIG = {
     notification: "Novo pedido!",
     notificationDetails: ["2x Pizza Grande", "1x Combo Burger", "3x Açaí 500ml", "1x Kit Presente"],
     services: [
-      { label: "SITES", start: 7.0, end: 8.55 },
-      { label: "CARDÁPIOS DIGITAIS", start: 8.55, end: 10.0 },
-      { label: "ARTES", start: 10.0, end: 12.0 },
+      { label: "SITES", start: 8.8, end: 10.3 },
+      { label: "CARDÁPIOS DIGITAIS", start: 10.3, end: 11.5 },
+      { label: "ARTES", start: 11.5, end: 13.4 },
     ],
   },
 
   /**
-   * Narração (edge-tts, voz pt-BR-AntonioNeural).
-   * `start`/`end` = janela em que a fala precisa caber (segundos absolutos).
-   * O script `npm run voice` acelera a fala automaticamente se ela não couber.
-   * `pitch` deixa a voz mais grave/firme (ex.: "-4Hz").
-   * `minRate` = velocidade mínima (ex.: "-5%" = um pouco mais lenta).
+   * Narração.
+   * provider "elevenlabs": usa as tomadas já geradas no ElevenLabs (voz Pedro Oliveira,
+   *   modelo eleven_v4, com marcações de emoção). Arquivos em assets/voice-elevenlabs,
+   *   dados em scripts/elevenlabs_takes.json. Prepare com:  npm run voice
+   * provider "edge-tts": gera de graça com pt-BR-AntonioNeural (npm run voice:edge),
+   *   acelerando a fala para caber entre `start` e `end`.
+   * `start` = segundo em que cada fala começa no vídeo.
+   * `tempo` = velocidade aplicada às falas do ElevenLabs (1 = natural; 1.08 = 8% mais rápido).
    */
   narration: {
-    voice: "pt-BR-AntonioNeural",
+    provider: "elevenlabs",
+    tempo: 1.08,
+    edgeVoice: "pt-BR-AntonioNeural",
     lines: [
       {
         id: "hook",
         text: "Sua loja ainda não aparece na internet? Então ela tá perdendo cliente agora.",
-        start: 0.05,
-        end: 3.75,
+        start: 0.1,
+        end: 4.95,
         pitch: "+0Hz",
         minRate: 0,
       },
       {
         id: "split",
         text: "Enquanto isso, o concorrente vende pelo celular.",
-        start: 3.85,
-        end: 6.95,
+        start: 5.1,
+        end: 8.7,
         pitch: "+0Hz",
         minRate: 0,
       },
       {
         id: "services",
         text: "A gente cria seu site, cardápio digital e artes que chamam atenção.",
-        start: 7.05,
-        end: 11.9,
+        start: 8.9,
+        end: 13.3,
         pitch: "+0Hz",
         minRate: 0,
       },
       {
         id: "final",
         text: "2F Design. Sua loja a um clique do cliente.",
-        start: 12.0,
-        end: 15.75,
+        start: 13.55,
+        end: 17.6,
         pitch: "-4Hz",
         minRate: -5,
       },

@@ -1,0 +1,39 @@
+{
+  "voice": "Pedro Oliveira - Alegre, Carisma (dMmYxvCUdkSM4uTxTxxg)",
+  "model": "eleven_v4",
+  "flow": "https://elevenlabs.io/app/flows/5I2TFksxiBOMQrPQ1Nj8",
+  "takes": [
+    {
+      "id": "hook",
+      "prompt": "[excited] Sua loja ainda não aparece na internet? [short pause] Então ela tá perdendo cliente AGORA.",
+      "generation_id": "FOo6wsdG3qTN2TgExWV0",
+      "url": "https://elevenlabsusercontent.com/database/workspace/79ab5bf0e1614903859550cfcfc21517/content_generation/CKHnMUG1YUa7x6EjtFbs/FOo6wsdG3qTN2TgExWV0/content.mp3?Expires=1797577200&KeyName=assets-cdn-key-1&Signature=9X8Qk7y2qSOl6Gq4Sa7Kp170bo4=",
+      "words": [["Sua",0.08],["loja",0.32],["ainda",0.64],["não",0.96],["aparece",1.12],["na",1.56],["internet?",1.88],["Então",2.933],["ela",3.2],["tá",3.36],["perdendo",3.52],["cliente",3.92],["AGORA.",4.52]],
+      "speechStart": 0.08, "speechEnd": 5.28
+    },
+    {
+      "id": "split",
+      "prompt": "[mischievously] Enquanto isso... o concorrente vende pelo celular.",
+      "generation_id": "cUReS9neLIdFhgUPOcva",
+      "url": "https://elevenlabsusercontent.com/database/workspace/79ab5bf0e1614903859550cfcfc21517/content_generation/8f4jtWFbHSWXKe1UQCKZ/cUReS9neLIdFhgUPOcva/content.mp3?Expires=1797577200&KeyName=assets-cdn-key-1&Signature=Ff8hxaVu_U19IPwQu5-FzRc1QDg=",
+      "words": [["Enquanto",0.286],["isso...",0.72],["o",1.6],["concorrente",1.76],["vende",2.56],["pelo",2.933],["celular.",3.2]],
+      "speechStart": 0.286, "speechEnd": 4.08
+    },
+    {
+      "id": "services",
+      "prompt": "[excited] A gente cria seu site, cardápio digital e artes que chamam atenção!",
+      "generation_id": "jyaKYDMmOJEHQLkgGBBh",
+      "url": "https://elevenlabsusercontent.com/database/workspace/79ab5bf0e1614903859550cfcfc21517/content_generation/CNqK1gRyOEuaRkUYaBhP/jyaKYDMmOJEHQLkgGBBh/content.mp3?Expires=1797577200&KeyName=assets-cdn-key-1&Signature=anhRG7zzSp_K8_KjVNsTW6J5ubQ=",
+      "words": [["A",0.069],["gente",0.16],["cria",0.4],["seu",0.64],["site,",1.2],["cardápio",1.6],["digital",2.36],["e",2.72],["artes",2.88],["que",3.28],["chamam",3.52],["atenção!",3.96]],
+      "speechStart": 0.069, "speechEnd": 4.72
+    },
+    {
+      "id": "final",
+      "prompt": "[confident] Dois Efe Design. [pause] Sua loja a um clique do cliente.",
+      "generation_id": "Xk0uffD4HUfeCbkKigfW",
+      "url": "https://elevenlabsusercontent.com/database/workspace/79ab5bf0e1614903859550cfcfc21517/content_generation/Bpatk4FGOark0L7mqH7v/Xk0uffD4HUfeCbkKigfW/content.mp3?Expires=1797577200&KeyName=assets-cdn-key-1&Signature=Fyxbu_PmfRkmmoy_f9pWpp5AdTE=",
+      "words": [["Dois",0.208],["Efe",0.64],["Design.",1.16],["Sua",2.0],["loja",2.24],["a",2.76],["um",2.88],["clique",3.12],["do",3.48],["cliente.",3.6]],
+      "speechStart": 0.208, "speechEnd": 4.48
+    }
+  ]
+}

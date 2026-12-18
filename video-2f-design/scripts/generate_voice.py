@@ -89,7 +89,7 @@ async def main():
     nar = cfg["narration"]
     result = []
     for line in nar["lines"]:
-        result.append(await make_line(line, nar["voice"], cfg["audio"]["clickWord"].lower()))
+        result.append(await make_line(line, nar["edgeVoice"], cfg["audio"]["clickWord"].lower()))
     with open(os.path.join(OUT_DIR, "voice.json"), "w", encoding="utf-8") as f:
         json.dump(result, f, ensure_ascii=False, indent=2)
     print("OK -> public/audio/voice.json")

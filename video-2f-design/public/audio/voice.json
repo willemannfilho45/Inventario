@@ -2,203 +2,207 @@
   {
     "id": "hook",
     "file": "audio/voice-hook.mp3",
-    "start": 0.05,
-    "duration": 3.689,
-    "rate": 55,
+    "start": 0.1,
+    "duration": 4.898,
+    "tempo": 1.08,
     "words": [
       {
         "text": "Sua",
-        "t": 0.03
+        "t": 0.028
       },
       {
         "text": "loja",
-        "t": 0.248
+        "t": 0.25
       },
       {
         "text": "ainda",
-        "t": 0.506
+        "t": 0.546
       },
       {
         "text": "não",
-        "t": 0.675
+        "t": 0.843
       },
       {
         "text": "aparece",
-        "t": 0.804
+        "t": 0.991
       },
       {
         "text": "na",
-        "t": 1.143
+        "t": 1.398
       },
       {
-        "text": "internet",
-        "t": 1.207
+        "text": "internet?",
+        "t": 1.694
       },
       {
         "text": "Então",
-        "t": 2.182
+        "t": 2.669
       },
       {
         "text": "ela",
-        "t": 2.504
+        "t": 2.917
       },
       {
         "text": "tá",
-        "t": 2.633
+        "t": 3.065
       },
       {
         "text": "perdendo",
-        "t": 2.706
+        "t": 3.213
       },
       {
         "text": "cliente",
-        "t": 3.036
+        "t": 3.583
       },
       {
-        "text": "agora",
-        "t": 3.303
+        "text": "AGORA.",
+        "t": 4.139
       }
     ],
-    "clickAt": 3.036
+    "clickAt": 3.583
   },
   {
     "id": "split",
     "file": "audio/voice-split.mp3",
-    "start": 3.85,
-    "duration": 3.054,
-    "rate": 2,
+    "start": 5.1,
+    "duration": 3.596,
+    "tempo": 1.08,
     "words": [
       {
         "text": "Enquanto",
-        "t": 0.03
+        "t": 0.028
       },
       {
-        "text": "isso",
-        "t": 0.545
+        "text": "isso...",
+        "t": 0.43
       },
       {
         "text": "o",
-        "t": 1.108
+        "t": 1.244
       },
       {
         "text": "concorrente",
-        "t": 1.194
+        "t": 1.393
       },
       {
         "text": "vende",
-        "t": 1.881
+        "t": 2.133
       },
       {
         "text": "pelo",
-        "t": 2.236
+        "t": 2.479
       },
       {
-        "text": "celular",
-        "t": 2.457
+        "text": "celular.",
+        "t": 2.726
       }
     ]
   },
   {
     "id": "services",
     "file": "audio/voice-services.mp3",
-    "start": 7.05,
-    "duration": 4.525,
-    "rate": 0,
+    "start": 8.9,
+    "duration": 4.39,
+    "tempo": 1.08,
     "words": [
       {
         "text": "A",
-        "t": 0.03
+        "t": 0.028
       },
       {
         "text": "gente",
-        "t": 0.155
+        "t": 0.112
       },
       {
         "text": "cria",
-        "t": 0.505
+        "t": 0.334
       },
       {
         "text": "seu",
-        "t": 0.805
+        "t": 0.556
       },
       {
-        "text": "site",
-        "t": 0.992
+        "text": "site,",
+        "t": 1.075
       },
       {
         "text": "cardápio",
-        "t": 1.718
+        "t": 1.445
       },
       {
         "text": "digital",
-        "t": 2.268
+        "t": 2.149
       },
       {
         "text": "e",
-        "t": 2.843
+        "t": 2.482
       },
       {
         "text": "artes",
-        "t": 2.917
+        "t": 2.631
       },
       {
         "text": "que",
-        "t": 3.318
+        "t": 3.001
       },
       {
         "text": "chamam",
-        "t": 3.443
+        "t": 3.223
       },
       {
-        "text": "atenção",
-        "t": 3.83
+        "text": "atenção!",
+        "t": 3.631
       }
     ]
   },
   {
     "id": "final",
     "file": "audio/voice-final.mp3",
-    "start": 12,
-    "duration": 3.718,
-    "rate": 14,
+    "start": 13.55,
+    "duration": 4.039,
+    "tempo": 1.08,
     "words": [
       {
-        "text": "2F",
-        "t": 0.03
+        "text": "Dois",
+        "t": 0.028
       },
       {
-        "text": "Design",
-        "t": 0.589
+        "text": "Efe",
+        "t": 0.428
+      },
+      {
+        "text": "Design.",
+        "t": 0.909
       },
       {
         "text": "Sua",
-        "t": 1.822
+        "t": 1.687
       },
       {
         "text": "loja",
-        "t": 2.096
+        "t": 1.909
       },
       {
         "text": "a",
-        "t": 2.458
+        "t": 2.391
       },
       {
         "text": "um",
-        "t": 2.491
+        "t": 2.502
       },
       {
         "text": "clique",
-        "t": 2.644
+        "t": 2.724
       },
       {
         "text": "do",
-        "t": 2.973
+        "t": 3.057
       },
       {
-        "text": "cliente",
-        "t": 3.072
+        "text": "cliente.",
+        "t": 3.169
       }
     ],
-    "clickAt": 3.072
+    "clickAt": 3.169
   }
 ]

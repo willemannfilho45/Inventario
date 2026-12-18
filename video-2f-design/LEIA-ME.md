@@ -1,6 +1,7 @@
 # Vídeo Reels — 2F Design (Remotion)
 
-Vídeo vertical 1080×1920, 30 fps, 16 s, MP4 (H.264 + AAC).
+Vídeo vertical 1080×1920, 30 fps, 18 s, MP4 (H.264 + AAC).
+Narração: ElevenLabs (voz "Pedro Oliveira – Alegre, Carisma", modelo eleven_v4).
 **Arquivo final:** `2F-Design-reels.mp4` (nesta pasta).
 
 ## Onde mudar as coisas
@@ -12,13 +13,18 @@ cores, fontes, textos na tela, slogan, tempos das cenas, textos e janelas da nar
 npm install
 pip install edge-tts numpy scipy   # para gerar áudio
 
-npm run voice    # gera a narração (edge-tts, pt-BR-AntonioNeural) e ajusta a velocidade para caber
+npm run voice       # prepara a narração do ElevenLabs (recorte, velocidade `tempo`, volume)
+npm run voice:edge  # alternativa grátis: gera com edge-tts (pt-BR-AntonioNeural)
 npm run music    # gera a trilha e os efeitos (whoosh, clique) por código
 npm run stills -- 1 5 9 11 15   # frames de conferência em out/stills/
 npm run studio   # pré-visualização interativa
 npm run render   # renderiza out/2F-Design-reels.mp4
 ```
-Depois de mudar um texto de narração, rode `npm run voice` antes de renderizar
+As tomadas do ElevenLabs estão em `assets/voice-elevenlabs/` e os textos/tempos de cada
+palavra em `scripts/elevenlabs_takes.json`. Para trocar uma fala, gere a nova tomada no
+ElevenLabs, substitua o mp3 e as palavras nesse JSON e rode `npm run voice`
+(para usar o edge-tts, rode `npm run voice:edge`).
+Os tempos das cenas (`scenes`) e o início de cada fala (`narration.lines[].start`) ficam em `src/config.ts`
 (o clique final é sincronizado automaticamente com a palavra "cliente").
 
 ## Estrutura
