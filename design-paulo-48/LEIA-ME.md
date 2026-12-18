@@ -36,3 +36,4 @@ piloto grande no alto, nome gigante em itálico com rastro de velocidade e o car
 - `assets/foto-piloto-2.jpg`: recorte (240,0,1000,860) ampliado 4x com Real-ESRGAN; máscara do rembg `birefnet-portrait` (`camadas/piloto2-mascara-birefnet.png`), que separa melhor o macacão do fundo que o isnet.
 - `python3 recortar2.py piloto2-4x.png` → `camadas/piloto2-recorte.png` (3040x3440). Na arte: largura 700, topo 20, centralizado.
 - O recorte antigo (`camadas/piloto-recorte.png`, `recortar.py`, `limpar_fios.py`) ficou guardado mas não é mais usado.
+- Céu trocado pelo céu azul limpo (parte de cima de `assets/fundo-ceu-ia.png`), desfocado para a arte ficar em destaque: `ceu.py` → `camadas/ceu-limpo.jpg`.

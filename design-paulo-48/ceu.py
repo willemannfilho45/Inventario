@@ -1,13 +1,10 @@
-"""Céu nublado (assets/ceu-nublado-ia.png) com curva de tons: clareia as sombras
-e segura os pontos muito claros, para o céu ficar claro sem partes estouradas.
-Saída: camadas/ceu-nublado.jpg"""
-import numpy as np
-from PIL import Image
+"""Céu do fundo: parte de cima de assets/fundo-ceu-ia.png (céu azul limpo com nuvens claras,
+gerado por IA), sem as palmeiras e a pista, desfocado para o fundo ficar discreto e a arte em destaque.
+Saída: camadas/ceu-limpo.jpg
+(Versão anterior, céu nublado: assets/ceu-nublado-ia.png.)"""
+from PIL import Image, ImageFilter, ImageEnhance
 
-a = np.asarray(Image.open("assets/ceu-nublado-ia.png").convert("RGB")).astype(np.float32) / 255
-lum = a.mean(-1, keepdims=True)
-# sombras: +35% ; altas luzes: comprime acima de 0.55 para no máximo ~0.72
-alvo = np.where(lum < 0.55, lum * 1.35, 0.55 * 1.35 + (lum - 0.55) * 0.05)
-alvo = np.minimum(alvo, 0.765)
-out = a * (alvo / np.maximum(lum, 1e-3))
-Image.fromarray((out.clip(0, 1) * 255).astype(np.uint8)).save("camadas/ceu-nublado.jpg", quality=95)
+im = Image.open("assets/fundo-ceu-ia.png").convert("RGB").crop((0, 0, 1280, 360))
+im = im.resize((1600, 450), Image.LANCZOS).filter(ImageFilter.GaussianBlur(7))
+im = ImageEnhance.Brightness(im).enhance(1.05)
+im.save("camadas/ceu-limpo.jpg", quality=95)
