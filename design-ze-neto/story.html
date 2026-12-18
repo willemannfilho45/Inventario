@@ -33,6 +33,9 @@
   .arena { left: 0; top: 0; width: 1080px; opacity: .35;
     -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 14%, transparent 30%); }
 
+  /* textura de papel amassado, sutil, só no fundo */
+  .papel { left: 0; top: 0; width: 1080px; height: 1920px; mix-blend-mode: hard-light; opacity: .32; }
+
   /* letras gigantes com glitch (cortadas pelas bordas, como na referência) */
   .gl { font: 900 italic 470px/0.8 "Saira"; color: transparent; -webkit-text-stroke: 5px #fff; white-space: nowrap; letter-spacing: -8px; }
   .ze { left: 470px; top: 290px; }
@@ -78,6 +81,7 @@
 <body>
 <div class="arte">
   <img class="abs arena" src="camadas/arena-mono.jpg" alt="" />
+  <img class="abs papel" src="camadas/papel-amassado.jpg" alt="" />
   <img class="abs costas-verde" src="camadas/costas-gigante-verde.png" alt="" />
   <div class="abs gl ze">ZÉ</div>
   <div class="abs gl num">14</div>
