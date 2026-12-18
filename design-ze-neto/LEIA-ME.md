@@ -26,3 +26,9 @@ As fotos originais são pequenas (o jogador em ação tem 303×640 px), então e
 - `camadas_hd.py`: gera as camadas finais já no tamanho de exportação (2×), misturando 20% da foto original para manter a textura da pele.
 Ordem: `preparar_camadas.py` → `corrigir_retrato.py` → `camadas_verde.py` → `camadas_ref.py` → `camadas_hd.py` → `node render.mjs story.html ZE-NETO-14-story 1920`.
 - `papel_amassado.py`: textura sutil de papel amassado do fundo (facetas de Voronoi em 3 escalas), aplicada em modo hard-light a 32%; as dobras marcadas em branco (efeito gasto/rasgado) ficam em `camadas/papel-dobras.png`, a 38%.
+
+## Variações do story
+`story.html` aceita variações pelo #hash do endereço (as fotos do Zé Neto não mudam de cor):
+- `node render.mjs "story.html#azul" ZE-NETO-14-story-azul 1920 3` → fundo azul com dobras
+- `node render.mjs "story.html#azul-sem-dobras" ZE-NETO-14-story-azul-sem-dobras 1920 3` → fundo azul sem dobras
+- `#sem-dobras` → fundo escuro sem dobras

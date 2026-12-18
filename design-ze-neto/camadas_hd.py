@@ -7,6 +7,7 @@ from PIL import Image, ImageFilter, ImageEnhance
 OUT = "camadas"
 E = float(os.environ.get("ESCALA", 3))  # escala da exportação (camadas em E x o tamanho CSS)
 MONO = [(0.0, (5, 7, 12)), (0.45, (56, 64, 80)), (0.8, (168, 178, 196)), (1.0, (242, 245, 250))]
+AZUL = [(0.0, (4, 14, 46)), (0.45, (22, 74, 190)), (0.8, (110, 170, 245)), (1.0, (235, 245, 255))]
 VERDE = [(0.0, (2, 14, 11)), (0.45, (10, 92, 62)), (0.8, (84, 205, 146)), (1.0, (232, 255, 242))]
 TEXTURA = 0.5  # quanto da foto original (ampliada) volta por cima da versão IA
 GRAO = 3.0     # grão fino de foto, para tirar o aspecto liso da IA
@@ -81,4 +82,7 @@ piso = hd("cutouts-hd/foto-quadra-amarela.jpg", quadra_src, tamanho("cutouts-hd/
 duotone(piso, MONO, 1.2).convert("RGB").save(f"{OUT}/piso-mono.jpg", quality=92)
 arena = Image.open("cutouts-hd/foto-quadra-amarela.jpg").resize(tamanho("cutouts-hd/foto-quadra-amarela.jpg", largura=round(1080 * E)), Image.LANCZOS)
 duotone(arena, MONO, 1.1).filter(ImageFilter.GaussianBlur(5)).convert("RGB").save(f"{OUT}/arena-mono.jpg", quality=90)
+# versões azuis do fundo (variação "fundo azul" do story)
+duotone(piso, AZUL, 1.2).convert("RGB").save(f"{OUT}/piso-azul.jpg", quality=92)
+duotone(arena, AZUL, 1.1).filter(ImageFilter.GaussianBlur(5)).convert("RGB").save(f"{OUT}/arena-azul.jpg", quality=90)
 print("camadas HD prontas")

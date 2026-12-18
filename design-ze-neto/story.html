@@ -78,6 +78,15 @@
   .clube .l2 { font-size: 34px; padding: 10px 24px 8px; letter-spacing: 3px; }
 
   .topo { left: 50%; top: 130px; width: 92px; height: 92px; transform: translateX(-50%); filter: drop-shadow(0 6px 16px rgba(0,0,0,0.5)); }
+
+  /* ===== VARIAÇÕES (escolhidas pelo #hash do endereço) =====
+     story.html#azul             -> fundo azul com dobras
+     story.html#azul-sem-dobras  -> fundo azul sem dobras
+     story.html#sem-dobras       -> fundo escuro sem dobras
+     As fotos do Zé Neto não mudam de cor em nenhuma variação. */
+  .azul .arte { background: radial-gradient(90% 60% at 60% 40%, #1d58d6 0%, #0b2c7a 55%, #04123a 100%); }
+  .azul .vinheta { background: radial-gradient(120% 85% at 55% 45%, rgba(0,0,0,0) 50%, rgba(2,8,30,0.7) 100%); }
+  .sem-dobras .papel, .sem-dobras .dobras { display: none; }
 </style>
 </head>
 <body>
@@ -110,5 +119,14 @@
     <path d="M54 16 H66 V102 A2 2 0 0 1 64 104 H56 A2 2 0 0 1 54 102 Z" fill="#4FC98A"/>
   </svg>
 </div>
+<script>
+  const v = location.hash.slice(1);
+  if (v.includes("azul")) {
+    document.body.classList.add("azul");
+    document.querySelector(".arena").src = "camadas/arena-azul.jpg";
+    document.querySelector(".piso img").src = "camadas/piso-azul.jpg";
+  }
+  if (v.includes("sem-dobras")) document.body.classList.add("sem-dobras");
+</script>
 </body>
 </html>
