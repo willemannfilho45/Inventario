@@ -70,16 +70,7 @@
 
   .f4 { left: 50%; bottom: 140px; height: 66px; transform: translateX(-50%); filter: drop-shadow(0 3px 10px rgba(0,0,0,0.6)); }
   .marca { right: 66px; top: 40px; width: 74px; height: 74px; filter: drop-shadow(0 4px 12px rgba(0,0,0,0.5)); }
-  /* efeito: feixes de luz saindo das nuvens atrás do piloto */
-  .raios { left: 0; top: 0; width: 1080px; height: 830px; mix-blend-mode: screen; pointer-events: none;
-    background:
-      repeating-conic-gradient(from 160deg at 62% -8%, rgba(255,246,200,0.16) 0deg 3deg, rgba(255,246,200,0) 3deg 9deg, rgba(255,246,200,0.09) 9deg 11deg, rgba(255,246,200,0) 11deg 17deg),
-      radial-gradient(55% 45% at 62% 8%, rgba(255,236,170,0.45), rgba(255,236,170,0) 70%);
-    -webkit-mask-image: linear-gradient(180deg, #000 0%, rgba(0,0,0,0.6) 60%, transparent 92%);
-    filter: blur(6px); }
-  /* efeito: brilho de lente e granulado de filme por cima de tudo */
-  .brilho { left: 0; top: 0; width: 1080px; height: 1350px; mix-blend-mode: screen; pointer-events: none;
-    background: radial-gradient(18% 12% at 62% 6%, rgba(255,250,220,0.55), rgba(255,250,220,0) 70%); }
+  /* efeito: granulado de filme por cima de tudo */
   .grao { inset: 0; opacity: 0.09; mix-blend-mode: overlay; pointer-events: none; }
   .vinheta { inset: 0; background: radial-gradient(120% 90% at 50% 40%, rgba(0,0,0,0) 55%, rgba(0,0,0,0.55) 100%); }
 </style>
@@ -89,7 +80,6 @@
   <div class="abs fundo"></div>
   <div class="abs ceu"></div>
   <div class="abs tinta"></div>
-  <div class="abs raios"></div>
   <svg class="abs numero" viewBox="0 0 1080 760">
     <defs>
       <mask id="vazado" maskUnits="userSpaceOnUse" x="0" y="0" width="1080" height="760">
@@ -109,7 +99,6 @@
   <img class="abs faixa" src="camadas/foto-baixo-asfalto.jpg" alt="" />
   <img class="abs carro" src="camadas/carro-recorte.png" alt="" />
   <div class="abs vinheta"></div>
-  <div class="abs brilho"></div>
   <svg class="abs grao" width="1080" height="1350"><filter id="ruido"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/></filter><rect width="1080" height="1350" filter="url(#ruido)"/></svg>
 
   <div class="abs titulo">

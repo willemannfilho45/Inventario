@@ -30,4 +30,4 @@ piloto grande no alto, nome gigante em itálico com rastro de velocidade e o car
 - Sem barra no rodapé: logos direto no asfalto. `asfalto.py` estende o asfalto da foto até a borda (troca a faixa branca e a grama do fim por asfalto espelhado) → `camadas/foto-baixo-asfalto.jpg`.
 - Piloto (e o 48 vazado) atrás do guardrail: a camada da foto de baixo fica por cima do recorte do piloto.
 - Guardrail cortado mais baixo (máscara inclinada a 183°, ~y 750 à esquerda e ~y 785 à direita); céu estendido até ali.
-- Céu mais claro (brightness 1.45) e efeitos: feixes de luz saindo das nuvens atrás do capacete, brilho de lente no topo e granulado de filme leve.
+- Céu mais claro (brightness 1.45) e granulado de filme leve (os raios de sol foram retirados a pedido).
