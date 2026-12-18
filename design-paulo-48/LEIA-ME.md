@@ -31,3 +31,8 @@ piloto grande no alto, nome gigante em itálico com rastro de velocidade e o car
 - Piloto (e o 48 vazado) atrás do guardrail: a camada da foto de baixo fica por cima do recorte do piloto.
 - Guardrail cortado mais baixo (máscara inclinada a 183°, ~y 750 à esquerda e ~y 785 à direita); céu estendido até ali.
 - Céu mais claro com as altas luzes seguradas (`ceu.py` → `camadas/ceu-nublado.jpg`) e granulado de filme leve (os raios de sol foram retirados a pedido).
+
+## Foto nova do piloto (capacete EIKO)
+- `assets/foto-piloto-2.jpg`: recorte (240,0,1000,860) ampliado 4x com Real-ESRGAN; máscara do rembg `birefnet-portrait` (`camadas/piloto2-mascara-birefnet.png`), que separa melhor o macacão do fundo que o isnet.
+- `python3 recortar2.py piloto2-4x.png` → `camadas/piloto2-recorte.png` (3040x3440). Na arte: largura 700, topo 20, centralizado.
+- O recorte antigo (`camadas/piloto-recorte.png`, `recortar.py`, `limpar_fios.py`) ficou guardado mas não é mais usado.
