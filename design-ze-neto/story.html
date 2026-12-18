@@ -26,111 +26,86 @@
   * { margin: 0; padding: 0; box-sizing: border-box; }
   html, body { width: 1080px; height: 1920px; background: #000; }
   .arte { position: relative; width: 1080px; height: 1920px; overflow: hidden;
-    background: linear-gradient(180deg, var(--azul-medio) 0%, var(--azul-escuro) 70%, var(--azul-profundo) 100%); }
+    background: radial-gradient(90% 60% at 60% 40%, #121826 0%, #070a12 60%, #020306 100%); }
   .abs { position: absolute; }
 
-  /* fundo: arena em duotone */
-  .arena { left: 0; top: 0; width: 1080px; opacity: .55;
-    -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 45%, transparent 85%); }
-  .tinta { inset: 0; background: radial-gradient(80% 50% at 55% 35%, rgba(40,110,240,0.55), rgba(10,40,120,0) 70%); mix-blend-mode: screen; }
+  /* fundo: arena em P&B frio */
+  .arena { left: 0; top: 0; width: 1080px; opacity: .35;
+    -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 40%, transparent 80%); }
 
-  /* letras gigantes do nome */
-  .gigante { font: 900 italic 640px/0.8 "Saira"; color: var(--branco); letter-spacing: -10px; white-space: nowrap; }
-  .ze { left: -60px; top: 362px; }
-  /* glitch: faixas horizontais deslocadas, como na referência */
-  .ze.b0 { clip-path: polygon(0 0,100% 0,100% 16%,0 16%); }
-  .ze.b1 { clip-path: polygon(0 16%,100% 16%,100% 23%,0 23%); transform: translateX(46px); }
-  .ze.b2 { clip-path: polygon(0 23%,100% 23%,100% 47%,0 47%); }
-  .ze.b3 { clip-path: polygon(0 47%,100% 47%,100% 51%,0 51%); transform: translateX(-58px); }
-  .ze.b4 { clip-path: polygon(0 51%,100% 51%,100% 78%,0 78%); }
-  .ze.b5 { clip-path: polygon(0 78%,100% 78%,100% 84%,0 84%); transform: translateX(32px); }
-  .ze.b6 { clip-path: polygon(0 84%,100% 84%,100% 100%,0 100%); }
+  /* letras gigantes com glitch (cortadas pelas bordas, como na referência) */
+  .gl { font: 900 italic 600px/0.8 "Saira"; color: #fff; white-space: nowrap; letter-spacing: -8px; }
+  .ze { left: 520px; top: 230px; }
+  .num { left: -150px; top: 930px; font-size: 640px; }
+  .b0 { clip-path: polygon(-50% 0,150% 0,150% 14%,-50% 14%); }
+  .b1 { clip-path: polygon(-50% 14%,150% 14%,150% 21%,-50% 21%); transform: translateX(44px); }
+  .b2 { clip-path: polygon(-50% 21%,150% 21%,150% 46%,-50% 46%); }
+  .b3 { clip-path: polygon(-50% 46%,150% 46%,150% 50%,-50% 50%); transform: translateX(-60px); }
+  .b4 { clip-path: polygon(-50% 50%,150% 50%,150% 77%,-50% 77%); }
+  .b5 { clip-path: polygon(-50% 77%,150% 77%,150% 83%,-50% 83%); transform: translateX(34px); }
+  .b6 { clip-path: polygon(-50% 83%,150% 83%,150% 100%,-50% 100%); }
   .risco { height: 4px; background: #fff; }
-  .gigante-costas { left: -380px; top: -60px; width: 860px; opacity: .9; filter: brightness(1.7) contrast(1.1);
-    -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 30%, transparent 48%); }
-  .vinheta { inset: 0; background: radial-gradient(120% 80% at 55% 40%, rgba(0,0,0,0) 45%, rgba(1,6,18,0.65) 100%); }
-  /* retângulo com o piso original da quadra (alinhado aos pés do jogador) */
-  .piso { left: 60px; top: 1540px; width: 720px; height: 300px; overflow: hidden;
-    border: 6px solid #050b16; box-shadow: 0 24px 50px rgba(0,0,0,0.55); }
-  .piso img { position: absolute; left: -460.25px; top: -1341.25px; width: 1494.5px; }
-  .neto { left: 250px; top: 1060px; font-size: 400px; color: transparent;
-    -webkit-text-stroke: 4px rgba(255,255,255,0.85); }
 
-  /* retrato gigante */
-  .retrato { left: 170px; top: 290px; width: 920px;
-    -webkit-mask-image: linear-gradient(180deg, #000 45%, transparent 82%); }
-
-  /* luzes suaves */
-  .bokeh-v { border-radius: 50%; background: radial-gradient(circle, rgba(84,205,146,0.55) 0%, rgba(84,205,146,0.16) 50%, rgba(84,205,146,0) 70%); }
-  .bokeh { border-radius: 50%; background: radial-gradient(circle, rgba(170,215,255,0.55) 0%, rgba(170,215,255,0.18) 50%, rgba(170,215,255,0) 70%); }
-
-  /* textos do topo */
-  .topo { left: 50%; top: 150px; width: 92px; height: 92px; transform: translateX(-50%); filter: drop-shadow(0 6px 16px rgba(0,0,0,0.35)); }
-
-  /* caixa de informação (como "Ct do Caju / Sábado") */
-
-  .info { left: 60px; top: 580px; }
-  .info div { width: fit-content; background: rgba(9,66,46,0.94); color: #fff; font-family: "Audiowide";
-    box-shadow: 0 14px 30px rgba(0,0,0,0.45); }
-  .info .l1 { font-size: 50px; line-height: 1; padding: 14px 24px 10px; }
-  .info .l2 { margin-top: 8px; font-size: 34px; line-height: 1; padding: 10px 24px 8px; }
-  /* caixa vertical com a logo (como a caixa de escudos) */
-  .escudos { right: 70px; top: 640px; width: 210px; height: 400px; border: 2px solid rgba(255,255,255,0.75);
-    background: linear-gradient(180deg, rgba(8,22,60,0.55), rgba(2,8,24,0.7)); backdrop-filter: blur(6px);
-    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 26px; }
-  .escudos img { width: 160px; }
-  .escudos .num { font: 400 130px/0.85 "Audiowide"; color: var(--branco); }
-  .escudos .lbl { font: 400 24px/1 "Audiowide"; letter-spacing: 3px; color: #fff; background: rgba(9,66,46,0.94); padding: 9px 16px 7px; }
-
-  /* cartões de foto com cantoneiras */
-  .card { width: 300px; border: 3px solid rgba(255,255,255,0.9); box-shadow: 0 18px 40px rgba(0,0,0,0.4); }
-  .card img { display: block; width: 100%; }
-  .card i { position: absolute; width: 16px; height: 16px; background: #fff; }
-  .card i:nth-child(2) { left: -9px; top: -9px; } .card i:nth-child(3) { right: -9px; top: -9px; }
-  .card i:nth-child(4) { left: -9px; bottom: -9px; } .card i:nth-child(5) { right: -9px; bottom: -9px; }
-
-  /* chão branco com rastro de movimento */
-  .chao { left: -40px; right: -40px; top: 1560px; height: 420px;
-    background: linear-gradient(180deg, rgba(255,255,255,0) 0%, rgba(235,243,255,0.9) 35%, #ffffff 70%);
-    clip-path: polygon(0 18%, 100% 52%, 100% 100%, 0 100%); filter: blur(2px); }
-  .chao-rastro { left: -40px; right: -40px; top: 1600px; height: 300px;
-    background: repeating-linear-gradient(8deg, rgba(255,255,255,0) 0 22px, rgba(170,200,240,0.35) 24px, rgba(255,255,255,0) 30px);
-    clip-path: polygon(0 10%, 100% 50%, 100% 100%, 0 100%); filter: blur(3px); }
-
-  /* jogador em ação */
+  /* figuras */
+  .costas-verde { left: -380px; top: -60px; width: 860px; opacity: .95; filter: brightness(1.8) contrast(1.1);
+    -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 28%, transparent 46%); }
+  .retrato-mono { left: 10px; top: 300px; width: 860px; opacity: .92;
+    -webkit-mask-image: linear-gradient(180deg, #000 40%, transparent 70%); }
+  .retrato-nat { left: 300px; top: 500px; width: 1040px;
+    filter: drop-shadow(0 0 1px rgba(255,255,255,0.5)) drop-shadow(-20px 0 50px rgba(0,0,0,0.6));
+    -webkit-mask-image: linear-gradient(180deg, #000 55%, transparent 85%); }
   .acao { left: 150px; top: 700px; height: 1120px;
-    filter: drop-shadow(0 0 1px rgba(255,255,255,0.6)) drop-shadow(0 0 18px rgba(200,230,255,0.25)) drop-shadow(-24px 30px 40px rgba(0,0,0,0.45)); }
-  .sombra-pe { left: 170px; top: 1770px; width: 520px; height: 60px; border-radius: 50%;
-    background: radial-gradient(closest-side, rgba(3,11,36,0.55), rgba(3,11,36,0)); }
-
-  /* primeiro plano desfocado */
+    filter: drop-shadow(0 0 1px rgba(255,255,255,0.6)) drop-shadow(-24px 30px 40px rgba(0,0,0,0.6)); }
   .desfocado { right: -330px; top: 1330px; width: 640px; opacity: .95; }
 
-  /* assinatura do designer (como "Vitória Designer") */
-  .assinatura { left: 64px; top: 1090px; display: flex; align-items: center; gap: 10px; opacity: .95; }
-  .assinatura span { font: 600 22px/1.05 "Fraunces"; color: #fff; }
-  .assinatura i { font-style: italic; color: #d9a23a; }
+  /* retângulo com o piso (alinhado aos pés do jogador) */
+  .piso { left: 60px; top: 1540px; width: 720px; height: 300px; overflow: hidden;
+    border: 6px solid #0b0f17; box-shadow: 0 24px 50px rgba(0,0,0,0.6); }
+  .piso img { position: absolute; left: -460.25px; top: -1341.25px; width: 1494.5px; }
+
+  /* luzes */
+  .bokeh { border-radius: 50%; }
+  .bv { background: radial-gradient(circle, rgba(70,200,140,0.55) 0%, rgba(70,200,140,0.15) 50%, rgba(70,200,140,0) 70%); }
+  .br { background: radial-gradient(circle, rgba(170,120,230,0.45) 0%, rgba(170,120,230,0.12) 50%, rgba(170,120,230,0) 70%); }
+  .vinheta { inset: 0; background: radial-gradient(120% 85% at 55% 45%, rgba(0,0,0,0) 50%, rgba(0,0,0,0.7) 100%); }
+
+  /* etiquetas verde-escuras */
+  .tag div { width: fit-content; background: rgba(12,72,52,0.95); color: #fff; font-family: "Audiowide";
+    line-height: 1; box-shadow: 0 14px 30px rgba(0,0,0,0.5); }
+  .tag div + div { margin-top: 8px; }
+  .info { left: 60px; top: 520px; }
+  .info .l1 { font-size: 50px; padding: 14px 24px 10px; }
+  .info .l2 { font-size: 34px; padding: 10px 24px 8px; }
+  .clube { right: 60px; top: 1620px; display: flex; flex-direction: column; align-items: flex-end; }
+  .clube img { width: 210px; margin-bottom: 14px; filter: drop-shadow(0 6px 16px rgba(0,0,0,0.6)); }
+  .clube .l2 { font-size: 34px; padding: 10px 24px 8px; letter-spacing: 3px; }
+
+  .topo { left: 50%; top: 130px; width: 92px; height: 92px; transform: translateX(-50%); filter: drop-shadow(0 6px 16px rgba(0,0,0,0.5)); }
 </style>
 </head>
 <body>
 <div class="arte">
-  <img class="abs arena" src="camadas/arena-duotone.png" alt="" />
-  <div class="abs tinta"></div>
+  <img class="abs arena" src="camadas/arena-mono.png" alt="" />
+  <img class="abs costas-verde" src="camadas/costas-gigante-verde.png" alt="" />
+  <div class="abs gl ze b0">ZÉ</div><div class="abs gl ze b1">ZÉ</div><div class="abs gl ze b2">ZÉ</div><div class="abs gl ze b3">ZÉ</div><div class="abs gl ze b4">ZÉ</div><div class="abs gl ze b5">ZÉ</div><div class="abs gl ze b6">ZÉ</div>
+  <div class="abs risco" style="left:560px;top:420px;width:120px"></div>
+  <div class="abs risco" style="left:900px;top:625px;width:180px;height:3px"></div>
+  <img class="abs retrato-mono" src="camadas/retrato-mono.png" alt="" />
+  <div class="abs gl num b0">14</div><div class="abs gl num b1">14</div><div class="abs gl num b2">14</div><div class="abs gl num b3">14</div><div class="abs gl num b4">14</div><div class="abs gl num b5">14</div><div class="abs gl num b6">14</div>
+  <div class="abs risco" style="left:0;top:1160px;width:110px;height:3px"></div>
+  <img class="abs retrato-nat" src="camadas/retrato-natural.png" alt="" />
 
-  <img class="abs gigante-costas" src="camadas/costas-gigante-verde.png" alt="" />
-  <div class="abs gigante ze b0">ZÉ</div><div class="abs gigante ze b1">ZÉ</div><div class="abs gigante ze b2">ZÉ</div>
-  <div class="abs gigante ze b3">ZÉ</div><div class="abs gigante ze b4">ZÉ</div><div class="abs gigante ze b5">ZÉ</div>
-  <div class="abs gigante ze b6">ZÉ</div>
-  <div class="abs risco" style="left:500px;top:440px;width:150px"></div>
-  <div class="abs risco" style="left:-20px;top:672px;width:120px;height:3px"></div>
-  <div class="abs risco" style="left:430px;top:760px;width:90px;height:2px"></div>
-  <img class="abs retrato" src="camadas/retrato-duotone.png" alt="" />
+  <div class="abs bokeh bv" style="left:-80px;top:1280px;width:300px;height:300px;opacity:.6"></div>
+  <div class="abs bokeh br" style="left:700px;top:1050px;width:220px;height:220px;opacity:.7"></div>
+  <div class="abs bokeh bv" style="left:860px;top:1500px;width:240px;height:240px;opacity:.7"></div>
 
-  <div class="abs bokeh" style="left:40px;top:560px;width:220px;height:220px"></div>
-  <div class="abs bokeh" style="left:860px;top:380px;width:160px;height:160px;opacity:.7"></div>
-  <div class="abs bokeh-v" style="left:620px;top:1260px;width:260px;height:260px;opacity:.7"></div>
-  <div class="abs bokeh-v" style="left:-60px;top:1350px;width:280px;height:280px;opacity:.55"></div>
-  <div class="abs bokeh-v" style="left:900px;top:1700px;width:200px;height:200px;opacity:.6"></div>
+  <div class="abs piso"><img src="camadas/piso-mono.png" alt="" /></div>
+  <img class="abs acao" src="camadas/acao.png" alt="" />
+  <img class="abs desfocado" src="camadas/costas-desfocado-verde.png" alt="" />
+  <div class="abs vinheta"></div>
+
+  <div class="abs tag info"><div class="l1">Zé Neto</div><div class="l2">Camisa 14</div></div>
+  <div class="abs tag clube"><img src="assets/sesi-logo-branco.png" alt="SESI" /><div class="l2">FUTSAL</div></div>
 
   <svg class="abs topo" viewBox="0 0 120 120">
     <rect x="17" y="16" width="43" height="11" rx="2" fill="#F7F5EF"/>
@@ -139,27 +114,6 @@
     <rect x="60" y="52" width="31" height="11" rx="2" fill="#D9A23A"/>
     <path d="M54 16 H66 V102 A2 2 0 0 1 64 104 H56 A2 2 0 0 1 54 102 Z" fill="#D9A23A"/>
   </svg>
-
-
-  <div class="abs escudos">
-    <img src="assets/sesi-logo-branco.png" alt="SESI" />
-    <div class="num">14</div>
-    <div class="lbl">FUTSAL</div>
-  </div>
-
-  <div class="abs card" style="left:690px;top:1080px"><img src="camadas/card-rosto.png" alt="" /><i></i><i></i><i></i><i></i></div>
-  <div class="abs card" style="left:690px;top:1420px;transform:rotate(0deg)"><img src="camadas/card-costas-verde.png" alt="" /><i></i><i></i><i></i><i></i></div>
-
-
-  <div class="abs info"><div class="l1">Zé Neto</div><div class="l2">Camisa 14</div></div>
-
-  <div class="abs piso"><img src="camadas/piso-azul.png" alt="" /></div>
-  <img class="abs acao" src="camadas/acao.png" alt="" />
-
-
-  <div class="abs vinheta"></div>
-  <img class="abs desfocado" src="camadas/costas-desfocado-verde.png" alt="" />
-
 </div>
 </body>
 </html>

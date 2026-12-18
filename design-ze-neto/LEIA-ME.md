@@ -16,3 +16,4 @@ Artes do atleta Zé Neto (#14, SESI Futsal).
 - `corrigir_retrato.py`: limpa o tufo de fundo no cabelo e deixa a orelha opaca no `camadas/retrato-duotone.png` (rodar depois de `preparar_camadas.py`).
 - `camadas_verde.py`: gera as versões em duotone verde-esmeralda (figura de costas gigante, cartão de costas e primeiro plano desfocado).
 - O retângulo do piso usa a foto original `assets/foto-quadra-amarela.jpg`, posicionada para coincidir com o recorte do jogador (offset 311,283 na foto, escala 1,75).
+- `camadas_ref.py`: camadas do layout atual no estilo pôster de luta (arena e piso em P&B frio, retrato em cor natural e em P&B, reaproveitando o alfa corrigido).
