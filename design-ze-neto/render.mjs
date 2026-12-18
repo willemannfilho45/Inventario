@@ -1,6 +1,7 @@
 // Exporta uma arte:  node render.mjs [arquivo.html] [nome-saida]
 //   node render.mjs                         -> ZE-NETO-14.png/.jpg (versão verde)
 //   node render.mjs index-azul.html ZE-NETO-14-azul
+//   node render.mjs story.html ZE-NETO-14-story 1920   (formato Stories)
 import { createRequire } from "node:module";
 import path from "node:path";
 const { chromium } = createRequire(import.meta.url)("playwright");
@@ -8,7 +9,8 @@ const dir = path.dirname(new URL(import.meta.url).pathname);
 const html = process.argv[2] ?? "index.html";
 const name = process.argv[3] ?? "ZE-NETO-14";
 const browser = await chromium.launch();
-const page = await browser.newPage({ viewport: { width: 1080, height: 1350 }, deviceScaleFactor: 2 });
+const height = Number(process.argv[4] ?? 1350);
+const page = await browser.newPage({ viewport: { width: 1080, height }, deviceScaleFactor: 2 });
 await page.goto("file://" + path.join(dir, html));
 await page.evaluate(() => document.fonts.ready);
 await page.waitForTimeout(400);

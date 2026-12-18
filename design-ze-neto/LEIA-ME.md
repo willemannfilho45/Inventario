@@ -1,6 +1,10 @@
 # Arte — Zé Neto #14 (SESI Futsal)
 
-Post 4:5 (1080×1350, exportado em 2160×2700) no estilo da arte verde de referência.
+Artes do atleta Zé Neto (#14, SESI Futsal).
+
+- **`ZE-NETO-14-story-1080.png`** — Story 1080×1920 no nível das referências em `assets/referencias-nivel/` (`story.html`; versão 2x: `ZE-NETO-14-story.png`)
+  - camadas tratadas (duotone azul, desfoque, cartões) geradas por `python3 preparar_camadas.py` em `camadas/`
+  - exportar: `node render.mjs story.html ZE-NETO-14-story 1920`
 
 - `ZE-NETO-14-azul.png` / `.jpg` — **versão azul** (cores e composição da referência azul, `index-azul.html`)
 - `ZE-NETO-14.png` / `ZE-NETO-14.jpg` — versão verde (`index.html`)
