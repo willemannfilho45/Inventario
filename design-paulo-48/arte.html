@@ -47,19 +47,23 @@
   /* texto gigante com rastro de velocidade */
   .titulo { left: 0; right: 0; top: 700px; text-align: center; transform: skewX(-10deg) rotate(-4deg); }
   .titulo .nome { transform: scaleX(1.22); font: 900 italic 100px/0.9 "Tomorrow"; z-index: 0; isolation: isolate; color: var(--branco); letter-spacing: -2px;
-    text-shadow: 0 14px 30px rgba(0,0,0,0.45); white-space: nowrap; position: relative; }
+    text-shadow: 0 6px 0 rgba(0,0,0,0.35), 0 14px 34px rgba(0,0,0,0.7); white-space: nowrap; position: relative; }
   .titulo .rastro { position: absolute; inset: 0; z-index: -1; color: rgba(255,255,255,0.35); filter: blur(10px);
     transform: translateX(-46px); }
   .titulo .rastro2 { position: absolute; inset: 0; z-index: -1; color: rgba(255,210,31,0.35); filter: blur(4px);
     transform: translateX(-18px); }
   .titulo .pre { position: absolute; left: 112px; top: -60px; font: 900 italic 60px/1 "Tomorrow"; transform: scaleX(1.22); transform-origin: left; color: var(--amarelo);
-    letter-spacing: 2px; text-shadow: 0 6px 16px rgba(0,0,0,0.5); }
+    letter-spacing: 2px; text-shadow: 0 4px 0 rgba(0,0,0,0.3), 0 8px 22px rgba(0,0,0,0.7); }
 
 
 
   /* barra de patrocinadores (logos da arte Race Week) */
   .logos { left: 50%; bottom: 34px; width: 860px; transform: translateX(-50%); filter: drop-shadow(0 3px 10px rgba(0,0,0,0.6)); }
 
+  /* sombreado escuro atrás de SEASON COMPLETED, para destacar o título */
+  .sombra-titulo { left: -40px; top: 560px; width: 1160px; height: 360px; transform: rotate(-4deg);
+    background: radial-gradient(50% 50% at 50% 50%, rgba(3,12,30,0.78) 0%, rgba(3,12,30,0.5) 45%, rgba(3,12,30,0) 75%);
+    filter: blur(10px); }
   /* 48 gigante vazado atrás do piloto, como na Race Week de Interlagos */
   .numero { left: 0; top: 150px; width: 1080px; height: 760px; }
 
@@ -105,6 +109,7 @@
   <div class="abs vinheta"></div>
   <svg class="abs grao" width="1080" height="1350"><filter id="ruido"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/></filter><rect width="1080" height="1350" filter="url(#ruido)"/></svg>
 
+  <div class="abs sombra-titulo"></div>
   <div class="abs titulo">
     <div class="pre">SEASON</div>
     <div class="nome"><span class="rastro">COMPLETED</span><span class="rastro2">COMPLETED</span>COMPLETED</div>

@@ -38,3 +38,4 @@ piloto grande no alto, nome gigante em itálico com rastro de velocidade e o car
 - O recorte antigo (`camadas/piloto-recorte.png`, `recortar.py`, `limpar_fios.py`) ficou guardado mas não é mais usado.
 - Céu trocado pelo céu azul limpo (parte de cima de `assets/fundo-ceu-ia.png`), desfocado para a arte ficar em destaque: `ceu.py` → `camadas/ceu-limpo.jpg`.
 - Degradê no céu: o azul escurece para azul-marinho em direção ao topo (camada `.ceu-degrade`, modo multiply).
+- Sombreado azul-escuro desfocado atrás de SEASON COMPLETED (`.sombra-titulo`) e sombras mais fortes nas letras.
