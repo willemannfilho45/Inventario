@@ -29,7 +29,7 @@
     background: radial-gradient(90% 60% at 60% 40%, #121826 0%, #070a12 60%, #020306 100%); }
   .abs { position: absolute; }
   /* post do feed 3:4: a composição do story (1080x1920) vai num "palco" escalado 0,8
-     e deslocado (108, -60); fundo e vinheta ocupam a arte inteira (sem papel amassado e sem a luz verde atrás do SESI) */
+     e deslocado (108, -60); fundo e vinheta ocupam a arte inteira (com papel amassado; sem a luz verde atrás do SESI) */
   .palco { left: 0; top: 0; width: 1080px; height: 1920px; transform: translate(108px, -60px) scale(.8); transform-origin: 0 0; }
 
   /* fundo: arena em P&B frio */
@@ -61,6 +61,9 @@
   .piso img { position: absolute; left: -460.25px; top: -1341.25px; width: 1494.5px; }
 
   /* luzes */
+  /* textura de papel amassado, sutil, só no fundo */
+  .papel { left: 0; top: 0; width: 1080px; height: 1440px; mix-blend-mode: hard-light; opacity: .32; }
+  .dobras { left: 0; top: 0; width: 1080px; height: 1440px; opacity: .38; }
   .bokeh { border-radius: 50%; }
   .bv { background: radial-gradient(circle, rgba(70,200,140,0.55) 0%, rgba(70,200,140,0.15) 50%, rgba(70,200,140,0) 70%); }
   .br { background: radial-gradient(circle, rgba(170,120,230,0.45) 0%, rgba(170,120,230,0.12) 50%, rgba(170,120,230,0) 70%); }
@@ -95,6 +98,8 @@
 <body>
 <div class="arte">
   <img class="abs arena" src="camadas/arena-mono.jpg" alt="" />
+  <img class="abs papel" src="camadas/papel-amassado-feed.jpg" alt="" />
+  <img class="abs dobras" src="camadas/papel-dobras-feed.png" alt="" />
   <div class="abs palco">
   <img class="abs costas-verde" src="camadas/costas-gigante-verde.png" alt="" />
   <div class="abs gl ze">ZÉ</div>
