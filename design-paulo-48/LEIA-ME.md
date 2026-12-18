@@ -20,3 +20,8 @@ piloto grande no alto, nome gigante em itálico com rastro de velocidade e o car
 - `logos.py` agora usa `assets/referencia-race-week-2.jpg` (tem as 7 logos, Solução incluída), numa barra verde-escura sólida no rodapé.
 - "48" gigante vazado (contorno duplo verde/amarelo, SVG com máscara) atrás do piloto.
 - Bordas laterais com faixa verde mais visível.
+
+## Logo F4 no lugar dos textos e fonte da Race Week
+- Saíram "F4 BRAZILIAN CHAMPIONSHIP" e "F4 BRASIL #48". No lugar entrou a logo F4 Brazilian Championship (`logo_f4.py` → `camadas/logo-f4.png`, recortada da arte de Interlagos e ampliada 4x), do tamanho das logos de baixo.
+- Título e borda em Oxanium 800 alargada (scaleX 1.22): é a fonte gratuita mais próxima da do "RACE WEEK" (cantos chanfrados, larga e pesada).
+- Texto da borda mais apagado.
