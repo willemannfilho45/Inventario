@@ -15,11 +15,10 @@
   .abs { position: absolute; }
 
   /* fundo: arquibancada borrada (foto diagonal), escurecida e puxada pro verde */
-  .fundo { inset: -40px; background: url(assets/foto-diagonal.jpg) 0% 0% / 190% auto no-repeat;
-    filter: blur(5px) brightness(.62) saturate(1.1); }
+  .fundo { inset: 0; background: url(camadas/fundo-ceu-4x.jpg) 42% 0% / auto 100% no-repeat; filter: saturate(1.1) contrast(1.05); }
   .tinta { inset: 0; background:
-      radial-gradient(70% 45% at 50% 30%, rgba(255,210,31,0.22), rgba(255,210,31,0) 70%),
-      linear-gradient(180deg, rgba(6,40,22,0.55) 0%, rgba(6,40,22,0.1) 45%, rgba(0,0,0,0.0) 60%); }
+      radial-gradient(50% 35% at 12% 4%, rgba(255,240,200,0.45), rgba(255,240,200,0) 70%),
+      linear-gradient(180deg, rgba(0,0,0,0) 70%, rgba(0,0,0,0.35) 100%); }
 
   /* piloto grande */
   .piloto { left: 50%; top: 20px; width: 1020px; transform: translateX(-46%);
@@ -27,8 +26,10 @@
     filter: drop-shadow(0 30px 50px rgba(0,0,0,0.5)); }
 
   /* faixa da pista com o carro, embaixo */
-  .faixa { left: 0; bottom: 0; width: 1080px;
-    -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 26%); }
+  .carro { left: 60px; top: 1000px; width: 980px; filter: drop-shadow(0 18px 14px rgba(0,0,0,0.45)); }
+  .carro-rastro { left: -40px; top: 1000px; width: 980px; opacity: .45; filter: blur(14px); }
+  .sombra { left: 120px; top: 1268px; width: 880px; height: 50px; border-radius: 50%;
+    background: radial-gradient(closest-side, rgba(0,0,0,0.55), rgba(0,0,0,0)); }
 
   /* texto gigante com rastro de velocidade */
   .titulo { left: 0; right: 0; top: 690px; text-align: center; transform: skewX(-6deg) rotate(-4deg); }
@@ -59,12 +60,14 @@
   <div class="abs fundo"></div>
   <div class="abs tinta"></div>
   <img class="abs piloto" src="camadas/piloto-recorte.png" alt="" />
-  <img class="abs faixa" src="camadas/faixa-carro.jpg" alt="" />
+  <div class="abs sombra"></div>
+  <img class="abs carro-rastro" src="camadas/carro-recorte.png" alt="" />
+  <img class="abs carro" src="camadas/carro-recorte.png" alt="" />
   <div class="abs vinheta"></div>
 
   <div class="abs titulo">
-    <div class="pre">PAULO</div>
-    <div class="nome"><span class="rastro">WILLEMANN</span><span class="rastro2">WILLEMANN</span>WILLEMANN</div>
+    <div class="pre">SEASON</div>
+    <div class="nome"><span class="rastro">COMPLETED</span><span class="rastro2">COMPLETED</span>COMPLETED</div>
   </div>
   <div class="abs tag"><span class="a">F4 BRASIL</span><span class="b">#48</span></div>
 
